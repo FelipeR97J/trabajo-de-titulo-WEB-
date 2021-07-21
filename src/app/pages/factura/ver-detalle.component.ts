@@ -9,6 +9,7 @@ import { FacturasService } from '../../services/facturas.service';
 import { ProveedoresService } from '../../services/proveedores.service';
 import { DetalleFacturaService } from '../../services/detalle-factura.service';
 import { Router, ActivatedRoute } from '@angular/router';
+import { ModalFacturaService } from '../../services/modal-factura.service';
 
 @Component({
   selector: 'app-ver-detalle',
@@ -55,6 +56,7 @@ export class VerDetalleFComponent implements OnInit {
               private router: Router,
               private activateRoute: ActivatedRoute,
               private fb: FormBuilder,
+              private modalFacturaService: ModalFacturaService
             ) {
     this.data;
     this.data1;
@@ -158,5 +160,10 @@ export class VerDetalleFComponent implements OnInit {
         console.log(err)
       }
     })
+  }
+
+  abrirModal(detalle: FacturaDetalle){
+    console.log(detalle);
+    this.modalFacturaService.abrirModal();
   }
 }
