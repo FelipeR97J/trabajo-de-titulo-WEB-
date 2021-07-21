@@ -35,4 +35,11 @@ export class DetalleFacturaService {
     return this.http.delete<any>(`${base_url}/detallefacturas/${facturaDetalle.factura_id}/${facturaDetalle.insumo_id}`)
     
   }
+
+
+  actualizarDetalle( facturaDetalle: FacturaDetalle){
+    
+    return this.http.put(`${base_url}/detallefacturas/${facturaDetalle.factura_id}/${facturaDetalle.insumo_id}`,facturaDetalle
+    );
+  };
 }
