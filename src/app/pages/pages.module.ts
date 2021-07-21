@@ -64,6 +64,8 @@ import { CrearFacturaComponent } from './factura/crear-factura.component';
 import { EditarFacturaComponent } from './factura/editar-factura.component';
 import { VerDetalleFComponent } from './factura/ver-detalle.component';
 import { CrearDetalleFacturaComponent } from './factura/crear-detalle-factura.component';
+import { CrearDespachoComponent } from './despacho/crear-despacho.component';
+import { EditarDespachoComponent } from './despacho/editar-despacho.component';
 
 
 
@@ -127,6 +129,8 @@ import { CrearDetalleFacturaComponent } from './factura/crear-detalle-factura.co
     EditarFacturaComponent,
     VerDetalleFComponent,
     CrearDetalleFacturaComponent,
+    CrearDespachoComponent,
+    EditarDespachoComponent,
 
   ],
   exports: [

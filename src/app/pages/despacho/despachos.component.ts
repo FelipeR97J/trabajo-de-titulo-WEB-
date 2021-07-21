@@ -48,6 +48,49 @@ export class DespachosComponent implements OnInit {
     })
   }
   
+  eliminarDespacho( despacho: Despacho){
+    
+    // if(cargo.id === this.usuarioService.iduser){
+    //   return Swal.fire('Error', 'No puedes eliminarte a ti mismo', 'error');
+    // }
+    Swal.fire({
+      title: 'Estás seguro?',
+      text: `Estas a punto de ${despacho.deleted_at ? 'activar' : 'desactivar' } al cliente: ${ despacho.fecha_despacho } - ${despacho.vehiculo_id}`,
+      icon: 'question',
+      showCancelButton: true,
+      confirmButtonColor: '#3085d6',
+      cancelButtonColor: '#d33',
+      cancelButtonText: 'No, cancelar',
+      confirmButtonText: 'Aceptar'
+    }).then((result) => {
+      if (result.isConfirmed) {
+        this.despachosService.eliminarDespacho(despacho).subscribe(
+          resp => {
+            if (resp.status == 0){ 
+              this.ngOnInit();
+              Swal.fire('Cliente Activado',
+              `El cliente: ${despacho.fecha_despacho}- ${despacho.vehiculo_id} fue activado correctamente`,
+              'success'
+              );
+              console.log(resp)
+            }else{
+              console.log(resp)
+              this.ngOnInit();
+              Swal.fire('Cliente Desactivado',
+              `${despacho.fecha_despacho}- ${despacho.vehiculo_id} fue desactivado correctamente.`,
+              'warning'
+              );
+            }
+
+          }        
+        );
+      }(err) => {
+        console.log(err)
+      }
+    })
+  }
+
+  
   buscar( termino:string
     ){
       if(termino.length === 0){

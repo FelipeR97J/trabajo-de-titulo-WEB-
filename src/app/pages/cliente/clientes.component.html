@@ -48,7 +48,7 @@
 
 
                 <div class="table-responsive m-t-10">
-                    <table class="table table-bordered">
+                    <table class="table table-bordered color-table dark-table">
                         <thead>
                             <tr>
                                 <th>ID</th>
@@ -68,8 +68,8 @@
                                 <td>{{cliente.email}}</td>
                                 <td>{{cliente.telefono}}</td>
                                 <td class="text-nowrap text-center">
-                                    
-                                    <a (click)="eliminarCliente(cliente)" class="cursor" data-toggle="tooltip" data-original-title="Borrar"> 
+
+                                    <a (click)="eliminarCliente(cliente)" class="cursor" data-toggle="tooltip" data-original-title="Borrar">
                                         <i *ngIf="!cliente.deleted_at" class="fa fa-ban text-danger "></i> <i *ngIf="cliente.deleted_at" class="fa fa-check text-success"></i>
                                     </a>
                                 </td>

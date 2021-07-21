@@ -44,7 +44,7 @@
                     </div>
                 </div>
                 <div class="table-responsive m-t-10">
-                    <table class="table table-bordered">
+                    <table class="table table-bordered color-table dark-table">
                         <thead>
                             <tr>
                                 <th>ID</th>
@@ -61,13 +61,13 @@
                                 <td>{{vehiculo.estado}}</td>
                                 <td class="text-nowrap text-center">
 
-                                    <a (click)="eliminarVehiculo(vehiculo)" class="cursor"  data-toggle="tooltip" data-original-title="Borrar">
+                                    <a (click)="eliminarVehiculo(vehiculo)" class="cursor" data-toggle="tooltip" data-original-title="Borrar">
                                         <i *ngIf="!vehiculo.deleted_at" class="fa fa-ban text-danger "></i> <i *ngIf="vehiculo.deleted_at" class="fa fa-check text-success"></i>
                                     </a>
                                 </td>
                                 <td class="text-nowrap text-center">
-                                    <a [routerLink]="['./../editarvehiculo', vehiculo.id]"data-toggle="tooltip" data-original-title="Editar"> <i class="fa fa-pencil text-inverse m-r-10"></i> </a>
-                                  
+                                    <a [routerLink]="['./../editarvehiculo', vehiculo.id]" data-toggle="tooltip" data-original-title="Editar"> <i class="fa fa-pencil text-inverse m-r-10"></i> </a>
+
                                 </td>
                             </tr>
 

@@ -66,6 +66,8 @@ import { VerDetalleComponent } from './receta/ver-detalle.component';
 import { CrearFacturaComponent } from './factura/crear-factura.component';
 import { CrearDetalleFacturaComponent } from './factura/crear-detalle-factura.component';
 import { VerDetalleFComponent } from './factura/ver-detalle.component';
+import { CrearDespachoComponent } from './despacho/crear-despacho.component';
+import { EditarDespachoComponent } from './despacho/editar-despacho.component';
 
 
 
@@ -137,6 +139,9 @@ const routes: Routes = [
             { path: 'verdetalleF/:id', component:VerDetalleFComponent, data: {titulo: 'Ver detalle'}},
 
             { path: 'despachos', component:DespachosComponent, data: {titulo: 'Despachos'}},
+            { path: 'crearDespacho', component:CrearDespachoComponent, data: {titulo: 'Crear despacho'}},
+            { path: 'editarDespacho/:id', component:EditarDespachoComponent, data: {titulo: 'Editar Despacho'}},
+
 
             { path: 'vehiculos', component:VehiculosComponent, data: {titulo: 'Vehiculos'}},
             { path: 'crearvehiculo', component:CrearVehiculoComponent, data: {titulo: 'Crear vehiculos'}},

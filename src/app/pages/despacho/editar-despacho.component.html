@@ -1,0 +1,51 @@
+<div class="col">
+    <div class="card">
+        <div class="card-body ">
+
+            <form class="form-horizontal form-material" autocomplete="off" (ngSubmit)="actualizarDespacho()" [formGroup]="EditarDespachoform">
+                <!-- <a href="javascript:void(0)" class="text-center db"><img src="../assets/images/logo-icon.png" alt="Home" /><br/><img src="../assets/images/logo-text.png" alt="Home" /></a> -->
+                <h3 class="box-title m-t-40 m-b-0 text-center">Actualizar Despacho</h3>
+
+                <div class="row">
+                    <div class="form-group m-t-20 col-4">
+                        <label class="control-label">Vehiculo </label>
+                        <select class="form-control custom-select" data-placeholder="" tabindex="1" formControlName="vehiculo_id">
+                            <option value="">Seleccione un vehiculo</option>
+                            <option *ngFor="let vehiculo of vehiculos" value="{{vehiculo.id}}">
+                            
+                                {{vehiculo.id}}-{{vehiculo.patente}}
+         
+                             </option>
+                        </select>
+                    </div>
+
+                    <div class="form-group m-t-20 col-4">
+                        <label class="control-label">Fecha de despacho</label>
+                        <input type="date" class="form-control" placeholder="dd/mm/yyyy" formControlName="fecha_despacho">
+                    </div>
+
+                    <div class="form-group m-t-20 col-4">
+                        <label class="control-label">Estado despacho</label>
+                        <select class="form-control custom-select" formControlName="estado_despacho">
+                            <option value="">Seleccione género</option>
+                            <option value="Estado 1">Estado 1</option>
+                            <option value="Estado 2">Estado 2</option>
+                            <option value="Estado 3">Estado 3</option>
+                        </select>
+
+                    </div>
+                </div>
+
+
+
+
+                <div class="form-actions form-center text-center m-t-20">
+                    <button style="margin: 10px" type="submit" class="btn btn-success">  <i class="fa fa-check"></i>Actualizar despacho</button>
+                    <button style="margin-left: 10px" routerLink="../factura" type="button" class="btn btn-inverse">Cancelar</button>
+                </div>
+
+
+            </form>
+        </div>
+    </div>
+</div>

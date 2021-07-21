@@ -44,7 +44,7 @@
                     </div>
                 </div>
                 <div class="table-responsive m-t-10">
-                    <table class="table table-bordered">
+                    <table class="table table-bordered color-table dark-table">
                         <thead>
                             <tr>
                                 <th>ID</th>
@@ -59,7 +59,7 @@
                                 <td>{{categoria.id}}</td>
                                 <td>{{categoria.nom_categoria}}</td>
                                 <td class="text-nowrap text-center">
-                                    <a (click)="eliminarCategoria(categoria)" class="cursor" data-toggle="tooltip" data-original-title="Borrar"> 
+                                    <a (click)="eliminarCategoria(categoria)" class="cursor" data-toggle="tooltip" data-original-title="Borrar">
                                         <i *ngIf="!categoria.deleted_at" class="fa fa-ban text-danger "></i> <i *ngIf="categoria.deleted_at" class="fa fa-check text-success"></i>
                                     </a>
                                 </td>

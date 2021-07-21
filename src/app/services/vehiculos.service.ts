@@ -39,6 +39,9 @@ export class VehiculosService {
     );
   };
   
+  getVehiculosDisponibles (){
+    return this.http.get<any>(`${base_url}/vehiculos-disponibles`)
+  }
 
   
 }
