@@ -1,0 +1,84 @@
+<!-- <div class="row animated fadeIn fast">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-body">
+
+                <input type="text" class="form-control" placeholder="Buscar categoria..." (keyup)='buscar(textTermino.value)' #textTermino />
+
+            </div>
+        </div>
+    </div>
+</div> -->
+
+<div class="row animated fadeIn fast" *ngIf="cargando">
+    <div class="col-12">
+
+        <div class="alert alert-info text-center">
+            <h4 class="alert-heading">Cargando</h4>
+            <i class="fa fa-spin fa-refresh fa-2x"></i>
+            <p class="mb-0">Por favor espere</p>
+        </div>
+
+    </div>
+</div>
+
+
+<div class="row aniamted fadeIn fast" *ngIf="!cargando">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-2">
+                        <div class="text-left">
+                            <input type="text" class="form-control" placeholder="Buscar categoria..." (keyup)='buscar(textTermino.value)' #textTermino />
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="text-right">
+                            <a class="btn btn-primary" routerLink="./../crearcategoria" type="submit" class="btn btn-success">
+                                <!-- <i class="fa fa-hospital-o"></i> -->
+                                Crear categoria
+                                <i class="fa fa-check"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="table-responsive m-t-10">
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Nombre</th>
+
+                                <th class="text-nowrap text-center">Estado</th>
+                                <th class="text-nowrap text-center">Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let categoria of categorias | slice: desde:hasta">
+                                <td>{{categoria.id}}</td>
+                                <td>{{categoria.nom_categoria}}</td>
+                                <td class="text-nowrap text-center">
+                                    <a (click)="eliminarCategoria(categoria)" class="cursor" data-toggle="tooltip" data-original-title="Borrar"> 
+                                        <i *ngIf="!categoria.deleted_at" class="fa fa-ban text-danger "></i> <i *ngIf="categoria.deleted_at" class="fa fa-check text-success"></i>
+                                    </a>
+                                </td>
+                                <td class="text-nowrap text-center">
+                                    <a [routerLink]="['./../editarcategoria', categoria.id]" data-toggle="tooltip" data-original-title="Editar"> <i class="fa fa-pencil text-inverse m-r-10"></i> </a>
+                                </td>
+                            </tr>
+
+                        </tbody>
+                    </table>
+                </div>
+                <mat-paginator [length]="categorias.length" [pageSize]="pageSize" (page)="cambiarPagina($event)">
+
+                </mat-paginator>
+
+                <!-- <button class="btn btn-secondary">Anteriores</button> &nbsp;
+                <button class="btn btn-secondary">Siguientes</button> -->
+
+            </div>
+        </div>
+    </div>
+</div>

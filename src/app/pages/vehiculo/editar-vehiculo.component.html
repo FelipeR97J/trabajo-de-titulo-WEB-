@@ -1,0 +1,38 @@
+<div class="col">
+    <div class="card">
+        <div class="card-body ">
+
+            <form class="form-horizontal form-material" autocomplete="off" (ngSubmit)="actualizarVehiculo()" [formGroup]="editarVehiculo">
+
+                <!-- <a href="javascript:void(0)" class="text-center db"><img src="../assets/images/logo-icon.png" alt="Home" /><br/><img src="../assets/images/logo-text.png" alt="Home" /></a> -->
+                <h3 class="box-title m-t-40 m-b-0 text-center">Creación de vehiculos</h3>
+
+                <div class="row">
+                    <div class="form-group m-t-20 col-6">
+                        <label class="control-label">Patente</label>
+                        <div class="col-xs-12">
+                            <input class="form-control" maxlength="6" type="text" placeholder="" formControlName="patente">
+                        </div>
+                    </div>
+                    <div class="form-group m-t-20 col-6">
+                        <label class="control-label">Estado</label>
+                        <select class="form-control custom-select" formControlName="estado">
+                            <option value="">Seleccione estado</option>
+                            <option value="Operativo">Operativo</option>
+                            <option value="Servicio">Fuera de servicio</option>
+                            <option value="Otros">Otros</option>
+                        </select>
+                    </div>
+                </div>
+
+
+                <div class="form-actions form-center text-center m-t-20">
+                    <button style="margin: 10px" type="submit" class="btn btn-success">  <i class="fa fa-check"></i>Actualizar vehiculo</button>
+                    <button style="margin-left: 10px"  (click)="goBack()" type="button" class="btn btn-inverse">Cancelar</button>
+                </div>
+
+
+            </form>
+        </div>
+    </div>
+</div>

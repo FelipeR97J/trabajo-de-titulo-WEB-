@@ -1,0 +1,84 @@
+<div class="row animated fadeIn fast" *ngIf="cargando">
+    <div class="col-12">
+
+        <div class="alert alert-info text-center">
+            <h4 class="alert-heading">Cargando</h4>
+            <i class="fa fa-spin fa-refresh fa-2x"></i>
+            <p class="mb-0">Por favor espere</p>
+        </div>
+
+    </div>
+</div>
+
+
+<div class="row aniamted fadeIn fast" *ngIf="!cargando">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-body">
+
+                <div class="row">
+                    <div class="col-2">
+                        <div class="text-left">
+                            <input type="text" class="form-control" placeholder="Buscar producto..." (keyup)='buscar(textTermino.value)' #textTermino />
+                        </div>
+                    </div>
+
+                    <div class="col">
+                        <div class="text-right">
+                            <a class="btn btn-primary" routerLink="./../crearproducto" type="submit" class="btn btn-success">
+                                <!-- <i class="fa fa-hospital-o"></i> -->
+                                Crear producto
+                                <i class="fa fa-check"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+
+
+                <div class="table-responsive m-t-10">
+                    <table class="table table-bordered color-table dark-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Nombre</th>
+                                <th>Tipo Producto</th>
+                                <th>Almacenaje</th>
+                                <th>Stock</th>
+                                <th>Stock Critico</th>
+                                <th class="text-nowrap text-center">Estado</th>
+                                <th class="text-nowrap text-center">Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let producto of productos  | slice: desde:hasta">
+                                <td>{{producto.id}}</td>
+                                <td>{{producto.nom_producto}}</td>
+                                <td>{{producto.tipo_producto.nombre}}</td>
+                                <td>{{producto.almacenaje.nombre}}</td>
+                                <td>{{producto.stock}}</td>
+                                <td>{{producto.stock_critico}}</td>
+                                <td class="text-nowrap text-center">
+
+                                    <a (click)="eliminarProducto(producto)" class="cursor" data-toggle="tooltip" data-original-title="Borrar">
+                                        <i *ngIf="!producto.deleted_at" class="fa fa-ban text-danger "></i> <i *ngIf="producto.deleted_at" class="fa fa-check text-success"></i>
+                                    </a>
+                                </td>
+                                <td class="text-nowrap text-center">
+                                    <a [routerLink]="['./../editarproducto', producto.id]" data-toggle="tooltip" data-original-title="Editar"> <i class="fa fa-pencil text-inverse m-r-10"></i> </a>
+
+                                </td>
+                            </tr>
+
+                        </tbody>
+                    </table>
+                    <!-- <h4 ngif="productos.length === 0" class="text-center">No se han encontrado registros</h4> -->
+                </div>
+
+                <mat-paginator [length]="productos.length" [pageSize]="pageSize" (page)="cambiarPagina($event)">
+
+                </mat-paginator>
+            </div>
+        </div>
+    </div>
+</div>

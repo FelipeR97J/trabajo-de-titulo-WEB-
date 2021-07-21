@@ -1,0 +1,89 @@
+<div class="col">
+    <div class="card">
+        <div class="card-body ">
+
+            <form class="form-horizontal form-material" autocomplete="off" (ngSubmit)="crearProveedor()" [formGroup]="proveedorForm">
+
+                <!-- <a href="javascript:void(0)" class="text-center db"><img src="../assets/images/logo-icon.png" alt="Home" /><br/><img src="../assets/images/logo-text.png" alt="Home" /></a> -->
+                <h3 class="box-title m-t-40 m-b-0 text-center">Creación de proveedor</h3>
+
+                <div class="row">
+                    <div class="form-group m-t-20 col-6">
+                        <label class="control-label">RUT</label>
+                        <div class="col-xs-12">
+                            <input class="form-control" maxlength="15" type="text" (change)="cambioRut()" placeholder="Ejem: 11111111-1" formControlName="rut_proveedor">
+                            <div class="col text-danger">
+                                <p *ngIf="proveedorForm.controls.rut_proveedor.errors?.validateRut">El rut es es incorrecto</p>
+                                <div class="col text-danger " *ngIf="campoNoValido">
+                                    <p *ngIf="campoNoValido('rut_proveedor')">* El rut es obligatorio</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group m-t-20 col-6">
+                        <label class="control-label">Nombre</label>
+                        <div class="col-xs-12">
+                            <input class="form-control" maxlength="50" type="text" placeholder="Ejem: Juan" formControlName="nombre">
+                            <div class="col text-danger " *ngIf="campoNoValido">
+                                <p *ngIf="campoNoValido('nombre')">* El nombre es obligatorio</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="form-group col-6">
+                        <label class="control-label">Email</label>
+                        <div class="col-xs-12">
+                            <input class="form-control" maxlength="50" type="text" placeholder="Ejem: ejemplo@gmai.cl" formControlName="email">
+                            <div class="col text-danger " *ngIf="campoNoValido">
+      
+                                <p *ngIf="campoNoValido('email')">* El email es obligatorio</p>
+                                <p *ngIf="emailValido('email')">* El email no es correcto</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group col-6">
+                        <label>Direccion</label>
+                        <input type="text" class="form-control" maxlength="50" placeholder="Ejem: La casa de juan" formControlName="direccion">
+
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="form-group m-t-20 col-6">
+                        <label class="control-label">Nombre contacto</label>
+                        <div class="col-xs-12">
+                            <input class="form-control" maxlength="50" type="text" placeholder="Ejem: Juan" formControlName="nombre_contacto">
+                            <div class="col text-danger " *ngIf="campoNoValido">
+                                <p *ngIf="campoNoValido('nombre')">* El nombre es obligatorio</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group m-t-20 col-6">
+                        <label class="control-label">teléfono</label>
+                        <div class="col-xs-12">
+                            <input class="form-control" maxlength="10" type="number" placeholder="Ejem: 98765432" formControlName="telefono">
+                            <div class="col text-danger " *ngIf="campoNoValido">
+                                <p *ngIf="campoNoValido('telefono')">* El telefono es obligatorio</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+<!-- 
+                <div class="row">
+                    <div class="col text-danger " *ngIf="campoNoValido">
+
+                        <p *ngIf="campoNoValido('email')">* El email es obligatorio</p>
+                        <p *ngIf="emailValido('email')">* El email no es correcto</p>
+                        <p *ngIf="campoNoValido('telefono')">* El telefono es obligatorio</p>
+                    </div>
+                </div> -->
+                <div class="form-actions form-center text-center m-t-20">
+                    <button style="margin: 10px" type="submit" class="btn btn-success" >  <i class="fa fa-check"></i>Crear proveedor</button>
+                    <button style="margin-left: 10px" routerLink="../proveedor" type="button" class="btn btn-inverse">Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
