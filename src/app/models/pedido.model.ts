@@ -1,3 +1,4 @@
+import { Timestamp } from "rxjs/internal/operators/timestamp";
 export class Pedido{
     constructor(
         public id: BigInteger,
@@ -5,7 +6,7 @@ export class Pedido{
         public destino: string,
         public estado: number,
         public cliente_id: BigInteger,
-        
+        public deleted_at: Timestamp<any>
     ){}
 
 }

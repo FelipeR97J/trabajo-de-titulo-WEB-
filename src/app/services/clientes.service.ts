@@ -39,6 +39,9 @@ export class ClientesService {
     );
   };
   
-
+  
+  getClientesDisponibles (){
+    return this.http.get<any>(`${base_url}/clientes-disponibles`)
+  }
   
 }

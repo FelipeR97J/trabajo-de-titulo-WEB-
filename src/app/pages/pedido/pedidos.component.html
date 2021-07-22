@@ -35,7 +35,7 @@
                     </div>
                     <div class="col">
                         <div class="text-right">
-                            <a class="btn btn-primary" routerLink="./../crearinsumo" type="submit" class="btn btn-success">
+                            <a class="btn btn-primary" routerLink="./../crearPedidos" type="submit" class="btn btn-success">
                                 <!-- <i class="fa fa-hospital-o"></i> -->
                                 Crear pedido
                                 <i class="fa fa-check"></i>
@@ -52,6 +52,7 @@
                                 <th>Destino</th>
                                 <th>Estado</th>
                                 <th>Cliente</th>
+                                <th class="text-nowrap text-center">Estado</th>
                                 <th class="text-nowrap text-center">Detalle</th>
                                 <th class="text-nowrap text-center">Acciones</th>
                             </tr>
@@ -64,11 +65,13 @@
                                 <td>{{pedido.estado}}</td>
                                 <td>{{pedido.cliente.nombre}}</td>
                                 <td class="text-nowrap text-center">
+                                    <a href="#" class="cursor" data-toggle="tooltip" data-original-title="Borrar"> <i class="fa fa-close text-danger"></i> </a>
+                                </td>
+                                <td class="text-nowrap text-center">
                                     <a href="#" data-toggle="tooltip" data-original-title="Detalle"> <i class="fa fa-list text-inverse m-r-10 "></i> </a>
                                 </td>
                                 <td class="text-nowrap text-center">
                                     <a href="#" data-toggle="tooltip" data-original-title="Editar"> <i class="fa fa-pencil text-inverse m-r-10"></i> </a>
-                                    <a href="#" class="cursor" data-toggle="tooltip" data-original-title="Borrar"> <i class="fa fa-close text-danger"></i> </a>
                                 </td>
                             </tr>
 

@@ -56,6 +56,7 @@
                                 <th>Fecha Factura</th>
                                 <th>Proveedor</th>
                                 <th>Valor</th>
+                                <th class="text-nowrap text-center">Estado</th>
                                 <th class="text-nowrap text-center">Detalle</th>
                                 <th class="text-nowrap text-center">Acciones</th>
                             </tr>
@@ -68,13 +69,13 @@
                                 <td>{{factura.proveedor.nombre}}</td>
                                 <td>{{factura.valor_total}}</td>
                                 <td class="text-nowrap text-center">
+                                    <a href="#" data-toggle="tooltip" data-original-title="Borrar"> <i class="fa fa-close text-danger"></i> </a>
+                                </td>
+                                <td class="text-nowrap text-center">
                                     <a [routerLink]="['./../verdetalleF', factura.id]" data-toggle="tooltip" data-original-title="Detalle"> <i class="fa fa-list text-inverse m-r-10 "></i> </a>
                                 </td>
                                 <td class="text-nowrap text-center">
-
                                     <a [routerLink]="['./../crear-detalle-factura', factura.id]" data-toggle="tooltip" data-original-title="Editar"> <i class="fa fa-pencil text-inverse m-r-10"></i> </a>
-                                    <a href="#" data-toggle="tooltip" data-original-title="Borrar"> <i class="fa fa-close text-danger"></i> </a>
-
                                 </td>
                             </tr>
 
