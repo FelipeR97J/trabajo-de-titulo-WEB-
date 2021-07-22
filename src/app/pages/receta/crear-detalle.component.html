@@ -12,7 +12,7 @@
                             <input class="form-control" maxlength="30" type="text" placeholder="" formControlName="nombre" readonly>
                         </div>
                     </div>
- 
+
 
                     <div class="form-group m-t-20 col-4">
                         <label class="control-label">Producto </label>
@@ -22,13 +22,13 @@
                                     {{producto.nom_producto}}
                                  </option>
                         </select>
-                    </div> 
+                    </div>
                     <div class="form-group m-t-20 col-2">
                         <label>Litros base</label>
                         <input type="number" min="0" class="form-control" placeholder="" formControlName="litros_base" readonly>
-                    </div>    
+                    </div>
                 </div>
-                <div class="row">
+                <!-- <div class="row">
                     <div class="col">
                         <label class="control-label">Agregar ingredientes</label>
                         <button style="margin: 5px" 
@@ -37,16 +37,15 @@
                         (click)="AgregarIngrediente()"
                         >
                         <i class="fa fa-plus"></i> </button>
-    
                     </div>
-                </div>
+                </div> -->
             </form>
 
             <form class="form-horizontal form-material" autocomplete="off" (ngSubmit)="crearDetalle()" [formGroup]="form">
                 <ng-container formArrayName="detalle">
                     <ng-container *ngFor="let detalleForm of detalle.controls; let i = index">
                         <div class="row" [formGroup]="detalleForm">
-                            
+
                             <div class="form-group m-t-20 col-6">
                                 <label class="control-label">Ingrediente</label>
                                 <select class="form-control custom-select" data-placeholder="" tabindex="1" formControlName="insumo_id">
@@ -58,38 +57,40 @@
                                      </option>
                                      
                                 </select>
-             
+
                             </div>
-                            
-        
-        
+
+
+
                             <div class="form-group m-t-20 col-2">
                                 <label>cantidad</label>
                                 <input type="number" min="0" class="form-control" placeholder="" formControlName="cantidad">
-                            </div>  
+                            </div>
 
                             <div class="form-group m-t-20 col-2">
-                                <button style="margin: 5px" 
+                                <!-- <button style="margin: 5px" 
                                         type="button" 
                                         class="btn btn-info btn-circle"
                                         (click)="AgregarIngrediente()"
                                         >
-                                        <i class="fa fa-plus"></i> </button>
-                                <button 
-                                        style="margin-left: 5px" 
-                                        type="button" 
-                                        class="btn btn-danger btn-circle"
-                                        (click)="QuitarIngrediente(i)"
-                                        ><i class="fa fa-times"></i> </button>
-                            </div> 
+                                        <i class="fa fa-plus"></i> </button> -->
+                                <button style="margin-left: 5px" type="button" class="btn btn-danger btn-circle" (click)="QuitarIngrediente(i)"><i class="fa fa-times"></i> </button>
+                            </div>
 
                         </div>
                     </ng-container>
-                    
-                </ng-container>
-                
+                    <div class="row">
+                        <div class="col text-center">
+                            <label class="control-label">Agregar ingredientes</label>
+                            <button style="margin: 5px" type="button" class="btn btn-info btn-circle" (click)="AgregarIngrediente()">
+                            <i class="fa fa-plus"></i> </button>
+                        </div>
+                    </div>
 
-                
+                </ng-container>
+
+
+
 
 
                 <div class="form-actions form-center text-center m-t-20">
@@ -102,4 +103,3 @@
         </div>
     </div>
 </div>
-

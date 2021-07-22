@@ -69,6 +69,8 @@ import { VerDetalleFComponent } from './factura/ver-detalle.component';
 import { CrearDespachoComponent } from './despacho/crear-despacho.component';
 import { EditarDespachoComponent } from './despacho/editar-despacho.component';
 import { CrearPedidoComponent } from './pedido/crear-pedido.component';
+import { CrearDetallePedidoComponent } from './pedido/crear-detalle-pedido.component';
+import { VerDetallePedidoComponent } from './pedido/ver-detalle-pedido.component';
 
 
 
@@ -142,7 +144,7 @@ const routes: Routes = [
             { path: 'despachos', component:DespachosComponent, data: {titulo: 'Despachos'}},
             { path: 'crearDespacho', component:CrearDespachoComponent, data: {titulo: 'Crear despacho'}},
             { path: 'editarDespacho/:id', component:EditarDespachoComponent, data: {titulo: 'Editar Despacho'}},
-
+            
 
             { path: 'vehiculos', component:VehiculosComponent, data: {titulo: 'Vehiculos'}},
             { path: 'crearvehiculo', component:CrearVehiculoComponent, data: {titulo: 'Crear vehiculo'}},
@@ -151,8 +153,9 @@ const routes: Routes = [
 
             { path: 'pedidos', component:PedidosComponent, data: {titulo: 'Pedidos'}},
             { path: 'crearPedidos', component:CrearPedidoComponent, data: {titulo: 'Crear pedido'}},
+            { path: 'crear-detalle-pedido/:id', component:CrearDetallePedidoComponent, data: {titulo: 'Agregar detalle'}},
+            { path: 'verdetalleP/:id', component:VerDetallePedidoComponent, data: {titulo: 'Ver detalle'}},
 
-            
             { path: 'categoria', component:CategoriasComponent, data: {titulo: 'Categorias'}},
             { path: 'crearcategoria', component:CrearCategoriaComponent, data: {titulo: 'Crear categoria'}},
             { path: 'editarcategoria/:id', component:EditarCategoriaComponent, data: {titulo: 'Editar categoria'}},

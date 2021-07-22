@@ -17,7 +17,7 @@ import { Producto } from 'src/app/models/producto.model';
   ]
 })
 export class VerDetalleComponent implements OnInit {
-
+  public formSubmitted = false;
   data: Receta[];
   data1: RecetaDetalle[];
   data2: Producto[];
@@ -107,7 +107,7 @@ export class VerDetalleComponent implements OnInit {
       (receta:Receta) => {
   
         const {nombre,producto_id,litros_base} = receta;
-        // console.log(rut, nombre,email,cargo_id)
+      
         this.formC.
         setValue({nombre,producto_id,litros_base});
        this.recetaSeleccioanda = receta;
@@ -168,5 +168,32 @@ export class VerDetalleComponent implements OnInit {
         console.log(err)
       }
     })
+  }
+
+
+  
+  actualizarCabeceraReceta(  ){
+    this.formSubmitted = true;  
+      const idData = {
+        id: this.recetaSeleccioanda.id,
+        ...this.formC.value,
+      }
+      console.log(idData)
+      this.recetaService.actualizarReceta(idData)
+      .subscribe(resp =>{
+        console.log(resp)
+        if(!this.actualizarCabeceraReceta){
+          Swal.fire('Error','Upps!, algo salio mal', 'error');
+        }{
+          Swal.fire('Información','Se ha actualizado el registro', 'success');
+          // return this.router.navigateByUrl('../usuarios');
+          return this.goBack();
+        }
+      },(err) => 
+      {
+        Swal.fire('Error',err.message, 'error');
+      }
+       
+      )
   }
 }

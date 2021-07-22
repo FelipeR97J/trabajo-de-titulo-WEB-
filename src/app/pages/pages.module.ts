@@ -69,6 +69,7 @@ import { EditarDespachoComponent } from './despacho/editar-despacho.component';
 import { CrearPedidoComponent } from './pedido/crear-pedido.component';
 import { EditarPedidoComponent } from './pedido/editar-pedido.component';
 import { VerDetallePedidoComponent } from './pedido/ver-detalle-pedido.component';
+import { CrearDetallePedidoComponent } from './pedido/crear-detalle-pedido.component';
 
 
 
@@ -137,6 +138,7 @@ import { VerDetallePedidoComponent } from './pedido/ver-detalle-pedido.component
     CrearPedidoComponent,
     EditarPedidoComponent,
     VerDetallePedidoComponent,
+    CrearDetallePedidoComponent,
 
   ],
   exports: [

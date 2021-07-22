@@ -1,7 +1,7 @@
 <div class="col">
     <div class="card">
         <div class="card-body ">
-            <form class="form-horizontal form-material" autocomplete="off" [formGroup]="formC">
+            <form class="form-horizontal form-material" autocomplete="off" [formGroup]="formC" (ngSubmit)="actualizarCabeceraReceta()">
                 <!-- <a href="javascript:void(0)" class="text-center db"><img src="../assets/images/logo-icon.png" alt="Home" /><br/><img src="../assets/images/logo-text.png" alt="Home" /></a> -->
                 <h3 class="box-title m-t-40 m-b-0 text-center">Detalle de la receta #{{almacenarID}}</h3>
 
@@ -9,14 +9,14 @@
                     <div class="form-group m-t-20 col-4">
                         <label class="control-label">Nombre Receta</label>
                         <div class="col-xs-12">
-                            <input class="form-control" maxlength="30" type="text" placeholder="" formControlName="nombre" disabled="disabled">
+                            <input class="form-control" maxlength="30" type="text" placeholder="" formControlName="nombre">
                         </div>
                     </div>
 
 
                     <div class="form-group m-t-20 col-4">
                         <label class="control-label">Producto Final</label>
-                        <select class="form-control custom-select" data-placeholder="" tabindex="1" formControlName="producto_id" disabled="disabled">
+                        <select class="form-control custom-select" data-placeholder="" tabindex="1" formControlName="producto_id">
                             <option value="">Seleccione producto</option >
                                 <option  *ngFor="let producto of productos" value="{{producto.id}}" >
                                     {{producto.nom_producto}}
@@ -25,8 +25,13 @@
                     </div>
                     <div class="form-group m-t-20 col-2">
                         <label>Litros base</label>
-                        <input type="number" min="0" class="form-control" placeholder="" formControlName="litros_base" disabled="disabled">
+                        <input type="number" min="0" class="form-control" placeholder="" formControlName="litros_base">
                     </div>
+                </div>
+
+                <div class="form-actions form-center text-center">
+                    <button style="margin: 10px" type="submit" class="btn btn-success">  <i class="fa fa-check"></i>Actualizar</button>
+
                 </div>
 
             </form>

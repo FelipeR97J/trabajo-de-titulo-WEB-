@@ -39,4 +39,8 @@ export class DespachosService {
     return this.http.delete<any>(`${base_url}/despachos/${despacho.id}`)
     
   }
+
+  getDespachosDisponibles (){
+    return this.http.get<any>(`${base_url}/despachos-disponibles`)
+  }
 }
