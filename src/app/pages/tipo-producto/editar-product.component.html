@@ -2,9 +2,7 @@
     <div class="card">
         <div class="card-body ">
 
-            <form class="form-horizontal form-material" autocomplete="off" (ngSubmit)="actualizarTipoProducto()" [formGroup]="EditarTipoProducto" >
-
-                <!-- <a href="javascript:void(0)" class="text-center db"><img src="../assets/images/logo-icon.png" alt="Home" /><br/><img src="../assets/images/logo-text.png" alt="Home" /></a> -->
+            <form class="form-horizontal form-material" autocomplete="off" (ngSubmit)="actualizarTipoProducto()" [formGroup]="EditarTipoProducto">
                 <h3 class="box-title m-t-40 m-b-0 text-center">Editar tipo de producto</h3>
 
                 <div class="row">
@@ -14,19 +12,14 @@
                             <input class="form-control" maxlength="45" type="text" placeholder="" formControlName="nombre">
                         </div>
                     </div>
-                    <!-- <div class="form-group m-t-20 col-6">
-                        <label class="control-label">Descripción</label>
-                        <div class="col-xs-12">
-                            <input class="form-control" maxlength="50" type="text" placeholder="" formControlName="descripcion">
-                        </div>
-                    </div> -->
+
                     <div class="form-group m-t-20 col-6">
 
                         <div class="col-xs-12">
                             <label>Descripción</label>
                             <textarea class="form-control" maxlength="45" rows='1' formControlName="descripcion"></textarea>
                         </div>
-           
+
                     </div>
 
                 </div>

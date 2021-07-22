@@ -111,15 +111,15 @@ export class EditarProductComponent implements OnInit {
   }
 
 
-  // campoNoValido(campo: string): boolean {
-  //   if (
-  //     this.EditarTipoProducto.get(campo).invalid && 
-  //     this.formSubmitted ){
-  //     return true;
-  //   } else{
-  //     return false;
+  campoNoValido(campo: string): boolean {
+    if (
+      this.EditarTipoProducto.get(campo).invalid && 
+      this.formSubmitted ){
+      return true;
+    } else{
+      return false;
 
-  //   }
-  // };
+    }
+  };
 }
 

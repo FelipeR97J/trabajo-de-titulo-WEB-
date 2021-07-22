@@ -48,8 +48,9 @@
                         <thead>
                             <tr>
                                 <th>ID</th>
-                                <th>Nombre</th>
                                 <th>Categoria</th>
+                                <th>Nombre</th>
+                                <th>Unidad Medida</th>
                                 <th>Stock</th>
                                 <th>Stock Critico</th>
                                 <th class="text-nowrap text-center">Estado</th>
@@ -59,8 +60,9 @@
                         <tbody>
                             <tr *ngFor="let insumo of insumos | slice: desde:hasta">
                                 <td>{{insumo.id}}</td>
-                                <td>{{insumo.nombre}}</td>
                                 <td>{{insumo.categoria.nom_categoria}}</td>
+                                <td>{{insumo.nombre}}</td>
+                                <td>{{insumo.unidad_medida.abreviatura}}</td>
                                 <td>{{insumo.stock}}</td>
                                 <td>{{insumo.stock_critico}}</td>
                                 <td class="text-nowrap text-center">
