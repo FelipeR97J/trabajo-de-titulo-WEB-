@@ -70,6 +70,7 @@
 
                         </tbody>
                     </table>
+                    <h4 *ngIf="categorias.length == 0" class="text-center m-t-10">No se encontraron registros</h4>
                 </div>
                 <mat-paginator [length]="categorias.length" [pageSize]="pageSize" (page)="cambiarPagina($event)">
 

@@ -31,7 +31,7 @@
                 <div class="row">
                     <div class="col-2">
                         <div class="text-left">
-                             <input type="text" class="form-control" placeholder="Buscar cargo..." (keyup)='buscar(textTermino.value)' #textTermino />
+                            <input type="text" class="form-control" placeholder="Buscar cargo..." (keyup)='buscar(textTermino.value)' #textTermino />
                         </div>
                     </div>
 
@@ -81,6 +81,7 @@
 
                         </tbody>
                     </table>
+                    <h4 *ngIf="cargos.length == 0" class="text-center m-t-10">No se encontraron registros</h4>
                 </div>
                 <mat-paginator [length]="cargos.length" [pageSize]="pageSize" (page)="cambiarPagina($event)">
 

@@ -73,6 +73,7 @@
 
                         </tbody>
                     </table>
+                    <h4 *ngIf="unidades.length == 0" class="text-center m-t-10">No se encontraron registros</h4>
                 </div>
 
                 <mat-paginator [length]="unidades.length" [pageSize]="pageSize" (page)="cambiarPagina($event)">

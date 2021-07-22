@@ -74,6 +74,7 @@
                             </tr>
                         </tbody>
                     </table>
+                    <h4 *ngIf="usuarios.length == 0" class="text-center m-t-10">No se encontraron registros</h4>
                 </div>
                 <!-- PAGINACIÓN -->
                 <mat-paginator [length]="usuarios.length" [pageSize]="pageSize" (page)="cambiarPagina($event)">

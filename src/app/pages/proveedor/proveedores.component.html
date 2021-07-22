@@ -63,7 +63,7 @@
                                 <td>{{proveedor.telefono}}</td>
                                 <td>{{proveedor.email}}</td>
                                 <td class="text-nowrap text-center">
-                                    <a (click)="eliminarProveedor(proveedor)" class="cursor" data-toggle="tooltip" data-original-title="Borrar"> 
+                                    <a (click)="eliminarProveedor(proveedor)" class="cursor" data-toggle="tooltip" data-original-title="Borrar">
                                         <i *ngIf="!proveedor.deleted_at" class="fa fa-ban text-danger "></i> <i *ngIf="proveedor.deleted_at" class="fa fa-check text-success"></i>
                                     </a>
                                 </td>
@@ -74,6 +74,7 @@
 
                         </tbody>
                     </table>
+                    <h4 *ngIf="proveedores.length == 0" class="text-center m-t-10">No se encontraron registros</h4>
                 </div>
 
                 <mat-paginator [length]="proveedores.length" [pageSize]="pageSize" (page)="cambiarPagina($event)">

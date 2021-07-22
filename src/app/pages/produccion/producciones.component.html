@@ -79,7 +79,7 @@
 
                         </tbody>
                     </table>
-                    <!-- <h4 ngif="producciones.length==0, !cargando" class="text-center">No se han encontrado registros</h4> -->
+                    <h4 *ngIf="producciones.length == 0" class="text-center m-t-10">No se encontraron registros</h4>
                 </div>
 
                 <mat-paginator [length]="producciones.length" [pageSize]="pageSize" (page)="cambiarPagina($event)">

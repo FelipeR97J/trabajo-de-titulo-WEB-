@@ -75,13 +75,13 @@
 
                         </tbody>
                     </table>
+                    <h4 *ngIf="despachos.length == 0" class="text-center m-t-10">No se encontraron registros</h4>
                 </div>
 
                 <mat-paginator [length]="despachos.length" [pageSize]="pageSize" (page)="cambiarPagina($event)">
 
                 </mat-paginator>
-                <!-- <button class="btn btn-secondary">Anteriores</button> &nbsp;
-                <button class="btn btn-secondary">Siguientes</button> -->
+
 
             </div>
         </div>

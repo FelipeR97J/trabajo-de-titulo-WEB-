@@ -80,6 +80,7 @@
 
                         </tbody>
                     </table>
+                    <h4 *ngIf="facturas.length == 0" class="text-center m-t-10">No se encontraron registros</h4>
                 </div>
 
                 <mat-paginator [length]="facturas.length" [pageSize]="pageSize" (page)="cambiarPagina($event)">
