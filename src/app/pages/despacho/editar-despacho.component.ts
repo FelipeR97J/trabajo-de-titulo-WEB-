@@ -92,11 +92,11 @@ export class EditarDespachoComponent implements OnInit {
 
 
 
-
   goBack() {
     this.router.navigate(['./dashboard/despachos']);
     
   }
+
   actualizarDespacho(  ){
     this.formSubmitted = true;
 
