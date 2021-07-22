@@ -44,7 +44,7 @@
                     </div>
                 </div>
                 <div class="table-responsive m-t-10">
-                    <table class="table table-bordered">
+                    <table class="table table-bordered color-table dark-table">
                         <thead>
                             <tr>
                                 <th>ID</th>
@@ -65,7 +65,9 @@
                                 <td>{{pedido.estado}}</td>
                                 <td>{{pedido.cliente.nombre}} {{pedido.cliente.apellido}}</td>
                                 <td class="text-nowrap text-center">
-                                    <a href="#" class="cursor" data-toggle="tooltip" data-original-title="Borrar"> <i class="fa fa-close text-danger"></i> </a>
+                                    <a (click)="eliminarPedido(pedido)" class="cursor" data-toggle="tooltip" data-original-title="Borrar">
+                                        <i *ngIf="!pedido.deleted_at" class="fa fa-ban text-danger "></i> <i *ngIf="pedido.deleted_at" class="fa fa-check text-success"></i>
+                                    </a>
                                 </td>
                                 <td class="text-nowrap text-center">
                                     <a [routerLink]="['./../verdetalleP', pedido.id]" data-toggle="tooltip" data-original-title="Detalle"> <i class="fa fa-list text-inverse m-r-10 "></i> </a>

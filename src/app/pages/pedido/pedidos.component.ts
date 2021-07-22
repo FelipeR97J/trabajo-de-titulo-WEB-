@@ -67,4 +67,44 @@ export class PedidosComponent implements OnInit {
     this.desde = e.pageIndex * e.pageSize;
     this.hasta = this.desde + e.pageSize;
   }
+
+  eliminarPedido( pedido: Pedido){
+    
+
+    Swal.fire({
+      title: 'Estás seguro?',
+      text: `Estas a punto de ${pedido.deleted_at ? 'activar' : 'desactivar' } el pedido: ${ pedido.fecha_pedido }`,
+      icon: 'question',
+      showCancelButton: true,
+      confirmButtonColor: '#3085d6',
+      cancelButtonColor: '#d33',
+      cancelButtonText: 'No, cancelar',
+      confirmButtonText: 'Aceptar'
+    }).then((result) => {
+      if (result.isConfirmed) {
+        this.pedidosService.eliminarPedido(pedido).subscribe(
+          resp => {
+            if (resp.status == 0){ 
+              this.ngOnInit();
+              Swal.fire('Pedido Activo',
+              `El pedido: ${pedido.fecha_pedido} fue activado correctamente`,
+              'success'
+              );
+              console.log(resp)
+            }else{
+              console.log(resp)
+              this.ngOnInit();
+              Swal.fire('Pedido Desactivada',
+              `${pedido.fecha_pedido} fue desactivado correctamente.`,
+              'warning'
+              );
+            }
+
+          }        
+        );
+      }(err) => {
+        console.log(err)
+      }
+    })
+  }
 }

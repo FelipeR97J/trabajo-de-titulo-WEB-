@@ -33,5 +33,10 @@ export class PedidosService {
     return this.http.put(`${base_url}/pedidos/${pedido.id}`,pedido
     );
   };
+
+  eliminarPedido(pedido: Pedido){
+    return this.http.delete<any>(`${base_url}/pedidos/${pedido.id}`)
+    
+  }
   
 }
