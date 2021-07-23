@@ -59,7 +59,7 @@ export class CrearProduccionComponent implements OnInit {
 
     this.crearProduccionForm = this.fb.group({
 
-      cantidad_litros: [ '', Validators.required],
+      cantidad_litros: [ 0, Validators.required],
       fecha_produccion: [ '',[Validators.required, ]],
       receta_id:[ '',Validators.required],
       users_id:[ '',Validators.required],

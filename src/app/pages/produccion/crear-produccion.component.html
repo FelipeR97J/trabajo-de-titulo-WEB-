@@ -83,11 +83,13 @@
                                 <td>{{ i + 1}}</td>
                                 <td>{{detalle.insumo.nombre}}</td>
                                 <td>{{detalle.cantidad}}</td>
-                                <td>{{detalle.cantidad}}</td>
+                                <td>{{detalle.cantidad*((crearProduccionForm.controls.cantidad_litros.value)/(crearProduccionForm.controls.litros_base.value)) }}</td>
+                                <!-- <td>{{(crearProduccionForm.get('cantidad_litros').value) }}</td> -->
                                 <td></td>
 
 
                             </tr>
+
 
                         </tbody>
                     </table>
