@@ -66,8 +66,8 @@
                         <tbody>
                             <tr *ngFor="let detalle of detalles | slice: desde:hasta let i = index">
                                 <td>{{ i + 1}}</td>
-                                <td>{{detalle.despacho.fecha_despacho}}</td>
-                                <td>{{detalle.despacho.vehiculo_id}}</td>
+                                <td>{{detalle.despacho.fecha_despacho | date:'dd/MM/yyyy'}}</td>
+                                <td>{{detalle.despacho.vehiculo.patente | uppercase}}</td>
                                 <td>{{detalle.producto.nom_producto}}</td>
                                 <td>{{detalle.cantidad}}</td>
 

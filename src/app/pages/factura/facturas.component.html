@@ -65,7 +65,7 @@
                             <tr *ngFor="let factura of facturas | slice: desde:hasta">
                                 <td>{{factura.id}}</td>
                                 <td>{{factura.folio}}</td>
-                                <td>{{factura.fecha_factura}}</td>
+                                <td>{{factura.fecha_factura | date:'dd/MM/yyyy'}}</td>
                                 <td>{{factura.proveedor.nombre}}</td>
                                 <td>{{ factura.valor_total | currency:'CLP $ ' }}</td>
                                 <td class="text-nowrap text-center">

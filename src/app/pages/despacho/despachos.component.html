@@ -58,7 +58,7 @@
                         <tbody>
                             <tr *ngFor="let despacho of despachos | slice: desde:hasta">
                                 <td>{{despacho.id}}</td>
-                                <td>{{despacho.fecha_despacho}}</td>
+                                <td>{{despacho.fecha_despacho | date:'dd/MM/yyyy'}}</td>
                                 <td>{{despacho.estado_despacho}}</td>
                                 <td>{{despacho.vehiculo.patente}}</td>
                                 <td class="text-nowrap text-center">
