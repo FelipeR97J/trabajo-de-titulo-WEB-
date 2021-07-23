@@ -58,8 +58,8 @@ export class EditarInsumoComponent implements OnInit {
     this.editarInsumos = this.fb.group({
 
       nombre: [ '', Validators.required],
-      stock: [ '',[Validators.required, ]],
-      stock_critico: [ '',[Validators.required, ]],
+      kilos: [ '',[Validators.required, ]],
+      kilos_minimos: [ '',[Validators.required, ]],
       categoria_id:[ '',Validators.required],
       unidad_medida_id:[ '',Validators.required],
      
@@ -94,10 +94,10 @@ export class EditarInsumoComponent implements OnInit {
     this.insumoService.getInsumoID(id).subscribe(
       (insumo:Insumo) => {
 
-        const {nombre,stock,stock_critico,categoria_id,unidad_medida_id} = insumo;
+        const {nombre,kilos,kilos_minimos,categoria_id,unidad_medida_id} = insumo;
         // console.log(rut, nombre,email,cargo_id)
         this.editarInsumos.
-        setValue({nombre,stock,stock_critico,categoria_id,unidad_medida_id});
+        setValue({nombre,kilos,kilos_minimos,categoria_id,unidad_medida_id});
        this.insumoSeleccionado = insumo;
       }
     )

@@ -51,8 +51,8 @@
                                 <th>Categoria</th>
                                 <th>Nombre</th>
                                 <th>Unidad Medida</th>
-                                <th>Stock</th>
-                                <th>Stock Critico</th>
+                                <th>Kilos</th>
+                                <th>Kilos Minimos</th>
                                 <th class="text-nowrap text-center">Estado</th>
                                 <th class="text-nowrap text-center">Acciones</th>
                             </tr>
@@ -63,8 +63,10 @@
                                 <td>{{insumo.categoria.nom_categoria}}</td>
                                 <td>{{insumo.nombre}}</td>
                                 <td>{{insumo.unidad_medida.abreviatura}}</td>
-                                <td>{{insumo.stock}}</td>
-                                <td>{{insumo.stock_critico}}</td>
+                                <td>{{insumo.kilos}}</td>
+                                <td>{{insumo.kilos_minimos}}</td>
+                                <!-- <td>{{insumo.stock}}</td>
+                                <td>{{insumo.stock_critico}}</td> -->
                                 <td class="text-nowrap text-center">
 
                                     <a (click)="eliminarInsumo(insumo)" class="cursor" data-toggle="tooltip" data-original-title="Borrar">

@@ -47,8 +47,8 @@ export class CrearInsumosComponent {
     this.crearInsumo = this.fb.group({
 
       nombre: [ '', Validators.required],
-      stock: [ '',[Validators.required, ]],
-      stock_critico: [ '',[Validators.required, ]],
+      kilos: [ '',[Validators.required, ]],
+      kilos_minimos: [ '',[Validators.required, ]],
       categoria_id:[ '',Validators.required],
       unidad_medida_id:[ '',Validators.required],
      
