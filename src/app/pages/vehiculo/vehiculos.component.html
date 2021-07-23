@@ -57,7 +57,7 @@
                         <tbody>
                             <tr *ngFor="let vehiculo of vehiculos | slice: desde:hasta">
                                 <td>{{vehiculo.id}}</td>
-                                <td>{{vehiculo.patente}}</td>
+                                <td>{{vehiculo.patente | uppercase }}</td>
                                 <td>{{vehiculo.estado}}</td>
                                 <td class="text-nowrap text-center">
 

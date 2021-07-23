@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 import { Router } from '@angular/router';
 import { HttpClient } from '@angular/common/http';
 import { environment } from '../../environments/environment';
+import { ProduccionForm } from '../interfaces/produccion-form.interface';
 const base_url = environment.base_url;
 
 
@@ -14,5 +15,9 @@ export class ProduccionService {
 
   getProducciones(){
     return this.http.get<any>(`${base_url}/producciones`)
+  }
+
+  CrearProduccion(formData: ProduccionForm){
+    return this.http.post<any>(`${base_url}/producciones`,formData)
   }
 }

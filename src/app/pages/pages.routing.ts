@@ -71,6 +71,7 @@ import { EditarDespachoComponent } from './despacho/editar-despacho.component';
 import { CrearPedidoComponent } from './pedido/crear-pedido.component';
 import { CrearDetallePedidoComponent } from './pedido/crear-detalle-pedido.component';
 import { VerDetallePedidoComponent } from './pedido/ver-detalle-pedido.component';
+import { CrearProduccionComponent } from './produccion/crear-produccion.component';
 
 
 
@@ -120,7 +121,8 @@ const routes: Routes = [
             { path: 'editarTipoProducto/:id', component:EditarProductComponent, data: {titulo: 'Editar tipo de producto'}},
 
             { path: 'produccion', component:ProduccionesComponent, data: {titulo: 'Producciones'}},
-
+            { path: 'crearProduccion', component:CrearProduccionComponent, data: {titulo: 'Crear produccion'}},
+            
             { path: 'almacenaje', component:AlmacenajesComponent, data: {titulo: 'Almacenajes'}},
             { path: 'crearalmacenaje', component:CrearAlmacenajeComponent, data: {titulo: 'Crear Almacenaje'}},
             { path: 'editaralmacenaje/:id', component:EditarAlmacenajeComponent, data: {titulo: 'Editar Almacenaje'}},

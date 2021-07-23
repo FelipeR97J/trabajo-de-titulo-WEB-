@@ -40,7 +40,9 @@ export class RecetaService {
     );
   };
   
-
+  getRecetasDisponibles (){
+    return this.http.get<any>(`${base_url}/recetas-disponibles`)
+  }
   
 }
 

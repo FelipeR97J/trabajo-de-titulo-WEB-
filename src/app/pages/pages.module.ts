@@ -70,6 +70,7 @@ import { CrearPedidoComponent } from './pedido/crear-pedido.component';
 import { EditarPedidoComponent } from './pedido/editar-pedido.component';
 import { VerDetallePedidoComponent } from './pedido/ver-detalle-pedido.component';
 import { CrearDetallePedidoComponent } from './pedido/crear-detalle-pedido.component';
+import { CrearProduccionComponent } from './produccion/crear-produccion.component';
 
 
 
@@ -139,6 +140,7 @@ import { CrearDetallePedidoComponent } from './pedido/crear-detalle-pedido.compo
     EditarPedidoComponent,
     VerDetallePedidoComponent,
     CrearDetallePedidoComponent,
+    CrearProduccionComponent,
 
   ],
   exports: [

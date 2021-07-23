@@ -124,4 +124,8 @@ export class UsuarioService {
     return this.http.get<any>(`${base_url}/cargos-disponibles`)
   }
 
+
+  getUsuariosDisponibles (){
+    return this.http.get<any>(`${base_url}/usuarios-disponibles`)
+  }
 }

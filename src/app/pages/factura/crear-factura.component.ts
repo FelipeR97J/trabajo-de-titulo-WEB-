@@ -42,7 +42,7 @@ export class CrearFacturaComponent implements OnInit {
       folio: [ '', Validators.required],
       fecha_factura: [ '',[Validators.required, ]],
       proveedor_id:[ '',Validators.required],
-      valor_total:[ ''],
+      valor_total:[ '0'],
 
      
     },{    }

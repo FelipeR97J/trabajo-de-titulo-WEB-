@@ -1,3 +1,5 @@
+import { Timestamp } from "rxjs/internal/operators/timestamp";
+
 export class Produccion {
 
     constructor(
@@ -8,6 +10,6 @@ export class Produccion {
        public receta_id: BigInteger, 
        public users_id: BigInteger,
 
- 
+       public deleted_at: Timestamp<any>
     ){}
 }
