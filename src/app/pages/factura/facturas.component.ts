@@ -3,6 +3,7 @@ import { PageEvent } from '@angular/material/paginator';
 import { Factura } from 'src/app/models/factura.model';
 import { BusquedasService } from 'src/app/services/busquedas.service';
 import { FacturasService } from 'src/app/services/facturas.service';
+import Swal from 'sweetalert2';
 @Component({
   selector: 'app-facturas',
   templateUrl: './facturas.component.html',
@@ -62,4 +63,46 @@ export class FacturasComponent implements OnInit {
     this.desde = e.pageIndex * e.pageSize;
     this.hasta = this.desde + e.pageSize;
   }
+
+  
+  eliminarFactura( factura: Factura){
+    
+
+    Swal.fire({
+      title: 'Estás seguro?',
+      text: `Estas a punto de ${factura.deleted_at ? 'activar' : 'desactivar' } la factura: #${ factura.folio }`,
+      icon: 'question',
+      showCancelButton: true,
+      confirmButtonColor: '#3085d6',
+      cancelButtonColor: '#d33',
+      cancelButtonText: 'No, cancelar',
+      confirmButtonText: 'Aceptar'
+    }).then((result) => {
+      if (result.isConfirmed) {
+        this.facturasService.eliminarFactura(factura).subscribe(
+          resp => {
+            if (resp.status == 0){ 
+              this.ngOnInit();
+              Swal.fire('Factura Activada',
+              `Factura con folio #${factura.folio}  fue activado correctamente`,
+              'success'
+              );
+              console.log(resp)
+            }else{
+              console.log(resp)
+              this.ngOnInit();
+              Swal.fire('Factura Desactivada',
+              `Factura con folio #${factura.folio} fue desactivado correctamente.`,
+              'warning'
+              );
+            }
+
+          }        
+        );
+      }(err) => {
+        console.log(err)
+      }
+    })
+  }
+
 }

@@ -69,7 +69,9 @@
                                 <td>{{factura.proveedor.nombre}}</td>
                                 <td>{{factura.valor_total}}</td>
                                 <td class="text-nowrap text-center">
-                                    <a href="#" data-toggle="tooltip" data-original-title="Borrar"> <i class="fa fa-close text-danger"></i> </a>
+                                    <a (click)="eliminarFactura(factura)" class="cursor" data-toggle="tooltip" data-original-title="Borrar">
+                                        <i *ngIf="!factura.deleted_at" class="fa fa-ban text-danger "></i> <i *ngIf="factura.deleted_at" class="fa fa-check text-success"></i>
+                                    </a>
                                 </td>
                                 <td class="text-nowrap text-center">
                                     <a [routerLink]="['./../verdetalleF', factura.id]" data-toggle="tooltip" data-original-title="Detalle"> <i class="fa fa-list text-inverse m-r-10 "></i> </a>
