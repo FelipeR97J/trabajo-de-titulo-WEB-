@@ -6,77 +6,22 @@
         <div class="card">
             <div class="card-body">
 
-                <form class="form-horizontal form-material" autocomplete="off" id="loginform" (ngSubmit)="crearUsuario()" [formGroup]="registerForm">
-
-                    <!-- <a href="javascript:void(0)" class="text-center db"><img src="../assets/images/logo-icon.png" alt="Home" /><br/><img src="../assets/images/logo-text.png" alt="Home" /></a> -->
-                    <h3 class="box-title m-t-40 m-b-0 text-center">Creación de usuario</h3>
-
-                    <div class="form-group m-t-20">
-                        <div class="col-xs-12">
-                            <input class="form-control" type="text" placeholder="RUT" formControlName="rut">
-                        </div>
-                    </div>
-                    <div class="form-group m-t-20">
-                        <div class="col-xs-12">
-                            <input class="form-control" type="text" placeholder="Nombre" formControlName="name">
-                        </div>
-                    </div>
-                    <div class="form-group ">
-                        <div class="col-xs-12">
-                            <input class="form-control" type="text" placeholder="Email" formControlName="email">
-                        </div>
-                    </div>
-                    <div class="form-group">
-                        <label>Direccion</label>
-                        <input type="text" class="form-control" placeholder="Dirrección" formControlName="direccion">
-                    </div>
-                    <div class="form-group">
-                        <label class="control-label">Fecha de nacimiento</label>
-                        <input type="date" class="form-control" placeholder="dd/mm/yyyy" formControlName="fecha_nacimiento">
-                    </div>
-                    <div class="form-group">
-                        <label class="control-label">Genero</label>
-                        <select class="form-control custom-select" formControlName="sexo">
-                        <option value="Masculino">Masculino</option>
-                        <option value="Femenino">Femenino</option>
-                        <option value="Otros">Otros</option>
-                    </select>
-                        <!-- <small class="form-control-feedback">Selecciona genero</small> -->
-                    </div>
-                    <div class="form-group">
-                        <label class="control-label">Cargo </label>
-                        <select class="form-control custom-select" data-placeholder="Choose a Category" tabindex="1" formControlName="cargo_id">
-                        <option *ngFor="let cargo of cargos" value="{{cargo.id}}">
-                           {{cargo.id}}-{{cargo.nom_cargo}}
-                        </option>
-                    </select>
-                    </div>
-                    <div class="form-group ">
-                        <div class="col-xs-12">
-                            <input class="form-control" type="password" placeholder="Ingrese Contraseña" formControlName="password">
-                        </div>
-                    </div>
-                    <div class="form-group">
-                        <div class="col-xs-12">
-                            <input class="form-control" type="password" placeholder="Confirmar Contraseña" formControlName="remember_token">
-                        </div>
-                    </div>
+                <form class="form-horizontal form-material" autocomplete="off" id="loginform">
 
 
+                    <h3 class="box-title m-t-40 m-b-0 text-center">Seguimiento</h3>
                     <div class="row">
-                        <div class="col text-danger">
-                            <p *ngIf="campoNoValido('rut')">El rut es obligatorio</p>
-                            <p *ngIf="campoNoValido('name')">El nombre es obligatorio</p>
-                            <p *ngIf="campoNoValido('email')">El email es obligatorio</p>
-                            <p *ngIf="campoNoValido('fecha_nacimiento')">La fecha de nacimiento es obligatoria</p>
-                            <p *ngIf="contrasenasNoValidas()">Las contraseñas deben ser identicas</p>
-                            <!-- <p>{{errorCorreo}}</p> -->
+                        <div class="form-group m-t-20 col-8">
+                            <div class="col text-center">
+                                <input class="form-control" type="number" placeholder="Ingrese el número de seguimiento" (keyup)='buscar(textTermino.value)' #textTermino>
+                            </div>
+                        </div>
+
+                        <div class="form-actions form-center m-t-10 col-2">
+                            <button style="margin: 10px" type="submit" class="btn btn-success"> <i class="fa fa-check"></i>Buscar</button>
                         </div>
                     </div>
-                    <div class="form-actions form-center text-center m-t-20">
-                        <button style="margin: 10px" type="submit" class="btn btn-success"> <i class="fa fa-check"></i>Crear usuario</button>
-                        <button style="margin-left: 10px" routerLink="/dashboard" href="./usuarios" type="button" class="btn btn-inverse">Cancelar</button>
-                    </div>
+
 
                     <!-- <div class="form-group m-b-0">
                     <div class="col-sm-12 text-center">

@@ -38,5 +38,12 @@ export class PedidosService {
     return this.http.delete<any>(`${base_url}/pedidos/${pedido.id}`)
     
   }
+
   
+
+  
+  seguimiento( seguimiento: number ){
+    return this.http.get<any>(`${base_url}/seguimiento/${seguimiento}`
+    )
+  };
 }

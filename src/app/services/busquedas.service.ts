@@ -28,4 +28,12 @@ export class BusquedasService {
   ){
     return this.http.get<any[]>(`${base_url}/${tipo}/search/${termino}`).pipe(map( (resp: any) => resp))
    }
+
+   
+  seguimiento(
+    tipo:'seguimiento',
+    termino:number
+  ){
+    return this.http.get<any[]>(`${base_url}/${tipo}/${termino}`).pipe(map( (resp: any) => resp))
+   }
 }
