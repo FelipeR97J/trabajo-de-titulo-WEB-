@@ -48,10 +48,12 @@
                         <thead>
                             <tr>
                                 <th>ID</th>
+                                <th>N° seguimiento</th>
                                 <th>Fecha pedido</th>
                                 <th>Destino</th>
                                 <th>Estado</th>
                                 <th>Cliente</th>
+
                                 <th class="text-nowrap text-center">Estado</th>
                                 <th class="text-nowrap text-center">Detalle</th>
                                 <th class="text-nowrap text-center">Acciones</th>
@@ -60,6 +62,7 @@
                         <tbody>
                             <tr *ngFor="let pedido of pedidos | slice: desde:hasta">
                                 <td>{{pedido.id}}</td>
+                                <td>{{pedido.seguimiento}}</td>
                                 <td>{{pedido.fecha_pedido | date:'dd/MM/yyyy'}}</td>
                                 <td>{{pedido.destino}}</td>
                                 <td>{{pedido.estado}}</td>

@@ -9,13 +9,13 @@
                     <div class="form-group m-t-20 col-3">
                         <label class="control-label">Folio</label>
                         <div class="col-xs-12">
-                            <input class="form-control" min="0" maxlength="30" type="number" placeholder="" formControlName="folio">
+                            <input class="form-control" min="0" maxlength="30" type="number" placeholder="" formControlName="folio" disabled="disabled">
                         </div>
                     </div>
 
                     <div class="form-group m-t-20 col-3">
                         <label class="control-label">Proveedor </label>
-                        <select class="form-control custom-select" data-placeholder="" tabindex="1" formControlName="proveedor_id">
+                        <select class="form-control custom-select" data-placeholder="" tabindex="1" formControlName="proveedor_id" disabled="disabled">
                             <option value="">Seleccione proveedor</option>
                             <option *ngFor="let proveedor of proveedores" value="{{proveedor.id}}">
                             
@@ -27,23 +27,16 @@
 
                     <div class="form-group m-t-20 col-3">
                         <label class="control-label">Fecha de nacimiento</label>
-                        <input type="date" class="form-control" placeholder="dd/mm/yyyy" formControlName="fecha_factura">
+                        <input type="date" class="form-control" placeholder="dd/mm/yyyy" formControlName="fecha_factura" disabled="disabled">
 
                     </div>
                     <div class="form-group m-t-20 col-3">
-                        <label>Litros base</label>
-                        <input type="number" min="0" class="form-control" placeholder="" formControlName="valor_total">
+                        <label>Valor total</label>
+                        <input type="number" min="0" class="form-control" placeholder="" formControlName="valor_total" disabled="disabled">
                     </div>
 
                 </div>
-                <div class="row">
-                    <div class="col">
-                        <label class="control-label">Agregar ingredientes</label>
-                        <button style="margin: 5px" type="button" class="btn btn-info btn-circle" (click)="AgregarIngrediente()">
-                        <i class="fa fa-plus"></i> </button>
 
-                    </div>
-                </div>
             </form>
 
             <form class="form-horizontal form-material" autocomplete="off" (ngSubmit)="crearDetalle()" [formGroup]="form">
@@ -51,40 +44,47 @@
                     <ng-container *ngFor="let detalleForm of detalle.controls; let i = index">
                         <div class="row" [formGroup]="detalleForm">
 
-                            <div class="form-group m-t-20 col-6">
+                            <div class="form-group m-t-20 col-4">
                                 <label class="control-label">Ingrediente</label>
                                 <select class="form-control custom-select" data-placeholder="" tabindex="1" formControlName="insumo_id">
                                     <option value="">Seleccione un ingrediente</option>
                                     <option *ngFor="let insumo of insumos" value="{{insumo.id}}">
-                            
                                         {{insumo.id}}-{{insumo.nombre}}
-                 
                                      </option>
-                                     
                                 </select>
-
                             </div>
 
 
 
                             <div class="form-group m-t-20 col-2">
                                 <label>Cantidad</label>
-                                <input type="number" min="0" class="form-control" placeholder="" formControlName="cantidad">
+                                <input type="number" min="0" class="form-control" placeholder="0" formControlName="cantidad">
+                            </div>
+                            <div class="form-group m-t-20 col-2">
+                                <label>Kilos por unidad</label>
+                                <input type="number" min="0" class="form-control" placeholder="0" formControlName="kilos_base">
                             </div>
                             <div class="form-group m-t-20 col-2">
                                 <label>Valor unitario</label>
-                                <input type="number" min="0" class="form-control" placeholder="" formControlName="precio_unitario">
+                                <input type="number" min="0" class="form-control" placeholder="0" formControlName="precio_unitario">
                             </div>
 
                             <div class="form-group m-t-20 col-2">
-                                <button style="margin: 5px" type="button" class="btn btn-info btn-circle" (click)="AgregarIngrediente()">
-                                        <i class="fa fa-plus"></i> </button>
+                                <!-- <button style="margin: 5px" type="button" class="btn btn-info btn-circle" (click)="AgregarIngrediente()">
+                                        <i class="fa fa-plus"></i> </button> -->
                                 <button style="margin-left: 5px" type="button" class="btn btn-danger btn-circle" (click)="QuitarIngrediente(i)"><i class="fa fa-times"></i> </button>
                             </div>
 
                         </div>
                     </ng-container>
+                    <div class="row text-center">
+                        <div class="col">
+                            <label class="control-label">Agregar ingredientes</label>
+                            <button style="margin: 5px" type="button" class="btn btn-info btn-circle" (click)="AgregarIngrediente()">
+                            <i class="fa fa-plus"></i> </button>
 
+                        </div>
+                    </div>
                 </ng-container>
 
 

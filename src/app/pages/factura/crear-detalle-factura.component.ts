@@ -96,6 +96,7 @@ AgregarIngrediente(){
     factura_id:[this.almacenarID, Validators.required],
     insumo_id:['', Validators.required],
     cantidad:['', Validators.required],
+    kilos_base:['', Validators.required],
     precio_unitario:['', Validators.required],
   });
   this.detalle.push(detalleForm);

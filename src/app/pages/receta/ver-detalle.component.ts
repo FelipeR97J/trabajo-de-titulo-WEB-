@@ -193,7 +193,6 @@ export class VerDetalleComponent implements OnInit {
       {
         Swal.fire('Error',err.message, 'error');
       }
-       
       )
-  }
+     }
 }

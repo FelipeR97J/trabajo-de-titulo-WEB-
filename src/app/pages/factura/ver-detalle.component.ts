@@ -32,7 +32,7 @@ export class VerDetalleFComponent implements OnInit {
 
 
 
-
+  public formSubmitted = false;
   public cargando: boolean =true;
 
   crud_operation = {is_new:false, is_visible: false}
@@ -166,4 +166,28 @@ export class VerDetalleFComponent implements OnInit {
     console.log(detalle);
     this.modalFacturaService.abrirModal();
   }
+
+  actualizarCabeceraFactura(  ){
+    this.formSubmitted = true;  
+      const idData = {
+        id: this.facturaSeleccioanda.id,
+        ...this.formC.value,
+      }
+      console.log(idData)
+      this.facturaService.actualizarFactura(idData)
+      .subscribe(resp =>{
+        console.log(resp)
+        if(!this.actualizarCabeceraFactura){
+          Swal.fire('Error','Upps!, algo salio mal', 'error');
+        }{
+          Swal.fire('Información','Se ha actualizado el registro', 'success');
+          // return this.router.navigateByUrl('../usuarios');
+          return this.goBack();
+        }
+      },(err) => 
+      {
+        Swal.fire('Error',err.message, 'error');
+      }
+      )
+     }
 }

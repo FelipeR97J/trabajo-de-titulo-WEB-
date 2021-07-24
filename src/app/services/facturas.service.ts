@@ -27,7 +27,11 @@ export class FacturasService {
   };
 
   eliminarFactura(Factura: Factura){
-    return this.http.delete<any>(`${base_url}/facturas/${Factura.id}`)
-    
+    return this.http.delete<any>(`${base_url}/facturas/${Factura.id}`) 
   }
+
+  actualizarFactura( factura: Factura){
+    return this.http.put(`${base_url}/facturas/${factura.id}`,factura
+    );
+  };
 }

@@ -1,7 +1,7 @@
 <div class="col">
     <div class="card">
         <div class="card-body ">
-            <form class="form-horizontal form-material" autocomplete="off" [formGroup]="formC">
+            <form class="form-horizontal form-material" autocomplete="off" [formGroup]="formC" (ngSubmit)="actualizarCabeceraFactura()">
                 <!-- <a href="javascript:void(0)" class="text-center db"><img src="../assets/images/logo-icon.png" alt="Home" /><br/><img src="../assets/images/logo-text.png" alt="Home" /></a> -->
                 <h3 class="box-title m-t-40 m-b-0 text-center">Detalle de la factura #{{almacenarID}}</h3>
 
@@ -31,12 +31,16 @@
 
                     </div>
                     <div class="form-group m-t-20 col-3">
-                        <label>Litros base</label>
-                        <input type="number" min="0" class="form-control" placeholder="" formControlName="valor_total">
+                        <label>Valor total</label>
+                        <input type="number" min="0" class="form-control" placeholder="" formControlName="valor_total" disabled="disabled">
                     </div>
 
                 </div>
 
+                <div class="form-actions form-center text-center">
+                    <button style="margin: 10px" type="submit" class="btn btn-success">  <i class="fa fa-check"></i>Actualizar</button>
+
+                </div>
 
             </form>
 
@@ -51,7 +55,10 @@
                                 <th>N°</th>
                                 <th>Insumo</th>
                                 <th>Cantidad</th>
+                                <th>Kilos unitarios</th>
+                                <th>Subtotal kilos</th>
                                 <th>Precio unitario</th>
+                                <th>Subtotal</th>
                                 <th class="text-nowrap text-center">Acciones</th>
                             </tr>
                         </thead>
@@ -60,8 +67,10 @@
                                 <td>{{ i + 1}}</td>
                                 <td>{{detalle.insumo.nombre}}</td>
                                 <td>{{detalle.cantidad}}</td>
+                                <td>{{detalle.kilos_base}}</td>
+                                <td>{{detalle.subtotal_kilos}}</td>
                                 <td>{{detalle.precio_unitario | currency:'CLP $ '}}</td>
-
+                                <td>{{detalle.subtotal | currency:'CLP $ '}}</td>
 
 
 
@@ -75,6 +84,7 @@
 
                         </tbody>
                     </table>
+                    <h4 *ngIf="detalles.length == 0" class="text-center m-t-10">No se encontraron registros</h4>
                 </div>
 
                 <mat-paginator [length]="detalles.length" [pageSize]="pageSize" (page)="cambiarPagina($event)">

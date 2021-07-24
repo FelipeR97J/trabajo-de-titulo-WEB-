@@ -7,14 +7,14 @@
                 <h3 class="box-title m-t-40 m-b-0 text-center">Crear producción</h3>
 
                 <div class="row">
-                    <div class="form-group m-t-20 col-3">
+                    <div class="form-group m-t-20 col-2">
                         <label class="control-label">Litros a producir</label>
                         <div class="col-xs-12">
                             <input class="form-control" min="0" maxlength="30" type="number" placeholder="" formControlName="cantidad_litros">
                         </div>
                     </div>
 
-                    <div class="form-group m-t-20 col-3">
+                    <div class="form-group m-t-20 col-2">
                         <label class="control-label">Receta</label>
                         <select class="form-control custom-select" data-placeholder="" (change)="cargardetalle($event.target.value)" tabindex="1" formControlName="receta_id">
                             <option value="">Seleccione receta</option>
@@ -25,14 +25,14 @@
                              </option>
                         </select>
                     </div>
-                    <div class="form-group m-t-20 col-3">
+                    <div class="form-group m-t-20 col-2">
                         <label class="control-label">Litros base</label>
                         <div class="col-xs-12">
                             <input class="form-control" min="0" maxlength="30" type="number" placeholder="" formControlName="litros_base" disabled="disabled">
                         </div>
                     </div>
 
-                    <div class="form-group m-t-20 col-3">
+                    <div class="form-group m-t-20 col-2">
                         <label class="control-label">Encargado </label>
                         <select class="form-control custom-select" data-placeholder="" tabindex="1" formControlName="users_id">
                             <option value="">Seleccione encargado</option>
@@ -44,7 +44,7 @@
                         </select>
                     </div>
 
-                    <div class="form-group m-t-20 col-3">
+                    <div class="form-group m-t-20 col-2">
                         <label class="control-label">Fecha de produccion</label>
                         <input type="date" class="form-control" placeholder="dd/mm/yyyy" formControlName="fecha_produccion">
 

@@ -7,7 +7,7 @@ export class FacturaDetalle {
         public insumo_id: BigInteger,
         public cantidad: number,
         public precio_unitario:number,
-
+        public kilos_base: number,
         public deleted_at: Timestamp<any>
 
     ){}

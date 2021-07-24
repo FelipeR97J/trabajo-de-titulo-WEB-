@@ -4,7 +4,8 @@ export class Pedido{
         public id: BigInteger,
         public fecha_pedido: Date,
         public destino: string,
-        public estado: number,
+        public estado: string,
+        public seguimiento: number,
         public cliente_id: BigInteger,
         public deleted_at: Timestamp<any>
     ){}
