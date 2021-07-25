@@ -9,7 +9,7 @@ import { environment } from '../../environments/environment';
 const base_url = environment.base_url;
 
 import { DetalleFForm } from '../interfaces/detalleF-form.interface';
-import { FacturaDetalle } from '../models/factura-detalle.moda';
+import { FacturaDetalle } from '../models/factura-detalle.model';
 
 @Injectable({
   providedIn: 'root'
@@ -38,8 +38,8 @@ export class DetalleFacturaService {
 
 
   actualizarDetalle( facturaDetalle: FacturaDetalle){
-    
     return this.http.put(`${base_url}/detallefacturas/${facturaDetalle.factura_id}/${facturaDetalle.insumo_id}`,facturaDetalle
     );
   };
+
 }

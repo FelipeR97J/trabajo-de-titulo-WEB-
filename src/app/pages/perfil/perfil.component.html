@@ -11,16 +11,17 @@
                         <label for="exampleInputuname">RUT</label>
                         <div class="input-group">
                             <div class="input-group-addon"><i class="ti-user"></i></div>
-                            <input type="text" class="form-control" maxlength="14" id="exampleInputuname"
-                                formControlName="rut" placeholder="Rut" readonly>
+                            <input type="text" class="form-control" maxlength="14" id="exampleInputuname" formControlName="rut" placeholder="Rut" readonly>
                         </div>
                     </div>
                     <div class="form-group col-6">
                         <label for="exampleInputuname">Nombre</label>
                         <div class="input-group">
                             <div class="input-group-addon"><i class="ti-user"></i></div>
-                            <input type="text" class="form-control" maxlength="50" id="exampleInputuname"
-                                formControlName="nombre" placeholder="Nombre">
+                            <input type="text" class="form-control" maxlength="50" id="exampleInputuname" formControlName="nombre" placeholder="Nombre">
+                        </div>
+                        <div class="col text-danger " *ngIf="campoNoValido">
+                            <p *ngIf="campoNoValido('nombre')">* El nombre es obligatorio</p>
                         </div>
                     </div>
                 </div>
@@ -31,43 +32,43 @@
                         <label for="exampleInputuname">Apellido</label>
                         <div class="input-group">
                             <div class="input-group-addon"><i class="ti-user"></i></div>
-                            <input type="text" class="form-control" maxlength="50" id="exampleInputuname"
-                                formControlName="apellido" placeholder="Apellido">
+                            <input type="text" class="form-control" maxlength="50" id="exampleInputuname" formControlName="apellido" placeholder="Apellido">
+                        </div>
+                        <div class="col text-danger " *ngIf="campoNoValido">
+                            <p *ngIf="campoNoValido('apellido')">* El apellido es obligatorio</p>
                         </div>
                     </div>
+
                     <div class="form-group col-6">
                         <label for="exampleInputEmail1">Email</label>
                         <div class="input-group">
                             <div class="input-group-addon"><i class="ti-email"></i></div>
-                            <input type="email" class="form-control" maxlength="50" id="exampleInputEmail1"
-                                formControlName="email" placeholder="email">
+                            <input type="email" class="form-control" maxlength="50" id="exampleInputEmail1" formControlName="email" placeholder="email">
+                        </div>
+                        <div class="col text-danger " *ngIf="campoNoValido">
+                            <p *ngIf="campoNoValido('email')">* El email es obligatorio</p>
+                            <p *ngIf="emailValido('email')">* El email no es correcto</p>
                         </div>
                     </div>
-                    <!-- <div class="form-group">
-                        <label for="exampleInputuname">Cargo</label>
-                        <div class="input-group">
-                            <div class="input-group-addon"><i class="ti-email"></i></div>
-                            <input type="text" class="form-control" id="exampleInputEmail1" formControlName="nom_cargo" placeholder="Cargo">
-                        </div>
-                    </div> -->
+
 
                 </div>
 
-                <!-- <select nombre="" id="">
-                    <option *ngFor="let cargo of cargos" value="cargo.id">
-                        {{cargo.nom_cargo}}
-                    </option>
-                </select> -->
                 <div class="row">
                     <div class="form-group col-6">
                         <label class="control-label">Fecha de nacimiento</label>
-                        <input type="date" class="form-control" [max]="this.fechaformada" placeholder="dd/mm/yyyy"
-                            formControlName="fecha_nacimiento">
+                        <input type="date" class="form-control" [max]="this.fechaformada" placeholder="dd/mm/yyyy" formControlName="fecha_nacimiento">
+                        <div class="col text-danger " *ngIf="campoNoValido">
+                            <p *ngIf="campoNoValido('fecha_nacimiento')">* La fecha de nacimiento es obligatoria</p>
+                            <p *ngIf="fechaNoValida('fecha_nacimiento')">* La fecha ingresada no es válida </p>
+                        </div>
                     </div>
 
                     <div class="form-group col-6">
                         <label>Direccion</label>
-                        <input type="text" class="form-control" maxlength="50" formControlName="direccion">
+                        <div class="col-xs-12">
+                            <input type="text" class="form-control" maxlength="50" formControlName="direccion">
+                        </div>
                     </div>
                 </div>
 
@@ -80,17 +81,22 @@
                             <option value="Femenino">Femenino</option>
                             <option value="Otros">Otros</option>
                         </select>
-    
+                        <div class="col text-danger " *ngIf="campoNoValido">
+                            <p *ngIf="campoNoValido('sexo')">* El género es obligatorio</p>
+                        </div>
                     </div>
+
                     <div class="form-group col-6">
                         <label class="control-label">Cargo </label>
-                        <select class="form-control custom-select" data-placeholder="Choose a Category" tabindex="1"
-                            formControlName="cargo_id">
+                        <select class="form-control custom-select" data-placeholder="Choose a Category" tabindex="1" formControlName="cargo_id">
                             <option value="">Seleccione un cargo</option>
                             <option *ngFor="let cargo of cargos" value="{{cargo.id}}">
                                 {{cargo.id}}-{{cargo.nom_cargo}}
                             </option>
                         </select>
+                        <div class="col text-danger " *ngIf="campoNoValido">
+                            <p *ngIf="campoNoValido('cargo_id')">* El cargo es obligatorio</p>
+                        </div>
                     </div>
                 </div>
 
@@ -100,30 +106,32 @@
                         <label for="pwd1">Contraseña</label>
                         <div class="input-group">
                             <div class="input-group-addon"><i class="ti-lock"></i></div>
-                            <input type="password" class="form-control" id="pwd1" maxlength="15"
-                                placeholder="Ingrese Contraseña" formControlName="password">
+                            <input type="password" class="form-control" id="pwd1" maxlength="15" placeholder="Ingrese Contraseña" formControlName="password">
+                        </div>
+                        <div class="col text-danger " *ngIf="campoNoValido">
+                            <p *ngIf="campoNoValido('password')">* Debe ingresar contraseña</p>
+                            <p *ngIf="contrasenasNoValidas()">* Las contraseñas deben ser idénticas</p>
                         </div>
                     </div>
+
                     <div class="form-group col-6">
                         <label for="pwd2">Confirmar Contraseña</label>
                         <div class="input-group">
                             <div class="input-group-addon"><i class="ti-lock"></i></div>
-                            <input type="password" class="form-control" id="pwd2" maxlength="15"
-                                placeholder="Ingrese Contraseña" formControlName="remember_token">
+                            <input type="password" class="form-control" id="pwd2" maxlength="15" placeholder="Ingrese Contraseña" formControlName="remember_token">
+                        </div>
+                        <div class="col text-danger" *ngIf="campoNoValido">
+                            <p *ngIf="campoNoValido('remember_token')">* Debe ingresar confirmación de contraseña</p>
+                            <p *ngIf="contrasenasNoValidas()">* Las contraseñas deben ser idénticas</p>
                         </div>
                     </div>
                 </div>
 
 
-                <button type="submit" class="btn btn-success waves-effect waves-light m-r-10"
-                    >
-                    <i class="fa fa-save"></i>
+                <button type="submit" class="btn btn-success waves-effect waves-light m-r-10">
+                    <i class="fa fa-save"></i>Guardar</button>
 
-
-                    Guardar</button>
-                <!-- <button type="submit" class="btn btn-inverse waves-effect waves-light">Cancelar</button> -->
             </form>
         </div>
     </div>
 </div>
-<!-- [disabled]="perfilForm.invalid" -->

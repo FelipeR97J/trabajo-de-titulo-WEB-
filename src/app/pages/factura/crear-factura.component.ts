@@ -44,7 +44,6 @@ export class CrearFacturaComponent implements OnInit {
       proveedor_id:[ '',Validators.required],
       valor_total:[ '0'],
 
-     
     },{    }
     
     );
@@ -53,13 +52,8 @@ export class CrearFacturaComponent implements OnInit {
 
     this.proveedorService.getProveedoresDisponibles().subscribe( resp => {
       this.data1 = resp
-      console.log(this.data1,'aloja')
       this.proveedores = this.data1
-      
-      console.log(this.proveedores, 'traigo unidades');
       return this.proveedores
-
-
     });
 
 
@@ -78,28 +72,22 @@ export class CrearFacturaComponent implements OnInit {
     if (this.crearFactura.invalid){
       return;
     }else{
-
       this.facturaService.CrearFactura(this.crearFactura.value)
       .subscribe( resp => {
-        console.log('Factura creada')
-        console.log(resp)
         Swal.fire('Aviso','Factura creada con exito.', 'success');
         return this.goBack();
       }, (err) => {
-        if (err.error){
-          this.error = (err.error);
-          Swal.fire('Error', this.error.toString(), 'error');
+          if (err.error){
+            this.error = (err.error);
+            Swal.fire('Error', this.error.toString(), 'error');
+          }
         }
-
-        
-      }
-
       );
     }
   }
+  
   goBack() {
-    this.router.navigate(['./dashboard/factura']);
-    
+    this.router.navigate(['./dashboard/factura']); 
   }
 
 
@@ -108,7 +96,6 @@ export class CrearFacturaComponent implements OnInit {
       return true;
     } else{
       return false;
-
     }
   }
   

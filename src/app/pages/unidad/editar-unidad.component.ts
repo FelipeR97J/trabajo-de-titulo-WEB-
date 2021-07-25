@@ -41,7 +41,7 @@ export class EditarUnidadComponent implements OnInit {
     this.editarUnidad = this.fb.group({
 
       nom_unidad:   ['', [Validators.required, ]],
-      abreviatura:  ['', Validators.required],
+      abreviatura:  ['', ],
   
      
     },{    }
@@ -77,17 +77,10 @@ export class EditarUnidadComponent implements OnInit {
 
   actualizarUnidad(  ){
     this.formSubmitted = true;
-
-    
       const idData = {
-
         id: this.unidadSeleccionado.id,
-
         ...this.editarUnidad.value,
-
       }
-
-      //this.editUserForm.value
       this.unidadService.actualizarUnidad(idData)
       .subscribe(resp =>{
         console.log(resp)
@@ -95,20 +88,29 @@ export class EditarUnidadComponent implements OnInit {
           Swal.fire('Error','Upps!, algo salio mal', 'error');
         }{
           Swal.fire('Información','Se ha actualizado el registro', 'success');
-          // return this.router.navigateByUrl('../usuarios');
           return this.goBack();
         }
-  
-      },(err) => 
-      {
-
-        Swal.fire('Error',err.message, 'error');
-      }
-       
-      )
-    
-    
- 
+      },(err) => {
+        if (err.error.nom_unidad){
+          this.error = (err.error.nom_unidad);
+          Swal.fire('Error', this.error.toString(), 'error');
+          }else if(err.error){
+            this.error = (err.error);
+            Swal.fire('Error', this.error.toString(), 'error');
+        }
+      } 
+    ) 
   }
 
+  
+  campoNoValido(campo: string): boolean {
+    if (
+      this.editarUnidad.get(campo).invalid && 
+      this.formSubmitted ){
+      return true;
+    } else{
+      return false;
+
+    }
+  };
 } 

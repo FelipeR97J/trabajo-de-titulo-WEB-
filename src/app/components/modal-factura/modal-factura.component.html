@@ -6,24 +6,24 @@
                     <h4 class="modal-title">Actualizacion de registro</h4>
                     <button type="button" class="close cursor" data-dismiss="modal" aria-hidden="true" (click)="cerrarModal()">×</button>
                 </div>
-                <div class="modal-body">
+                <div class="modal-body" *ngIf="muestraDetalle">
                     <form class="form p-t-20">
                         <div class="row">
                             <div class="form-group col-3">
                                 <label for="recipient-name" class="control-label">Insumo:</label>
-                                <input type="text" class="form-control" id="recipient-name" disabled="disabled">
+                                <input type="text" class="form-control" id="recipient-name" disabled="disabled" [value]="detalleModal.insumo.nombre">
                             </div>
                             <div class="form-group col-3">
                                 <label for="message-text" class="control-label">Cantidad:</label>
-                                <input type="number" class="form-control" id="recipient-name">
+                                <input type="number" class="form-control" id="recipient-name" [value]="detalleModal.cantidad">
                             </div>
                             <div class="form-group col-3">
-                                <label for="message-text" class="control-label">Valor unitario:</label>
-                                <input type="number" class="form-control" id="recipient-name">
+                                <label for="message-text" class="control-label">Kilos base</label>
+                                <input type="number" class="form-control" id="recipient-name" [value]="detalleModal.kilos_base">
                             </div>
                             <div class="form-group col-3">
-                                <label for="message-text" class="control-label">kilos base:</label>
-                                <input type="number" class="form-control" id="recipient-name">
+                                <label for="message-text" class="control-label">Precio unitario</label>
+                                <input type="number" class="form-control" id="recipient-name" [value]="detalleModal.precio_unitario">
                             </div>
                         </div>
 
@@ -31,7 +31,7 @@
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-danger waves-effect" (click)="cerrarModal()" data-dismiss="modal">Cancelar</button>
-                    <button type="button" class="btn btn-info waves-effect waves-light">Actualizar</button>
+                    <button type="button" class="btn btn-info waves-effect waves-light" sb>Actualizar</button>
                 </div>
             </div>
         </div>

@@ -29,8 +29,6 @@ export class CrearProductComponent implements OnInit {
     nombre: ['', [Validators.required, ]],
     descripcion:  ['', Validators.required],
 
-
-
   },{
    
     
@@ -61,7 +59,6 @@ export class CrearProductComponent implements OnInit {
 
       return;
     }else{
-
       this.tipoProductoService.CrearTipoProducto(this.crearTipoProducto.value)
       .subscribe( resp => {
         console.log('Tipo producto creado')
@@ -69,14 +66,11 @@ export class CrearProductComponent implements OnInit {
         Swal.fire('Aviso','Tipo producto creado con exito.', 'success');
         return this.goBack();
       }, (err) => {
-        if (err.error){
-          this.error = (err.error);
-          Swal.fire('Error', this.error.toString(), 'error');
+          if (err.error){
+            this.error = (err.error);
+            Swal.fire('Error', this.error.toString(), 'error');
+          }
         }
-
-        
-      }
-
       );
     }
   };
@@ -93,8 +87,6 @@ export class CrearProductComponent implements OnInit {
       return true;
     } else{
       return false;
-
     }
   };
-
 }

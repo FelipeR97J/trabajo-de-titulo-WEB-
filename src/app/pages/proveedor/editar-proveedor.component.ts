@@ -29,17 +29,6 @@ export class EditarProveedorComponent implements OnInit {
               ) 
               {  }
 
-    
-  // public proveedorForm = this.fb.group({
-  //   rut_proveedor: ['', [Validators.required, ValidateRut]],
-  //   nombre: ['', Validators.required],
-  //   email: ['',[Validators.required,Validators.email]],
-  //   direccion: ['',[Validators.required]],
-  //   nombre_contacto:['',Validators.required],
-  //   telefono:['',Validators.required],
-
-
-  // },{  });
 
   ngOnInit(): void {
     this.cargarProveedor(this.activateRoute.snapshot.params.id)
@@ -81,12 +70,10 @@ export class EditarProveedorComponent implements OnInit {
     
   editarProveedor(  ){
     this.formSubmitted = true;
-
       const idData = {
         id: this.proveedorSeleccionado.id,
             ...this.editProveedorForm.value,
       };
-
       this.proveedorService.actualizarProveedor(idData)
       .subscribe(resp =>{
         if(!this.editarProveedor){
@@ -95,43 +82,33 @@ export class EditarProveedorComponent implements OnInit {
           Swal.fire('Información','Se ha actualizado el registro', 'success');
           return this.goBack();
         };
-  
       },(err) => {
         console.log(err)
-        if (err.error.nombre){
+        if (err.error.rut_proveedor){
+          this.error = (err.error.rut_proveedor);
+          Swal.fire('Error', this.error.toString(), 'error');
+        }else if(err.error.nombre){
           this.error = (err.error.nombre);
           Swal.fire('Error', this.error.toString(), 'error');
-        } 
-        else if (err.error.email){
+        }else if(err.error.direccion){
+          this.error = (err.error.direccion);
+          Swal.fire('Error', this.error.toString(), 'error');
+        }else if(err.error.telefono){
+          this.error = (err.error.telefono);
+          Swal.fire('Error', this.error.toString(), 'error');
+        }else if(err.error.nombre_contacto){
+          this.error = (err.error.nombre_contacto);
+          Swal.fire('Error', this.error.toString(), 'error');
+        }else if(err.error.email){
           this.error = (err.error.email);
           Swal.fire('Error', this.error.toString(), 'error');
         }
-        else if (err.error.nombre_contacto){
-          this.error = (err.error.nombre_contacto);
-          Swal.fire('Error', this.error.toString(), 'error');
-        }
-        else if (err.error.telefono){
-          this.error = (err.error.telefono);
-          Swal.fire('Error', this.error.toString(), 'error');
-        }
-        else if (err.error.direccion){
-          this.error = (err.error.direccion);
-          Swal.fire('Error', this.error.toString(), 'error');
-        }
-        else if (err.error){
-          this.error = (err.error);
-          Swal.fire('Error', this.error.toString(), 'error');
-        }
-        
-        // console.warn(err.nom_cargo,'que cae');
-        // Swal.fire('Error',err.messages, 'error');
       }
     )
   };
 
   goBack() {
     this.router.navigate(['./dashboard/proveedor']);
-    
   };
 
   campoNoValido(campo: string): boolean {
@@ -139,7 +116,6 @@ export class EditarProveedorComponent implements OnInit {
       return true;
     } else{
       return false;
-
     }
   };
 
@@ -148,7 +124,6 @@ export class EditarProveedorComponent implements OnInit {
       return true;
     } else{
       return false;
-
     }
   };
 }

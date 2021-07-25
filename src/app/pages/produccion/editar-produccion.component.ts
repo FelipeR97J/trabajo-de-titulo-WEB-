@@ -1,0 +1,173 @@
+import { Component, OnInit } from '@angular/core';
+import { PageEvent } from '@angular/material/paginator';
+import Swal from 'sweetalert2';
+import { Validators, FormBuilder, FormGroup } from '@angular/forms';
+import { Router, ActivatedRoute } from '@angular/router';
+import { RecetaService } from '../../services/receta.service';
+import { UsuarioService } from '../../services/usuario.service';
+import { ProduccionService } from '../../services/produccion.service';
+import { DetalleRecetaService } from '../../services/detalle-receta.service';
+import { RecetaDetalle } from '../../models/receta-detalle.modal';
+import { Usuario } from '../../models/usuario.model';
+import { Receta } from '../../models/receta.model';
+import { Produccion } from '../../models/produccion.model';
+
+@Component({
+  selector: 'app-editar-produccion',
+  templateUrl: './editar-produccion.component.html',
+  styles: [
+  ]
+})
+export class EditarProduccionComponent implements OnInit {
+
+  public formSubmitted = false;
+  data1: Receta[];
+  public recetas: Receta[] = [];
+
+  public receta: Receta;
+
+  data2: Usuario[];
+  public usuarios: Usuario[] = [];
+
+  data3: RecetaDetalle[];
+  public detalles: RecetaDetalle[] = [];
+
+  public error;
+
+  public editarProduccionForm: FormGroup;
+
+
+  produccionSeleccionado: Produccion;
+  ///Paginacion
+  pageSize = 5;
+  desde:number = 0;
+  hasta:number = 5;
+  ///
+
+  constructor(
+    public recetaService: RecetaService,
+    public usuarioService: UsuarioService,
+    private produccionService: ProduccionService,
+    private recetaDetalleService: DetalleRecetaService,
+    private fb:FormBuilder,
+    private router: Router,
+    private activateRoute: ActivatedRoute,
+  ) {  
+    this.data1;
+    this.data2;
+
+    
+   }
+
+  ngOnInit(): void {
+    this.cargarProduccion(this.activateRoute.snapshot.params.id ),
+    // this.cargardetalle(this.editarProduccionForm.controls.receta_id.value)
+    // console.log(this.cargardetalle)
+    this.editarProduccionForm = this.fb.group({
+
+      cantidad_litros: [ 0, Validators.required],
+      fecha_produccion: [ '',[Validators.required, ]],
+      receta_id:[ '',Validators.required],
+      users_id:[ '',Validators.required],
+      litros_base:[0]
+     
+    },{    }
+    
+    );
+
+
+
+    this.recetaService.getRecetasDisponibles().subscribe( resp => {
+      this.data1 = resp
+      this.recetas = this.data1
+      return this.recetas
+
+
+    });
+    
+    this.usuarioService.getUsuariosDisponibles().subscribe( resp => {
+      this.data2 = resp
+      this.usuarios = this.data2
+      return this.usuarios
+    });
+
+    
+  };
+
+
+  cargarProduccion(id: number){
+    this.produccionService.getProduccionID(id).subscribe(
+      (produccion:Produccion) => {
+        const {cantidad_litros,fecha_produccion,receta_id,users_id} = produccion;
+        this.editarProduccionForm.
+        setValue({cantidad_litros,fecha_produccion,receta_id,users_id});
+       this.produccionSeleccionado = produccion;
+      }
+    )
+  }
+
+
+
+
+
+  actualizarProduccion(  ){
+    this.formSubmitted = true;
+      const idData = {
+        id: this.produccionSeleccionado.id,
+        ...this.editarProduccionForm.value,
+
+      }
+      this.produccionService.actualizarProduccion(idData)
+      .subscribe(resp =>{
+        console.log(resp)
+        if(!this.actualizarProduccion){
+          Swal.fire('Error','Upps!, algo salio mal', 'error');
+        }{
+          Swal.fire('Información','Se ha actualizado el registro', 'success');
+          return this.goBack();
+        }
+      },(err) => 
+      {
+        Swal.fire('Error',err.message, 'error');
+      }  
+    )
+  }
+
+  goBack() {
+    this.router.navigate(['./dashboard/produccion']);
+  }
+
+
+
+  cargardetalle(id: number){
+    this.detalles=[]
+    if(id){
+      this.recetaService.getRecetaID(id).subscribe(
+        resp => {
+          this.editarProduccionForm.controls['litros_base'].setValue(resp.litros_base)
+          this.detalles = resp.detalle
+        }
+      )
+    }
+  }
+
+
+  campoNoValido(campo: string): boolean {
+    if (this.editarProduccionForm.get(campo).invalid && this.formSubmitted){
+      return true;
+    } else{
+      return false;
+
+    }
+  }
+  
+
+  cambiarPagina(e:PageEvent){
+    console.log(e);
+    this.desde = e.pageIndex * e.pageSize;
+    this.hasta = this.desde + e.pageSize;
+  }
+
+
+
+}

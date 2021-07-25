@@ -13,6 +13,9 @@
                         <div class="col-xs-12">
                             <input class="form-control" maxlength="6" type="text" placeholder="" formControlName="patente">
                         </div>
+                        <div class="col text-danger " *ngIf="campoNoValido">
+                            <p *ngIf="campoNoValido('patente')">* La patente es obligatorio</p>
+                        </div>
                     </div>
                     <div class="form-group m-t-20 col-6">
                         <label class="control-label">Estado</label>
@@ -22,7 +25,11 @@
                             <option value="Fuera de servicio">Fuera de servicio</option>
                             <option value="Otros">Otros</option>
                         </select>
+                        <div class="col text-danger " *ngIf="campoNoValido">
+                            <p *ngIf="campoNoValido('estado')">* El estado es obligatorio</p>
+                        </div>
                     </div>
+
                 </div>
 
 

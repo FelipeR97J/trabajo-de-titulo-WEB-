@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import Swal from 'sweetalert2';
-import { FacturaDetalle } from '../../models/factura-detalle.moda';
+import { FacturaDetalle } from '../../models/factura-detalle.model';
 import { PageEvent } from '@angular/material/paginator';
 import { Factura } from '../../models/factura.model';
 import { Validators, FormBuilder } from '@angular/forms';
@@ -163,8 +163,9 @@ export class VerDetalleFComponent implements OnInit {
   }
 
   abrirModal(detalle: FacturaDetalle){
-    console.log(detalle);
-    this.modalFacturaService.abrirModal();
+
+    
+    this.modalFacturaService.abrirModal(detalle);
   }
 
   actualizarCabeceraFactura(  ){

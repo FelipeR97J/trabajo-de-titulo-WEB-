@@ -34,7 +34,6 @@ import { EditarCargoComponent } from './cargo/editar-cargo.component';
 import { CrearProveedorComponent } from './proveedor/crear-proveedor.component';
 import { EditarProveedorComponent } from './proveedor/editar-proveedor.component';
 import { CrearRecetasComponent } from './receta/crear-recetas.component';
-import { EditarRecetaComponent } from './receta/editar-receta.component';
 import { CrearInsumosComponent } from './insumo/crear-insumos.component';
 import { EditarInsumoComponent } from './insumo/editar-insumo.component';
 import { PedidosComponent } from './pedido/pedidos.component';
@@ -61,16 +60,15 @@ import { EditarProductComponent } from './tipo-producto/editar-product.component
 import { CrearDetalleComponent } from './receta/crear-detalle.component';
 import { VerDetalleComponent } from './receta/ver-detalle.component';
 import { CrearFacturaComponent } from './factura/crear-factura.component';
-import { EditarFacturaComponent } from './factura/editar-factura.component';
 import { VerDetalleFComponent } from './factura/ver-detalle.component';
 import { CrearDetalleFacturaComponent } from './factura/crear-detalle-factura.component';
 import { CrearDespachoComponent } from './despacho/crear-despacho.component';
 import { EditarDespachoComponent } from './despacho/editar-despacho.component';
 import { CrearPedidoComponent } from './pedido/crear-pedido.component';
-import { EditarPedidoComponent } from './pedido/editar-pedido.component';
 import { VerDetallePedidoComponent } from './pedido/ver-detalle-pedido.component';
 import { CrearDetallePedidoComponent } from './pedido/crear-detalle-pedido.component';
 import { CrearProduccionComponent } from './produccion/crear-produccion.component';
+import { EditarProduccionComponent } from './produccion/editar-produccion.component';
 
 
 
@@ -104,7 +102,6 @@ import { CrearProduccionComponent } from './produccion/crear-produccion.componen
     CrearProveedorComponent,
     EditarProveedorComponent,
     CrearRecetasComponent,
-    EditarRecetaComponent,
     CrearInsumosComponent,
     EditarInsumoComponent,
     PedidosComponent,
@@ -131,16 +128,16 @@ import { CrearProduccionComponent } from './produccion/crear-produccion.componen
     CrearDetalleComponent,
     VerDetalleComponent,
     CrearFacturaComponent,
-    EditarFacturaComponent,
+
     VerDetalleFComponent,
     CrearDetalleFacturaComponent,
     CrearDespachoComponent,
     EditarDespachoComponent,
     CrearPedidoComponent,
-    EditarPedidoComponent,
     VerDetallePedidoComponent,
     CrearDetallePedidoComponent,
     CrearProduccionComponent,
+    EditarProduccionComponent,
 
   ],
   exports: [

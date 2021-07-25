@@ -4,9 +4,9 @@
             <div class="card-body ">
                 <h3 class="box-title m-t-40 m-b-0 text-center">Creación de usuario</h3>
                 <form class="form-horizontal form-material" autocomplete="off" id="loginform" (ngSubmit)="crearUsuario()" [formGroup]="registerForm">
-                    
 
-                
+
+
                     <div class="row">
                         <div class="form-group m-t-20 col-6">
                             <label class="control-label">RUT</label>
@@ -20,7 +20,7 @@
                                 </div>
                             </div>
                         </div>
-        
+
                         <div class="form-group m-t-20 col-6">
                             <label class="control-label">Nombre</label>
                             <div class="col-xs-12">
@@ -52,7 +52,7 @@
                                 </div>
                             </div>
                         </div>
-        
+
 
                     </div>
 
@@ -72,7 +72,7 @@
                         </div>
                     </div>
 
-                    
+
                     <div class="row">
                         <div class="form-group col-6">
                             <label class="control-label">Género</label>
@@ -86,7 +86,7 @@
                                 <p *ngIf="campoNoValido('sexo')">* El género es obligatorio</p>
                             </div>
                         </div>
-        
+
                         <div class="form-group col-6">
                             <label class="control-label">Cargo </label>
                             <select class="form-control custom-select" data-placeholder="Choose a Category" tabindex="1" formControlName="cargo_id">
@@ -100,7 +100,7 @@
                             </div>
                         </div>
                     </div>
-    
+
 
 
                     <div class="row">
@@ -118,29 +118,29 @@
                                 <input class="form-control" type="password" maxlength="15" placeholder="Confirmar Contraseña" formControlName="remember_token">
                                 <div class="col text-danger " *ngIf="campoNoValido">
                                     <p *ngIf="campoNoValido('remember_token')">* Debe ingresar confirmación de contraseña</p>
-                                    
+
                                 </div>
                             </div>
                         </div>
                     </div>
 
-    
-    
-      
-    
+
+
+
+
                     <div class="form-actions form-center text-center m-t-20">
-                        <button  style="margin: 10px" type="submit" class="btn btn-success">  <i class="fa fa-check"></i>Crear usuario</button>
+                        <button style="margin: 10px" type="submit" class="btn btn-success">  <i class="fa fa-check"></i>Crear usuario</button>
                         <button style="margin-left: 10px" routerLink="../usuarios" type="button" class="btn btn-inverse">Cancelar</button>
                     </div>
-    
+
                 </form>
-    
+
             </div>
-    
+
         </div>
-    
+
     </div>
-    
+
     <!-- <div class="col-6">
         <div class="card">
             <div class="card-body ">
@@ -163,4 +163,3 @@
         </div>
     </div> -->
 </div>
-

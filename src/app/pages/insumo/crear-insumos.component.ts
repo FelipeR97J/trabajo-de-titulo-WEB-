@@ -114,13 +114,7 @@ export class CrearInsumosComponent {
       return true;
     } else{
       return false;
-
     }
   }
-  
-
-
-
-
 
 }

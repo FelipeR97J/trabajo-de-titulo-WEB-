@@ -23,18 +23,15 @@ import { Insumo } from 'src/app/models/insumo.model';
 export class EditarInsumoComponent implements OnInit {
 
   public formSubmitted = false;
-
   public insumoSeleccionado: Insumo;
 
-
   data1: Unidad[];
-  public unidades: Unidad[] = [];
-
   data2: Categoria[];
-  public categorias: Categoria[] = [];
-  
-  public editarInsumos: FormGroup;
 
+  public unidades: Unidad[] = [];
+  public categorias: Categoria[] = [];
+  public editarInsumos: FormGroup;
+  public error;
   constructor(
     private insumoService: InsumosService,
     private unidadService: UnidadService,
@@ -71,10 +68,7 @@ export class EditarInsumoComponent implements OnInit {
 
     this.unidadService.cargarUnidad().subscribe( resp => {
       this.data1 = resp
-      console.log(this.data1,'aloja')
       this.unidades = this.data1
-      
-      console.log(this.unidades, 'traigo unidades');
       return this.unidades
 
 
@@ -93,9 +87,7 @@ export class EditarInsumoComponent implements OnInit {
   cargarInsumo(id: number){
     this.insumoService.getInsumoID(id).subscribe(
       (insumo:Insumo) => {
-
         const {nombre,kilos,kilos_minimos,categoria_id,unidad_medida_id} = insumo;
-        // console.log(rut, nombre,email,cargo_id)
         this.editarInsumos.
         setValue({nombre,kilos,kilos_minimos,categoria_id,unidad_medida_id});
        this.insumoSeleccionado = insumo;
@@ -106,43 +98,49 @@ export class EditarInsumoComponent implements OnInit {
   
   goBack() {
     this.router.navigate(['./dashboard/insumo']);
-    
   }
 
   actualizarInsumo(  ){
     this.formSubmitted = true;
-
-    
       const idData = {
-
         id: this.insumoSeleccionado.id,
-
         ...this.editarInsumos.value,
-
       }
-
-      //this.editUserForm.value
       this.insumoService.actualizarInsumo(idData)
       .subscribe(resp =>{
-        console.log(resp)
         if(!this.actualizarInsumo){
           Swal.fire('Error','Upps!, algo salio mal', 'error');
         }{
           Swal.fire('Información','Se ha actualizado el registro', 'success');
-          // return this.router.navigateByUrl('../usuarios');
           return this.goBack();
         }
-  
-      },(err) => 
-      {
-
-        Swal.fire('Error',err.message, 'error');
+      },(err) => {
+        if (err.error.nombre){
+          this.error = (err.error.nombre);
+          Swal.fire('Error', this.error.toString(), 'error');
+        }else if(err.error.categoria_id){
+          this.error = (err.error.categoria_id);
+          Swal.fire('Error', this.error.toString(), 'error');
+        }else if(err.error.kilos){
+          this.error = (err.error.kilos);
+          Swal.fire('Error', this.error.toString(), 'error');
+        }else if(err.error.kilos_minimos){
+          this.error = (err.error.kilos_minimos);
+          Swal.fire('Error', this.error.toString(), 'error');
+        }else if(err.error.unidad_medida_id){
+          this.error = (err.error.unidad_medida_id);
+          Swal.fire('Error', this.error.toString(), 'error');
+        }
       }
-       
-      )
-    
-    
- 
+    )
+  }
+
+  campoNoValido(campo: string): boolean {
+    if (this.editarInsumos.get(campo).invalid && this.formSubmitted){
+      return true;
+    } else{
+      return false;
+    }
   }
 
 }

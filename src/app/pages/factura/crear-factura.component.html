@@ -12,6 +12,9 @@
                         <div class="col-xs-12">
                             <input class="form-control" min="0" maxlength="30" type="number" placeholder="" formControlName="folio">
                         </div>
+                        <div class="col text-danger " *ngIf="campoNoValido">
+                            <p *ngIf="campoNoValido('folio')">* El folio es obligatorio</p>
+                        </div>
                     </div>
 
                     <div class="form-group m-t-20 col-3">
@@ -24,17 +27,21 @@
          
                              </option>
                         </select>
+                        <div class="col text-danger " *ngIf="campoNoValido">
+                            <p *ngIf="campoNoValido('proveedor_id')">* Debe seleccionar un proveedor</p>
+                        </div>
                     </div>
 
                     <div class="form-group m-t-20 col-3">
-                        <label class="control-label">Fecha de nacimiento</label>
-                        <input type="date" class="form-control" placeholder="dd/mm/yyyy" formControlName="fecha_factura" disabled="disabled">
-
+                        <label class="control-label">Fecha de factura</label>
+                        <div class="col-xs-12">
+                            <input type="date" class="form-control" placeholder="dd/mm/yyyy" formControlName="fecha_factura">
+                        </div>
+                        <div class="col text-danger " *ngIf="campoNoValido">
+                            <p *ngIf="campoNoValido('fecha_factura')">* Debe ingresar fecha de factura</p>
+                        </div>
                     </div>
-                    <!-- <div class="form-group m-t-20 col-3">
-                        <label>Litros base</label>
-                        <input type="number" min="0" class="form-control" placeholder="" formControlName="valor_total">
-                    </div> -->
+
 
                 </div>
 

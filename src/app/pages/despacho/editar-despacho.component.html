@@ -12,11 +12,12 @@
                         <select class="form-control custom-select" data-placeholder="" tabindex="1" formControlName="vehiculo_id">
                             <option value="">Seleccione un vehiculo</option>
                             <option *ngFor="let vehiculo of vehiculos" value="{{vehiculo.id}}">
-                            
                                 {{vehiculo.id}}-{{vehiculo.patente}}
-         
                              </option>
                         </select>
+                        <div class="col text-danger " *ngIf="campoNoValido">
+                            <p *ngIf="campoNoValido('vehiculo_id')">* Debe seleccionar un vehiculo</p>
+                        </div>
                     </div>
 
                     <div class="form-group m-t-20 col-4">
@@ -32,7 +33,9 @@
                             <option value="Estado 2">Estado 2</option>
                             <option value="Estado 3">Estado 3</option>
                         </select>
-
+                        <div class="col text-danger " *ngIf="campoNoValido">
+                            <p *ngIf="campoNoValido('estado_despacho')">* Debe seleccionar un estado</p>
+                        </div>
                     </div>
                 </div>
 

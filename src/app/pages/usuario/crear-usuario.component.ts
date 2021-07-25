@@ -39,10 +39,7 @@ export class CrearUsuarioComponent   {
               {
   this.data; 
   this.data1;
-    
   this.fechaformada = formatDate(this.fecha,'yyyy-MM-dd','en-US');
-
-  console.log(this.fechaformada)
   }
 
     
@@ -100,34 +97,41 @@ export class CrearUsuarioComponent   {
     
   crearUsuario(){
     this.formSubmitted = true;
-    console.log(this.registerForm.value);
-
     if (this.registerForm.invalid){
-
       return;
     }else{
 
       this.usuarioService.crearUsuario(this.registerForm.value)
       .subscribe( resp => {
-        console.log('usuario creado')
-        console.log(resp)
         Swal.fire('Aviso','Usuario creado con exito.', 'success');
         return this.goBack();
       }, (err) => {
-        if (err.error.rut){
-          this.error = (err.error.rut);
-          Swal.fire('Error', this.error.toString(), 'error');
-        }else if(err.error.password){
-          this.error = (err.error.password);
-          Swal.fire('Error', this.error.toString(), 'error');
-        }else if(err.error.nombre){
-          this.error = (err.error.nombre);
-          Swal.fire('Error', this.error.toString(), 'error');
+          if (err.error.rut){
+            this.error = (err.error.rut);
+            Swal.fire('Error', this.error.toString(), 'error');
+          }else if(err.error.nombre){
+            this.error = (err.error.nombre);
+            Swal.fire('Error', this.error.toString(), 'error');
+          }else if(err.error.email){
+            this.error = (err.error.email);
+            Swal.fire('Error', this.error.toString(), 'error');
+          }else if(err.error.password){
+            this.error = (err.error.password);
+            Swal.fire('Error', this.error.toString(), 'error');
+          }else if(err.error.sexo){
+            this.error = (err.error.sexo);
+            Swal.fire('Error', this.error.toString(), 'error');
+          }else if(err.error.cargo_id){
+            this.error = (err.error.cargo_id);
+            Swal.fire('Error', this.error.toString(), 'error');
+          }else if(err.error.apellido){
+            this.error = (err.error.apellido);
+            Swal.fire('Error', this.error.toString(), 'error');
+          }else if(err.error.fecha_nacimiento){
+            this.error = (err.error.fecha_nacimiento);
+            Swal.fire('Error', this.error.toString(), 'error');
+          } 
         }
-
-        
-      }
-
       );
     }
   };
@@ -176,7 +180,6 @@ export class CrearUsuarioComponent   {
     return (formGroup:FormGroup)=>{
       const pass1Control = formGroup.get(pass1Name);
       const pass2Control = formGroup.get(pass2Name);
-
       if (pass1Control.value === pass2Control.value){
         pass2Control.setErrors(null)
       }else{

@@ -36,7 +36,7 @@ export class CrearUnidadComponent implements OnInit {
     
   public crearUnidad = this.fb.group({
     nom_unidad:   ['', [Validators.required, ]],
-    abreviatura:  ['', Validators.required],
+    abreviatura:  ['',],
 
 
 
@@ -51,13 +51,9 @@ export class CrearUnidadComponent implements OnInit {
     
   crearUnidad1(){
     this.formSubmitted = true;
-    console.log(this.crearUnidad.value);
-
     if (this.crearUnidad.invalid){
-
       return;
     }else{
-
       this.unidadService.CrearUnidad(this.crearUnidad.value)
       .subscribe( resp => {
         console.log('Unidad de medida creada')
@@ -68,21 +64,17 @@ export class CrearUnidadComponent implements OnInit {
         if (err.error.nom_unidad){
           this.error = (err.error.nom_unidad);
           Swal.fire('Error', this.error.toString(), 'error');
-        }else if(err.error.abreviatura){
-          this.error = (err.error.abreviatura);
-          Swal.fire('Error', this.error.toString(), 'error');
+          }else if(err.error){
+            this.error = (err.error);
+            Swal.fire('Error', this.error.toString(), 'error');
+          }
         }
-
-        
-      }
-
       );
     }
   };
 
   goBack() {
     this.router.navigate(['./dashboard/unidad']);
-    
   };
 
   campoNoValido(campo: string): boolean {

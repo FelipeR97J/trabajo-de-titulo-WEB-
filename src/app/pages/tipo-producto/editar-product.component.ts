@@ -27,9 +27,7 @@ export class EditarProductComponent implements OnInit {
   ngOnInit(): void {
 
     console.log(this.activateRoute.snapshot.params.id, 'aca')
-    
     this.cargarTipoProducto(this.activateRoute.snapshot.params.id)
-    
     this.EditarTipoProducto = this.fb.group({
 
         nombre: ['', Validators.required],
@@ -37,17 +35,12 @@ export class EditarProductComponent implements OnInit {
       },{    }
     );
 
-
     var textarea = document.querySelector('textarea');
-
-    textarea.addEventListener('keydown', autosize);
-                  
+    textarea.addEventListener('keydown', autosize); 
     function autosize(){
       var el = this;
       setTimeout(function(){
         el.style.cssText = 'height:auto; padding:0';
-        // for box-sizing other than "content-box" use:
-        // el.style.cssText = '-moz-box-sizing:content-box';
         el.style.cssText = 'height:' + el.scrollHeight + 'px';
       },0);
     }
@@ -57,15 +50,13 @@ export class EditarProductComponent implements OnInit {
 
   cargarTipoProducto(id: number){
     this.tipoProductoService.getTipoProductoID(id).subscribe(
-
       (tipoProducto:TipoProducto) => {
         console.log(tipoProducto.nombre)
         const {nombre,descripcion} = tipoProducto;
-        
         this.EditarTipoProducto.
         setValue({nombre,descripcion});
        this.tipoProductoSeleccionado = tipoProducto;
-      },      (err)=>{
+      },(err)=>{
         if (err.status === 404){
           return this.goBack();
         }
@@ -79,12 +70,10 @@ export class EditarProductComponent implements OnInit {
 
   actualizarTipoProducto(  ){
     this.formSubmitted = true;
-
       const idData = {
         id: this.tipoProductoSeleccionado.id,
             ...this.EditarTipoProducto.value,
       };
-
       this.tipoProductoService.actualizarTipoProducto(idData)
       .subscribe(resp =>{
         console.log(resp)
@@ -94,17 +83,19 @@ export class EditarProductComponent implements OnInit {
           Swal.fire('Información','Se ha actualizado el registro', 'success');
           return this.goBack();
         };
-  
       },(err) => {
-        if (err.error){
+        if (err.error.nombre){
+          this.error = (err.error.nombre);
+          Swal.fire('Error', this.error.toString(), 'error');
+        } else if (err.error){
           this.error = (err.error);
           Swal.fire('Error', this.error.toString(), 'error');
-        } 
-        // console.warn(err.nom_cargo,'que cae');
-        // Swal.fire('Error',err.messages, 'error');
+        }
       }
     )
   };
+
+
   goBack() {
     this.router.navigate(['./dashboard/tipoProducto']);
     
@@ -118,8 +109,8 @@ export class EditarProductComponent implements OnInit {
       return true;
     } else{
       return false;
-
     }
   };
+  
 }
 

@@ -16,7 +16,7 @@ import { formatDate } from '@angular/common';
   ]
 })
 export class PerfilComponent implements OnInit {
-
+  public error;
   public perfilForm: FormGroup;
   data: Usuario[];
   data1: Cargo[];
@@ -31,12 +31,6 @@ export class PerfilComponent implements OnInit {
   this.data;
   this.data1;
   this.fechaformada = formatDate(this.fecha, 'yyyy-MM-dd','en-US');
-
-  console.log(this.fechaformada)
-    // let user = JSON.parse(localStorage.getItem('user')) 
-    // this.usuario = user;
-    // console.log(user.email)
-
   }
   public cargos: Cargo[] = [];
 
@@ -44,13 +38,11 @@ export class PerfilComponent implements OnInit {
     let user = JSON.parse(localStorage.getItem('user')) 
     
     this.perfilForm = this.fb.group({
-      // id: [user.id],
       rut: [user.rut || '', Validators.required],
       nombre: [user.nombre || '', Validators.required],
       apellido: [user.apellido || '', Validators.required],
       email: [user.email || '',[Validators.required, Validators.email]],
       cargo_id:[user.cargo_id || '',Validators.required],
-      // nom_cargo:[user.nom_cargo || '',Validators.required],
       fecha_nacimiento:[user.fecha_nacimiento || '',Validators.required],
       direccion:[user.direccion || '',Validators.required],
       sexo:[[user.sexo] ||'',Validators.required],
@@ -65,10 +57,7 @@ export class PerfilComponent implements OnInit {
 
     this.usuarioService.cargarCargos().subscribe( resp => {
       this.data1 = resp
-      // console.log(this.data1,'aloja')
       this.cargos = this.data1
-      
-      // console.log(this.cargos, 'traigo cargos');
       return this.cargos
     })
       
@@ -79,7 +68,6 @@ export class PerfilComponent implements OnInit {
 
   actualizarPerfil(){
     this.formSubmitted = true;
-    // console.log(this.perfilForm.value);
     this.usuarioService.ActualizarPerfil(this.perfilForm.value)
     .subscribe(resp =>{
       if(!this.actualizarPerfil){
@@ -98,11 +86,33 @@ export class PerfilComponent implements OnInit {
       // localStorage.clear();
       // this.router.navigateByUrl('/login');
       
-    },(err) => 
-    {
-      // console.warn(err.error.rut);
+    },(err) =>       {
+      if (err.error.patente){
+        this.error = (err.error.rut);
+        Swal.fire('Error', this.error.toString(), 'error');
+      }else if(err.error.nombre){
+        this.error = (err.error.nombre);
+        Swal.fire('Error', this.error.toString(), 'error');
+      }else if(err.error.email){
+        this.error = (err.error.email);
+        Swal.fire('Error', this.error.toString(), 'error');
+      }else if(err.error.password){
+        this.error = (err.error.password);
+        Swal.fire('Error', this.error.toString(), 'error');
+      }else if(err.error.sexo){
+        this.error = (err.error.sexo);
+        Swal.fire('Error', this.error.toString(), 'error');
+      }else if(err.error.cargo_id){
+        this.error = (err.error.cargo_id);
+        Swal.fire('Error', this.error.toString(), 'error');
+      }else if(err.error.apellido){
+        this.error = (err.error.apellido);
+        Swal.fire('Error', this.error.toString(), 'error');
+      }else if(err.error.fecha_nacimiento){
+        this.error = (err.error.fecha_nacimiento);
+        Swal.fire('Error', this.error.toString(), 'error');
+      }
       
-      Swal.fire('Error',err.error, 'error');
     }
      
     
@@ -142,6 +152,28 @@ export class PerfilComponent implements OnInit {
     }
   }
    
+  emailValido(campo: string): boolean {
+    if (
+    this.perfilForm.get(campo).invalid && 
+    this.formSubmitted && 
+    this.perfilForm.get(campo).errors.email){
+      return true;
+    } else{
+      return false;
+
+    }
+  };
+
+  fechaNoValida(campo: string) : boolean {
+    let fecha = this.perfilForm.controls["fecha_nacimiento"].value
+    let fecha2 = this.fechaformada
+
+    if ( fecha > fecha2 ) {
+      return true
+    }else{
+      return false
+    }
+  }
 
 }
 

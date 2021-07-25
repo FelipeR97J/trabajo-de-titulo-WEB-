@@ -37,16 +37,20 @@
                         <div class="col-xs-12">
                             <input class="form-control" maxlength="50" type="text" placeholder="Ejem: ejemplo@gmai.cl" formControlName="email">
                             <div class="col text-danger " *ngIf="campoNoValido">
-      
+
                                 <p *ngIf="campoNoValido('email')">* El email es obligatorio</p>
-                                <p *ngIf="emailValido('email')">* El email no es correcto</p>
+                                <p *ngIf="emailValido('email')">* El email es incorrecto</p>
                             </div>
                         </div>
                     </div>
                     <div class="form-group col-6">
                         <label>Direccion</label>
-                        <input type="text" class="form-control" maxlength="50" placeholder="Ejem: La casa de juan" formControlName="direccion">
-
+                        <div class="col-xs-12">
+                            <input type="text" class="form-control" maxlength="50" placeholder="Ejem: La casa de juan" formControlName="direccion">
+                        </div>
+                        <div class="col text-danger " *ngIf="campoNoValido">
+                            <p *ngIf="campoNoValido('direccion')">* La dirección es obligatoria</p>
+                        </div>
                     </div>
                 </div>
 
@@ -70,7 +74,7 @@
                         </div>
                     </div>
                 </div>
-<!-- 
+                <!-- 
                 <div class="row">
                     <div class="col text-danger " *ngIf="campoNoValido">
 
@@ -80,7 +84,7 @@
                     </div>
                 </div> -->
                 <div class="form-actions form-center text-center m-t-20">
-                    <button style="margin: 10px" type="submit" class="btn btn-success" >  <i class="fa fa-check"></i>Crear proveedor</button>
+                    <button style="margin: 10px" type="submit" class="btn btn-success">  <i class="fa fa-check"></i>Crear proveedor</button>
                     <button style="margin-left: 10px" routerLink="../proveedor" type="button" class="btn btn-inverse">Cancelar</button>
                 </div>
             </form>

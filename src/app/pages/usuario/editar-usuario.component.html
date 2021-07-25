@@ -11,7 +11,7 @@
                             <label for="exampleInputuname">RUT</label>
                             <div class="input-group">
                                 <div class="input-group-addon"><i class="ti-user"></i></div>
-                                <input type="text" class="form-control" maxlength="14" id="exampleInputuname" formControlName="rut" placeholder="Rut" readonly>
+                                <input type="text" class="form-control" maxlength="14" id="exampleInputuname" formControlName="rut" placeholder="Rut">
                             </div>
                             <div class="col text-danger " *ngIf="campoNoValido">
                                 <p *ngIf="campoNoValido('rut')">* El rut es obligatorio</p>
@@ -22,7 +22,7 @@
                             <div class="input-group">
                                 <div class="input-group-addon"><i class="ti-user"></i></div>
                                 <input type="text" class="form-control" maxlength="50" id="exampleInputuname" formControlName="nombre" placeholder="Nombre">
-                        
+
                             </div>
                             <div class="col text-danger " *ngIf="campoNoValido">
                                 <p *ngIf="campoNoValido('nombre')">* El nombre es obligatorio</p>
@@ -37,7 +37,7 @@
                             <div class="input-group">
                                 <div class="input-group-addon"><i class="ti-user"></i></div>
                                 <input type="text" class="form-control" maxlength="50" id="exampleInputuname" formControlName="apellido" placeholder="Apellido">
-                        
+
                             </div>
                             <div class="col text-danger " *ngIf="campoNoValido">
                                 <p *ngIf="campoNoValido('apellido')">* El apellido es obligatorio</p>
@@ -48,15 +48,15 @@
                             <div class="input-group">
                                 <div class="input-group-addon"><i class="ti-email"></i></div>
                                 <input type="email" class="form-control" maxlength="50" id="exampleInputEmail1" formControlName="email" placeholder="email">
-  
+
                             </div>
                             <div class="col text-danger " *ngIf="campoNoValido">
                                 <p *ngIf="campoNoValido('email')">* El email es obligatorio</p>
                                 <p *ngIf="emailValido('email')">* El email no es correcto</p>
                             </div>
                         </div>
-    
-                      
+
+
 
 
                     </div>
@@ -86,7 +86,7 @@
 
 
                     <div class="row">
-                        
+
                         <div class="form-group col-6">
                             <label>Direccion</label>
                             <input type="text" class="form-control" maxlength="50" formControlName="direccion">
@@ -94,7 +94,7 @@
                                 <p *ngIf="campoNoValido('rut')">* El rut es obligatorio</p>
                             </div>
                         </div>
-    
+
                         <div class="form-group col-6">
                             <label class="control-label">Género</label>
                             <select class="form-control custom-select" formControlName="sexo">
@@ -122,15 +122,15 @@
                                 <p *ngIf="contrasenasNoValidas()">* Las contraseñas deben ser idénticas</p>
                             </div>
 
-                            
+
                         </div>
-                        
+
                         <div class="form-group col-6">
                             <label for="pwd2">Confirmar Contraseña</label>
                             <div class="input-group">
                                 <div class="input-group-addon"><i class="ti-lock"></i></div>
                                 <input type="password" class="form-control" id="pwd2" maxlength="15" placeholder="Confirmar Contraseña" formControlName="remember_token">
-                       
+
                             </div>
                             <div class="col text-danger " *ngIf="campoNoValido">
                                 <p *ngIf="contrasenasNoValidas()">* Las contraseñas deben ser idénticas</p>
@@ -156,11 +156,11 @@
                         </div>
                     </div> -->
                     <div class="form-actions form-center text-center m-t-20">
-                        <button type="submit" class="btn btn-success waves-effect waves-light m-r-10" >
+                        <button type="submit" class="btn btn-success waves-effect waves-light m-r-10">
                             <i class="fa fa-save"></i> 
                             Guardar</button>
                         <button style="margin-left: 10px" (click)="goBack()" type="button" class="btn btn-inverse">Cancelar</button>
-                        
+
                     </div>
 
                 </form>

@@ -60,19 +60,15 @@ export class VerDetalleComponent implements OnInit {
     this.data1;
     this.data2;
     this.almacenarID;
-    // this.data_cargo;
+
 
    }
-  //  public cargo:[];
 
 
   ngOnInit(): void {
     this.cargardetalle(this.activateRoute.snapshot.params.id )
     this.cargarReceta(this.activateRoute.snapshot.params.id )
     this.almacenarID= this.activateRoute.snapshot.params.id 
-  // this.recetaDetalleService.getDetalleRecetaID(1).subscribe( resp => {
-  //   this.data1 = resp
-  //   console.log(this.data1)})
 
     this.productoService.getProductos().subscribe( resp => {
       this.data2 = resp
@@ -81,13 +77,7 @@ export class VerDetalleComponent implements OnInit {
     })
   }
 
-  // this.recetaDetalleService.getDetalleRecetaID(id).subscribe( resp => {
-  //   this.data1 = resp
-  //   console.log(this.data1)
 
-    
-  //   console.log(this.recetas, 'traigo usuarios');
-  //   console.log(this.totalRecetas,'traigo la cantidad')
 
   cargardetalle(id: number){
     this.recetaDetalleService.getDetalleRecetaID(id).subscribe(
@@ -178,21 +168,18 @@ export class VerDetalleComponent implements OnInit {
         id: this.recetaSeleccioanda.id,
         ...this.formC.value,
       }
-      console.log(idData)
       this.recetaService.actualizarReceta(idData)
       .subscribe(resp =>{
-        console.log(resp)
         if(!this.actualizarCabeceraReceta){
           Swal.fire('Error','Upps!, algo salio mal', 'error');
         }{
           Swal.fire('Información','Se ha actualizado el registro', 'success');
-          // return this.router.navigateByUrl('../usuarios');
           return this.goBack();
         }
       },(err) => 
       {
         Swal.fire('Error',err.message, 'error');
       }
-      )
-     }
+    )
+  }
 }

@@ -73,7 +73,20 @@ export class CrearProveedorComponent implements OnInit {
         }else if(err.error.nombre){
           this.error = (err.error.nombre);
           Swal.fire('Error', this.error.toString(), 'error');
+        }else if(err.error.direccion){
+          this.error = (err.error.direccion);
+          Swal.fire('Error', this.error.toString(), 'error');
+        }else if(err.error.telefono){
+          this.error = (err.error.telefono);
+          Swal.fire('Error', this.error.toString(), 'error');
+        }else if(err.error.nombre_contacto){
+          this.error = (err.error.nombre_contacto);
+          Swal.fire('Error', this.error.toString(), 'error');
+        }else if(err.error.email){
+          this.error = (err.error.email);
+          Swal.fire('Error', this.error.toString(), 'error');
         }
+        
 
         
       }
@@ -81,16 +94,15 @@ export class CrearProveedorComponent implements OnInit {
       );
     }
   }
+
   goBack() {
     this.router.navigate(['./dashboard/proveedor']);
-    
   }
   campoNoValido(campo: string): boolean {
     if (this.proveedorForm.get(campo).invalid && this.formSubmitted){
       return true;
     } else{
       return false;
-
     }
   }
 
@@ -99,7 +111,6 @@ export class CrearProveedorComponent implements OnInit {
       return true;
     } else{
       return false;
-
     }
   }
 

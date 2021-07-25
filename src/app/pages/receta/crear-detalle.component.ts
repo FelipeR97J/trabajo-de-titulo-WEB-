@@ -77,97 +77,101 @@ formC = this.fb.group({
 
    };
 
-   
-get detalle(){
-  return this.form.controls["detalle"] as FormArray;
-
-
-  
-
-}
-
-
-
-AgregarIngrediente(){
-  console.log(this.almacenarID)
-  const detalleForm = this.fb.group({
-    receta_id:[this.almacenarID, Validators.required],
-    insumo_id:['', Validators.required],
-    cantidad:['', Validators.required],
-  });
-  this.detalle.push(detalleForm);
-}
-
-QuitarIngrediente(i: number){
-  this.detalle.removeAt(i)
-}
-
-cargarReceta(id: number){
-  this.recetaService.getRecetaID(id).subscribe(
-    (receta:Receta) => {
-
-      const {nombre,producto_id,litros_base} = receta;
-      // console.log(rut, nombre,email,cargo_id)
-      this.formC.
-      setValue({nombre,producto_id,litros_base});
-     this.recetaSeleccioanda = receta;
-    }
-  )
-}
-
-goBack() {
-  this.router.navigate(['./dashboard/receta']);
-  
-}
-
-crearDetalle(){
-  this.formSubmitted = true;
-  console.log(this.form.value.detalle,"que sucede aqui");
-
-  if (this.form.invalid){
-    return;
-  }else{
-    let detalleLength = this.form.value.detalle.length
-   
-    this.form.value.detalle.forEach(ingrediente => {
-      if (ingrediente != this.form.value.detalle[detalleLength - 1]){
-        this.detalleReceta.CrearDetalle(ingrediente).subscribe( resp => {
-          console.log('Detalle creado')
-          console.log(resp)
- 
-          return this.goBack();
-        }, (err) => {
-          // return this.goBack();
-            if (err){
-              this.error = (err);
-          
-            }
-          }
-        )
-        
-      }else{
-        this.detalleReceta.CrearDetalle(ingrediente).subscribe( resp => {
-          console.log('Detalle creado')
-          console.log(resp)
-          Swal.fire('Aviso','Detalle creado con exito.', 'success');
-          return this.goBack();
-        }, (err) => {
-          // return this.goBack();
-            if (err){
-              this.error = (err);
-              Swal.fire('Error', this.error.toString(), 'error');
-            }
-          }
-        )
-      }
-      
-
-    });
-
+    
+  get detalle(){
+    return this.form.controls["detalle"] as FormArray;
   }
-}
 
 
 
+  AgregarIngrediente(){
+    console.log(this.almacenarID)
+    const detalleForm = this.fb.group({
+      receta_id:[this.almacenarID, Validators.required],
+      insumo_id:['', Validators.required],
+      cantidad:['', Validators.required],
+    });
+    this.detalle.push(detalleForm);
+  }
+
+  QuitarIngrediente(i: number){
+    this.detalle.removeAt(i)
+  }
+
+  cargarReceta(id: number){
+    this.recetaService.getRecetaID(id).subscribe(
+      (receta:Receta) => {
+
+        const {nombre,producto_id,litros_base} = receta;
+        // console.log(rut, nombre,email,cargo_id)
+        this.formC.
+        setValue({nombre,producto_id,litros_base});
+      this.recetaSeleccioanda = receta;
+      }
+    )
+  }
+
+  goBack() {
+    this.router.navigate(['./dashboard/receta']);
+    
+  }
+
+  crearDetalle(){
+    this.formSubmitted = true;
+    console.log(this.form.value.detalle,"que sucede aqui");
+
+    if (this.form.invalid){
+      return;
+    }else{
+      let detalleLength = this.form.value.detalle.length
+    
+      this.form.value.detalle.forEach(ingrediente => {
+        if (ingrediente != this.form.value.detalle[detalleLength - 1]){
+          this.detalleReceta.CrearDetalle(ingrediente).subscribe( resp => {
+            console.log('Detalle creado')
+            console.log(resp)
+  
+            return this.goBack();
+          }, (err) => {
+            // return this.goBack();
+              if (err){
+                this.error = (err);
+            
+              }
+            }
+          )
+          
+        }else{
+          this.detalleReceta.CrearDetalle(ingrediente).subscribe( resp => {
+            console.log('Detalle creado')
+            console.log(resp)
+            Swal.fire('Aviso','Detalle creado con exito.', 'success');
+            return this.goBack();
+          }, (err) => {
+            // return this.goBack();
+              if (err){
+                this.error = (err);
+                Swal.fire('Error', this.error.toString(), 'error');
+              }
+            }
+          )
+        }
+        
+
+      });
+
+    }
+  }
+
+
+  campoNoValido(campo: string): boolean {
+    if (
+      this.form.get(campo).invalid && 
+      this.formSubmitted ){
+      return true;
+    } else{
+      return false;
+    }
+  };
 
 }

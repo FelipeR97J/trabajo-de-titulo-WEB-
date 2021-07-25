@@ -80,9 +80,7 @@ export class EditarDespachoComponent implements OnInit {
   cargarDespacho(id: number){
     this.despachosService.getRDespachoID(id).subscribe(
       (despacho:Despacho) => {
-  
         const {fecha_despacho,estado_despacho,vehiculo_id} = despacho;
-        // console.log(rut, nombre,email,cargo_id)
         this.EditarDespachoform.
         setValue({fecha_despacho,estado_despacho,vehiculo_id});
        this.despachoSeleccioanda = despacho;
@@ -94,17 +92,14 @@ export class EditarDespachoComponent implements OnInit {
 
   goBack() {
     this.router.navigate(['./dashboard/despachos']);
-    
   }
 
   actualizarDespacho(  ){
     this.formSubmitted = true;
-
       const idData = {
         id: this.despachoSeleccioanda.id,
             ...this.EditarDespachoform.value,
       };
-
       this.despachosService.actualizarDespacho(idData)
       .subscribe(resp =>{
         if(!this.actualizarDespacho){
@@ -113,12 +108,17 @@ export class EditarDespachoComponent implements OnInit {
           Swal.fire('Información','Se ha actualizado el registro', 'success');
           return this.goBack();
         };
-  
       },(err) => {
-        if (err.error){
-          this.error = (err.error);
+        if (err.error.fecha_despacho){
+          this.error = (err.error.fecha_despacho);
           Swal.fire('Error', this.error.toString(), 'error');
-        } 
+        }else if(err.error.estado_despacho){
+          this.error = (err.error.estado_despacho);
+          Swal.fire('Error', this.error.toString(), 'error');
+        }else if(err.error.vehiculo_id){
+          this.error = (err.error.vehiculo_id);
+          Swal.fire('Error', this.error.toString(), 'error');
+        }
       }
     )
   };
@@ -128,7 +128,6 @@ export class EditarDespachoComponent implements OnInit {
       return true;
     } else{
       return false;
-
     }
   }
   

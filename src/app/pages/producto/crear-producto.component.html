@@ -13,23 +13,36 @@
                         <div class="col-xs-12">
                             <input class="form-control" maxlength="30" type="text" placeholder="Registre nombre del producto" formControlName="nom_producto">
                         </div>
+                        <div class="col text-danger " *ngIf="campoNoValido">
+                            <p *ngIf="campoNoValido('nom_producto')">* El nombre es obligatoria</p>
+                        </div>
                     </div>
                 </div>
 
-                
+
                 <div class="row">
                     <div class="form-group col-6">
                         <label>Stock</label>
-                        <input type="number" min="0" class="form-control" placeholder="0" formControlName="stock">
+                        <div class="col-xs-12">
+                            <input type="number" min="0" class="form-control" placeholder="0" formControlName="stock">
+                        </div>
+                        <div class="col text-danger " *ngIf="campoNoValido">
+                            <p *ngIf="campoNoValido('stock')">* Debe ingresar stock</p>
+                        </div>
                     </div>
-                    
-    
-    
+
+
+
                     <div class="form-group col-6">
                         <label>Stock Critico</label>
-                        <input type="number" min="0" class="form-control" placeholder="0" formControlName="stock_critico">
+                        <div class="col-xs-12">
+                            <input type="number" min="0" class="form-control" placeholder="0" formControlName="stock_critico">
+                        </div>
+                        <div class="col text-danger " *ngIf="campoNoValido">
+                            <p *ngIf="campoNoValido('stock_critico')">* Debe ingresar el stock minimo</p>
+                        </div>
                     </div>
-    
+
                 </div>
 
 
@@ -40,22 +53,25 @@
                         <label class="control-label">Almacenaje </label>
                         <select class="form-control custom-select" data-placeholder="" tabindex="1" formControlName="almacenaje_id">
                         <option value="">Seleccione almacenaje</option>
-                        <option *ngFor="let almacenaje of almacenajes" value="{{almacenaje.id}}">
-                            
-                           {{almacenaje.id}}-{{almacenaje.nombre}}
-    
-                        </option>
+                            <option *ngFor="let almacenaje of almacenajes" value="{{almacenaje.id}}">
+                            {{almacenaje.id}}-{{almacenaje.nombre}}
+                            </option>
                         </select>
+                        <div class="col text-danger " *ngIf="campoNoValido">
+                            <p *ngIf="campoNoValido('almacenaje_id')">* Debe ingresar un almacen para el producto</p>
+                        </div>
                     </div>
                     <div class="form-group col-6">
                         <label class="control-label">Tipo de producto </label>
                         <select class="form-control custom-select" data-placeholder="" tabindex="1" formControlName="tipo_producto_id">
                         <option value="">Seleccione tipo de producto</option>
-                        <option *ngFor="let tipo of tipos" value="{{tipo.id}}">
-                            
-                           {{tipo.id}}-{{tipo.nombre}}
-                        </option>
+                            <option *ngFor="let tipo of tipos" value="{{tipo.id}}">
+                            {{tipo.id}}-{{tipo.nombre}}
+                            </option>
                         </select>
+                        <div class="col text-danger " *ngIf="campoNoValido">
+                            <p *ngIf="campoNoValido('tipo_producto_id')">* Debe ingresar el tipo de producto</p>
+                        </div>
                     </div>
                 </div>
 

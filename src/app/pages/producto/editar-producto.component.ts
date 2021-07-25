@@ -63,13 +63,8 @@ export class EditarProductoComponent implements OnInit {
 
     this.almacenajeService.getAlmacenajes().subscribe( resp => {
       this.data1 = resp
-      console.log(this.data1,'aloja')
       this.almacenajes = this.data1
-      
-      console.log(this.almacenajes, 'traigo almacenajes');
       return this.almacenajes
-
-
     });
 
     this.tipoService.getTipoProducto().subscribe( resp => {
@@ -77,17 +72,12 @@ export class EditarProductoComponent implements OnInit {
       this.tipos = this.data2
       return this.tipos
     });
-  
-
-    
   };
 
   cargarProducto(id: number){
     this.productoService.getProductoID(id).subscribe(
       (producto:Producto) => {
-
         const {nom_producto,stock,stock_critico,almacenaje_id,tipo_producto_id} = producto;
-        // console.log(rut, nombre,email,cargo_id)
         this.editarProducto.
         setValue({nom_producto,stock,stock_critico,almacenaje_id,tipo_producto_id});
        this.productoSeleccionado = producto;
@@ -97,21 +87,14 @@ export class EditarProductoComponent implements OnInit {
 
   goBack() {
     this.router.navigate(['./dashboard/producto']);
-    
   }
+
   actualizarProducto(  ){
     this.formSubmitted = true;
-
-    
       const idData = {
-
         id: this.productoSeleccionado.id,
-
         ...this.editarProducto.value,
-
       }
-
-      //this.editUserForm.value
       this.productoService.actualizarProducto(idData)
       .subscribe(resp =>{
         console.log(resp)
@@ -119,22 +102,37 @@ export class EditarProductoComponent implements OnInit {
           Swal.fire('Error','Upps!, algo salio mal', 'error');
         }{
           Swal.fire('Información','Se ha actualizado el registro', 'success');
-          // return this.router.navigateByUrl('../usuarios');
           return this.goBack();
         }
-  
-      },(err) => 
-      {
-
-        Swal.fire('Error',err.message, 'error');
+      },(err) => {
+        if (err.error.nom_producto){
+          this.error = (err.error.nom_producto);
+          Swal.fire('Error', this.error.toString(), 'error');
+        }else if(err.error.stock){
+          this.error = (err.error.stock);
+          Swal.fire('Error', this.error.toString(), 'error');
+        }else if(err.error.stock_critico){
+          this.error = (err.error.stock_critico);
+          Swal.fire('Error', this.error.toString(), 'error');
+        }else if(err.error.almacenaje_id){
+          this.error = (err.error.almacenaje_id);
+          Swal.fire('Error', this.error.toString(), 'error');
+        }else if(err.error.tipo_producto_id){
+          this.error = (err.error.tipo_producto_id);
+          Swal.fire('Error', this.error.toString(), 'error');
+        }
       }
-       
-      )
-    
-    
- 
+    )
   }
 
+  campoNoValido(campo: string): boolean {
+    if (this.editarProducto.get(campo).invalid && this.formSubmitted){
+      return true;
+    } else{
+      return false;
+
+    }
+  }
   
 
 

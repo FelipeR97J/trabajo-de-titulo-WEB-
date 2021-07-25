@@ -27,22 +27,15 @@ export class CrearVehiculoComponent implements OnInit {
                private vehiculoService: VehiculosService,
                private router: Router
               ) 
-              {
-  this.data; 
-
-  }
+              {  this.data;  }
 
     
   public crearVehiculo = this.fb.group({
     patente: ['', [Validators.required, ]],
     estado:  ['', Validators.required],
 
+  },{  });
 
-
-  },{
-   
-    
-  });
   ngOnInit(): void { 
   };
   
@@ -51,30 +44,24 @@ export class CrearVehiculoComponent implements OnInit {
   crearVehiculo1(){
     this.formSubmitted = true;
     console.log(this.crearVehiculo.value);
-
     if (this.crearVehiculo.invalid){
-
       return;
     }else{
-
-      this.vehiculoService.CrearVehiculo(this.crearVehiculo.value)
-      .subscribe( resp => {
-        console.log('Vehiculo creado')
-        console.log(resp)
-        Swal.fire('Aviso','Vehiculo creado con exito.', 'success');
-        return this.goBack();
-      }, (err) => {
-        if (err.error.patente){
-          this.error = (err.error.patente);
-          Swal.fire('Error', this.error.toString(), 'error');
-        }else if(err.error.estado){
-          this.error = (err.error.estado);
-          Swal.fire('Error', this.error.toString(), 'error');
+        this.vehiculoService.CrearVehiculo(this.crearVehiculo.value)
+        .subscribe( resp => {
+          console.log('Vehiculo creado')
+          console.log(resp)
+          Swal.fire('Aviso','Vehiculo creado con exito.', 'success');
+          return this.goBack();
+        }, (err) => {
+          if (err.error.patente){
+            this.error = (err.error.patente);
+            Swal.fire('Error', this.error.toString(), 'error');
+          }else if(err.error.estado){
+            this.error = (err.error.estado);
+            Swal.fire('Error', this.error.toString(), 'error');
+          }
         }
-
-        
-      }
-
       );
     }
   };
@@ -91,7 +78,6 @@ export class CrearVehiculoComponent implements OnInit {
       return true;
     } else{
       return false;
-
     }
   };
 

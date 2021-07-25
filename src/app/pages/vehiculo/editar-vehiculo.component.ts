@@ -35,15 +35,11 @@ export class EditarVehiculoComponent implements OnInit {
   ngOnInit(): void {
 
     console.log(this.activateRoute.snapshot.params.id, 'aca')
-
     this.cargarVehiculo(this.activateRoute.snapshot.params.id )
     
     this.editarVehiculo = this.fb.group({
-
       patente: ['', [Validators.required, ]],
       estado:  ['', Validators.required],
-  
-     
     },{    }
     
     );
@@ -60,9 +56,7 @@ export class EditarVehiculoComponent implements OnInit {
   cargarVehiculo(id: number){
     this.vehiculosService.getVehiculoID(id).subscribe(
       (vehiculo:Vehiculo) => {
-
         const {patente,estado} = vehiculo;
-        // console.log(rut, nombre,email,cargo_id)
         this.editarVehiculo.
         setValue({patente,estado});
        this.vehiculoSeleccionado = vehiculo;
@@ -72,22 +66,14 @@ export class EditarVehiculoComponent implements OnInit {
 
   goBack() {
     this.router.navigate(['./dashboard/vehiculos']);
-    
   }
 
   actualizarVehiculo(  ){
     this.formSubmitted = true;
-
-    
       const idData = {
-
         id: this.vehiculoSeleccionado.id,
-
         ...this.editarVehiculo.value,
-
       }
-
-      //this.editUserForm.value
       this.vehiculosService.actualizarVehiculo(idData)
       .subscribe(resp =>{
         console.log(resp)
@@ -95,23 +81,29 @@ export class EditarVehiculoComponent implements OnInit {
           Swal.fire('Error','Upps!, algo salio mal', 'error');
         }{
           Swal.fire('Información','Se ha actualizado el registro', 'success');
-          // return this.router.navigateByUrl('../usuarios');
           return this.goBack();
         }
-  
-      },(err) => 
-      {
-
-        Swal.fire('Error',err.message, 'error');
+      },(err) => {
+        if (err.error.patente){
+          this.error = (err.error.patente);
+          Swal.fire('Error', this.error.toString(), 'error');
+        }else if(err.error.estado){
+          this.error = (err.error.estado);
+          Swal.fire('Error', this.error.toString(), 'error');
+        }
       }
-       
-      )
-    
-    
- 
+    )
   }
 
   
-
+  campoNoValido(campo: string): boolean {
+    if (
+      this.editarVehiculo.get(campo).invalid && 
+      this.formSubmitted ){
+      return true;
+    } else{
+      return false;
+    }
+  };
 
 }

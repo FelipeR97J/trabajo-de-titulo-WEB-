@@ -22,7 +22,7 @@ export class EditarUsuarioComponent implements OnInit {
   public usuario: Usuario;
   public formSubmitted = false;
   // password: string;
-
+  public error;
   fecha = new Date()
   fechaformada = ''
 
@@ -96,17 +96,10 @@ export class EditarUsuarioComponent implements OnInit {
   
   actualizarUsuario(  ){
     this.formSubmitted = true;
-
-    
       const idData = {
-
         id: this.usuarioSeleccionado.id,
-
         ...this.editUserForm.value,
-
       }
-
-      //this.editUserForm.value
       this.usuarioService.actualizarUsuario(idData)
       .subscribe(resp =>{
         console.log(resp)
@@ -117,11 +110,34 @@ export class EditarUsuarioComponent implements OnInit {
           // return this.router.navigateByUrl('../usuarios');
           return this.goBack();
         }
-  
       },(err) => 
       {
-
-        Swal.fire('Error',err.message, 'error');
+        if (err.error.patente){
+          this.error = (err.error.rut);
+          Swal.fire('Error', this.error.toString(), 'error');
+        }else if(err.error.nombre){
+          this.error = (err.error.nombre);
+          Swal.fire('Error', this.error.toString(), 'error');
+        }else if(err.error.email){
+          this.error = (err.error.email);
+          Swal.fire('Error', this.error.toString(), 'error');
+        }else if(err.error.password){
+          this.error = (err.error.password);
+          Swal.fire('Error', this.error.toString(), 'error');
+        }else if(err.error.sexo){
+          this.error = (err.error.sexo);
+          Swal.fire('Error', this.error.toString(), 'error');
+        }else if(err.error.cargo_id){
+          this.error = (err.error.cargo_id);
+          Swal.fire('Error', this.error.toString(), 'error');
+        }else if(err.error.apellido){
+          this.error = (err.error.apellido);
+          Swal.fire('Error', this.error.toString(), 'error');
+        }else if(err.error.fecha_nacimiento){
+          this.error = (err.error.fecha_nacimiento);
+          Swal.fire('Error', this.error.toString(), 'error');
+        }
+        
       }
        
       )

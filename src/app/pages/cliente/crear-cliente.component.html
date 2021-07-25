@@ -11,7 +11,7 @@
                             <label for="exampleInputuname">RUT</label>
                             <div class="input-group">
                                 <div class="input-group-addon"><i class="ti-user"></i></div>
-                                <input type="text" class="form-control" (change)="cambioRut()" maxlength="14" id="exampleInputuname" formControlName="rut_cliente" placeholder="Rut">
+                                <input type="text" class="form-control" (change)="cambioRut()" maxlength="14" id="exampleInputuname" formControlName="rut_cliente" placeholder="">
                             </div>
                             <div class="col text-danger " *ngIf="campoNoValido">
                                 <p *ngIf="crearCliente.controls.rut_cliente.errors?.validateRut">* El rut es incorrecto</p>
@@ -22,8 +22,8 @@
                             <label for="exampleInputuname">Nombre</label>
                             <div class="input-group">
                                 <div class="input-group-addon"><i class="ti-user"></i></div>
-                                <input type="text" class="form-control" maxlength="50" id="exampleInputuname" formControlName="nombre" placeholder="Nombre">
-                        
+                                <input type="text" class="form-control" maxlength="45" id="exampleInputuname" formControlName="nombre" placeholder="">
+
                             </div>
                             <div class="col text-danger " *ngIf="campoNoValido">
                                 <p *ngIf="campoNoValido('nombre')">* El nombre es obligatorio</p>
@@ -37,8 +37,8 @@
                             <label for="exampleInputuname">Apellido</label>
                             <div class="input-group">
                                 <div class="input-group-addon"><i class="ti-user"></i></div>
-                                <input type="text" class="form-control" maxlength="50" id="exampleInputuname" formControlName="apellido" placeholder="Apellido">
-                        
+                                <input type="text" class="form-control" maxlength="45" id="exampleInputuname" formControlName="apellido" placeholder="">
+
                             </div>
                             <div class="col text-danger " *ngIf="campoNoValido">
                                 <p *ngIf="campoNoValido('apellido')">* El apellido es obligatorio</p>
@@ -48,16 +48,16 @@
                             <label for="exampleInputEmail1">Email</label>
                             <div class="input-group">
                                 <div class="input-group-addon"><i class="ti-email"></i></div>
-                                <input type="email" class="form-control" maxlength="50" id="exampleInputEmail1" formControlName="email" placeholder="email">
-  
+                                <input type="email" class="form-control" maxlength="45" id="exampleInputEmail1" formControlName="email" placeholder="">
+
                             </div>
                             <div class="col text-danger " *ngIf="campoNoValido">
                                 <p *ngIf="campoNoValido('email')">* El email es obligatorio</p>
                                 <p *ngIf="emailValido('email')">* El email no es correcto</p>
                             </div>
                         </div>
-    
-                      
+
+
 
 
                     </div>
@@ -66,7 +66,7 @@
                         <div class="form-group m-t-20 col-6">
                             <label class="control-label">teléfono</label>
                             <div class="col-xs-12">
-                                <input class="form-control" type="number" placeholder="Ejem: 98765432" formControlName="telefono">
+                                <input class="form-control" type="number" max="10" placeholder="" formControlName="telefono">
                                 <div class="col text-danger " *ngIf="campoNoValido">
                                     <p *ngIf="campoNoValido('telefono')">* El telefono es obligatorio</p>
                                 </div>
@@ -80,12 +80,12 @@
                             </div>
 
                         </div>
-    
+
 
                     </div>
 
                     <div class="form-actions form-center text-center m-t-20">
-                        <button  style="margin: 10px" type="submit" class="btn btn-success">  <i class="fa fa-check"></i>Crear cliente</button>
+                        <button style="margin: 10px" type="submit" class="btn btn-success">  <i class="fa fa-check"></i>Crear cliente</button>
                         <button style="margin-left: 10px" routerLink="../cliente" type="button" class="btn btn-inverse">Cancelar</button>
                     </div>
 
@@ -94,4 +94,3 @@
         </div>
     </div>
 </div>
-

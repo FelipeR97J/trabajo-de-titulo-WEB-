@@ -60,7 +60,6 @@ import { TipoProductComponent } from './tipo-producto/tipo-product.component';
 import { EditarProductComponent } from './tipo-producto/editar-product.component';
 import { CrearProductComponent } from './tipo-producto/crear-product.component';
 import { CrearRecetasComponent } from './receta/crear-recetas.component';
-import { EditarRecetaComponent } from './receta/editar-receta.component';
 import { CrearDetalleComponent } from './receta/crear-detalle.component';
 import { VerDetalleComponent } from './receta/ver-detalle.component';
 import { CrearFacturaComponent } from './factura/crear-factura.component';
@@ -72,6 +71,7 @@ import { CrearPedidoComponent } from './pedido/crear-pedido.component';
 import { CrearDetallePedidoComponent } from './pedido/crear-detalle-pedido.component';
 import { VerDetallePedidoComponent } from './pedido/ver-detalle-pedido.component';
 import { CrearProduccionComponent } from './produccion/crear-produccion.component';
+import { EditarProduccionComponent } from './produccion/editar-produccion.component';
 
 
 
@@ -107,7 +107,6 @@ const routes: Routes = [
 
             { path: 'receta', component:RecetasComponent, data: {titulo: 'Recetas'}},
             { path: 'crearreceta', component:CrearRecetasComponent, data: {titulo: 'Crear receta'}},
-            { path: 'editarreceta/:id', component:EditarRecetaComponent, data: {titulo: 'Editar receta'}},
 
             { path: 'crear-detalle-receta/:id', component:CrearDetalleComponent, data: {titulo: 'Agregar detalle'}},
             { path: 'verdetalle/:id', component:VerDetalleComponent, data: {titulo: 'Ver detalle'}},
@@ -121,7 +120,8 @@ const routes: Routes = [
             { path: 'editarTipoProducto/:id', component:EditarProductComponent, data: {titulo: 'Editar tipo de producto'}},
 
             { path: 'produccion', component:ProduccionesComponent, data: {titulo: 'Producciones'}},
-            { path: 'crearProduccion', component:CrearProduccionComponent, data: {titulo: 'Crear produccion'}},
+            { path: 'crearProduccion', component:CrearProduccionComponent, data: {titulo: 'Crear producción'}},
+            { path: 'editarProduccion/:id', component:EditarProduccionComponent, data: {titulo: 'Editar producción'}},
             
             { path: 'almacenaje', component:AlmacenajesComponent, data: {titulo: 'Almacenajes'}},
             { path: 'crearalmacenaje', component:CrearAlmacenajeComponent, data: {titulo: 'Crear Almacenaje'}},
