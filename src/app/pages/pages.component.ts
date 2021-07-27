@@ -13,7 +13,7 @@ declare function customInitFunctions();
 export class PagesComponent implements OnInit {
 
   year = new Date().getFullYear();
-  version = 2.0;
+  version = 2.1;
   constructor( private settingsService: SettingsService ) { }
   
   ngOnInit(): void {

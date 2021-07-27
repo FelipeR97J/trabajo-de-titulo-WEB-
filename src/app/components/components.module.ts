@@ -8,7 +8,7 @@ import { IncrementadorComponent } from './incrementador/incrementador.component'
 import { DonaComponent } from './dona/dona.component';
 import { ModalFacturaComponent } from './modal-factura/modal-factura.component';
 
-
+import {  ReactiveFormsModule } from '@angular/forms';
 
 @NgModule({
   declarations: [
@@ -24,7 +24,8 @@ import { ModalFacturaComponent } from './modal-factura/modal-factura.component';
   imports: [
     CommonModule,
     FormsModule,
-    ChartsModule
+    ChartsModule,
+    ReactiveFormsModule
   ]
 })
 export class ComponentsModule { }

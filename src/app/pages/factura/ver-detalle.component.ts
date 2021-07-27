@@ -48,8 +48,6 @@ export class VerDetalleFComponent implements OnInit {
     valor_total:[ ''],
   })
 
-
-
   constructor( private facturaService: FacturasService,
               public proveedorService: ProveedoresService,
               private facturaDetalleService: DetalleFacturaService,
@@ -92,6 +90,16 @@ export class VerDetalleFComponent implements OnInit {
         return this.detalles
       }
     )
+  }
+
+  cerrandoModal($event){
+    console.log($event)
+
+    this.cargardetalle($event.factura_id);
+
+    //Sweet Alert
+  
+    this.modalFacturaService.cerrarModal();
   }
 
   cargarFactura(id: number){
@@ -163,8 +171,6 @@ export class VerDetalleFComponent implements OnInit {
   }
 
   abrirModal(detalle: FacturaDetalle){
-
-    
     this.modalFacturaService.abrirModal(detalle);
   }
 
