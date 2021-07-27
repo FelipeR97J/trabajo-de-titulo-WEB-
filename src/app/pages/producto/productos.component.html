@@ -26,7 +26,6 @@
                     <div class="col">
                         <div class="text-right">
                             <a class="btn btn-primary" routerLink="./../crearproducto" type="submit" class="btn btn-success">
-                                <!-- <i class="fa fa-hospital-o"></i> -->
                                 Crear producto
                                 <i class="fa fa-check"></i>
                             </a>
@@ -61,7 +60,7 @@
                                 <td class="text-nowrap text-center">
 
                                     <a (click)="eliminarProducto(producto)" class="cursor" data-toggle="tooltip" data-original-title="Borrar">
-                                        <i *ngIf="!producto.deleted_at" class="fa fa-ban text-danger "></i> <i *ngIf="producto.deleted_at" class="fa fa-check text-success"></i>
+                                        <i *ngIf="!producto.deleted_at" class="fa fa-check text-success "></i> <i *ngIf="producto.deleted_at" class="fa fa-ban text-danger"></i>
                                     </a>
                                 </td>
                                 <td class="text-nowrap text-center">

@@ -69,7 +69,7 @@
                                 <td>{{pedido.cliente.nombre}} {{pedido.cliente.apellido}}</td>
                                 <td class="text-nowrap text-center">
                                     <a (click)="eliminarPedido(pedido)" class="cursor" data-toggle="tooltip" data-original-title="Borrar">
-                                        <i *ngIf="!pedido.deleted_at" class="fa fa-ban text-danger "></i> <i *ngIf="pedido.deleted_at" class="fa fa-check text-success"></i>
+                                        <i *ngIf="!pedido.deleted_at" class="fa fa-check text-success "></i> <i *ngIf="pedido.deleted_at" class="fa fa-ban text-danger"></i>
                                     </a>
                                 </td>
                                 <td class="text-nowrap text-center">
