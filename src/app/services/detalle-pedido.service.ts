@@ -30,4 +30,10 @@ export class DetallePedidoService {
     return this.http.delete<any>(`${base_url}/detallepedidos/${pedidoDetalle.pedido_id}/${pedidoDetalle.despacho_id}/${pedidoDetalle.producto_id}`)
     
   }
+
+  actualizarDetallePedido( pedidoDetalle: PedidoDetalle){
+    
+    return this.http.put(`${base_url}/detallepedidos/${pedidoDetalle.pedido_id}/${pedidoDetalle.despacho_id}/${pedidoDetalle.producto_id}`,pedidoDetalle
+    );
+  };
 }

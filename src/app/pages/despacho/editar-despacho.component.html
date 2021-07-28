@@ -12,7 +12,7 @@
                         <select class="form-control custom-select" data-placeholder="" tabindex="1" formControlName="vehiculo_id">
                             <option value="">Seleccione un vehiculo</option>
                             <option *ngFor="let vehiculo of vehiculos" value="{{vehiculo.id}}">
-                                {{vehiculo.id}}-{{vehiculo.patente}}
+                                {{vehiculo.id}}-{{vehiculo.patente | uppercase }}
                              </option>
                         </select>
                         <div class="col text-danger " *ngIf="campoNoValido">

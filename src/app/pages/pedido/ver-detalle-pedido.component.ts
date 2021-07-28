@@ -9,6 +9,7 @@ import { ClientesService } from '../../services/clientes.service';
 import { DetallePedidoService } from 'src/app/services/detalle-pedido.service';
 import { Router, ActivatedRoute } from '@angular/router';
 import { PageEvent } from '@angular/material/paginator';
+import { ModalPedidoService } from '../../services/modal-pedido.service';
 
 @Component({
   selector: 'app-ver-detalle-pedido',
@@ -56,6 +57,7 @@ export class VerDetallePedidoComponent implements OnInit {
               private router: Router,
               private activateRoute: ActivatedRoute,
               private fb: FormBuilder,
+              public modalPedidoService: ModalPedidoService
           
             ) {
     this.data;
@@ -107,7 +109,19 @@ export class VerDetallePedidoComponent implements OnInit {
     )
   }
 
+  abrirModal(detalle: PedidoDetalle){
+    this.modalPedidoService.abrirModal(detalle);
+  }
 
+  cerrandoModal($event){
+    console.log($event)
+
+    this.cargardetalle($event.pedido_id);
+
+    //Sweet Alert
+  
+    this.modalPedidoService.cerrarModal();
+  }
 
 
   cambiarPagina(e:PageEvent){

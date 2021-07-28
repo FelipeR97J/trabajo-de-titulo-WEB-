@@ -9,17 +9,23 @@ import { DonaComponent } from './dona/dona.component';
 import { ModalFacturaComponent } from './modal-factura/modal-factura.component';
 
 import {  ReactiveFormsModule } from '@angular/forms';
+import { ModalRecetaComponent } from './modal-receta/modal-receta.component';
+import { ModalPedidoComponent } from './modal-pedido/modal-pedido.component';
 
 @NgModule({
   declarations: [
     IncrementadorComponent,
     DonaComponent,
-    ModalFacturaComponent
+    ModalFacturaComponent,
+    ModalRecetaComponent,
+    ModalPedidoComponent
   ],
   exports: [
     IncrementadorComponent,
     DonaComponent,
-    ModalFacturaComponent
+    ModalFacturaComponent,
+    ModalRecetaComponent,
+    ModalPedidoComponent
   ],
   imports: [
     CommonModule,

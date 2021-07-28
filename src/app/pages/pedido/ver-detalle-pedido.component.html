@@ -72,7 +72,7 @@
                                 <td>{{detalle.cantidad}}</td>
 
                                 <td class="text-nowrap text-center">
-                                    <a href="#" class="cursor" data-toggle="tooltip" data-original-title="Editar"> <i class="fa fa-pencil text-info m-r-10"></i> </a>
+                                    <a (click)="abrirModal(detalle)" class="cursor" data-toggle="tooltip" data-original-title="Editar"> <i class="fa fa-pencil text-info m-r-10"></i> </a>
                                     <a (click)="eliminarDetalle(detalle)" class="cursor" data-toggle="tooltip" data-original-title="Editar"> <i class="fa fa-trash text-danger m-r-10"></i> </a>
 
                                 </td>
@@ -96,3 +96,5 @@
         </div>
     </div>
 </div>
+
+<app-modal-pedido (eventosModal)="cerrandoModal($event)"></app-modal-pedido>

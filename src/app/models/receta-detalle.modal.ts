@@ -8,7 +8,7 @@ export class RecetaDetalle {
         public cantidad: number,
       
 
-        public deleted_at: Timestamp<any>
+        public deleted_at?: Timestamp<any>
 
     ){}
 }

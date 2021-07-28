@@ -7,7 +7,7 @@ export class PedidoDetalle {
         public producto_id: BigInteger,
         public cantidad: number,
     
-        public deleted_at: Timestamp<any>
+        public deleted_at?: Timestamp<any>
 
     ){}
 }

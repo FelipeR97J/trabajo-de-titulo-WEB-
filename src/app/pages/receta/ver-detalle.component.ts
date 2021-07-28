@@ -9,6 +9,7 @@ import { RecetaDetalle } from 'src/app/models/receta-detalle.modal';
 import { RecetaService } from 'src/app/services/receta.service';
 import { ProductosService } from 'src/app/services/productos.service';
 import { Producto } from 'src/app/models/producto.model';
+import { ModalRecetaService } from '../../services/modal-receta.service';
 
 @Component({
   selector: 'app-ver-detalle',
@@ -55,6 +56,7 @@ export class VerDetalleComponent implements OnInit {
               private router: Router,
               private activateRoute: ActivatedRoute,
               private fb: FormBuilder,
+              public modalRecetaService: ModalRecetaService,
             ) {
     this.data;
     this.data1;
@@ -117,6 +119,20 @@ export class VerDetalleComponent implements OnInit {
   goBack() {
     this.router.navigate(['./dashboard/receta']);
     
+  }
+
+  abrirModal(detalle: RecetaDetalle){
+    this.modalRecetaService.abrirModal(detalle);
+  }
+
+  cerrandoModal($event){
+    console.log($event)
+
+    this.cargardetalle($event.receta_id);
+
+    //Sweet Alert
+  
+    this.modalRecetaService.cerrarModal();
   }
 
 

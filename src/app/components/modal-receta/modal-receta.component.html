@@ -1,0 +1,33 @@
+<div class="fondo-modal-factura animated fadeIn fast" [class.oculto]="modalRecetaService.ocultarModal">
+    <div id="responsive-modal" class="modal fade show" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" style="display: block; padding-right: 17px;">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4 class="modal-title">Actualización del registro</h4>
+                    <button type="button" class="close cursor" data-dismiss="modal" aria-hidden="true" (click)="cerrarModal()">×</button>
+                </div>
+                <div class="modal-body" *ngIf="muestraDetalle">
+                    <form class="form p-t-20" [formGroup]="editarFactura">
+                        <div class="row">
+                            <div class="form-group col-4">
+                                <label for="recipient-name" class="control-label">Insumo</label>
+                                <input type="text" class="form-control" id="recipient-name" disabled="disabled" [value]="nombre_insumo">
+                            </div>
+                            <div class="form-group col-3">
+                                <label for="message-text" class="control-label">Cantidad</label>
+                                <input type="number" class="form-control" id="recipient-name" formControlName="cantidad">
+                            </div>
+
+
+                        </div>
+
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-danger waves-effect" (click)="cerrarModal()" data-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-info waves-effect waves-light" (click)="actualizar()">Actualizar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
