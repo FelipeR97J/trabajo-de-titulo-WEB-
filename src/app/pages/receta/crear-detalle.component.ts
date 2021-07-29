@@ -148,9 +148,23 @@ formC = this.fb.group({
             Swal.fire('Aviso','Detalle creado con exito.', 'success');
             return this.goBack();
           }, (err) => {
+            // console.log(err)
+            // console.log(err.error.receta_id)
+            // console.log(err.error.receta)
+            // console.log(err.message)
             // return this.goBack();
-              if (err){
-                this.error = (err);
+              if (err.error.receta_id){
+                this.error = (err.error.receta_id);
+                Swal.fire('Error', this.error.toString(), 'error');
+              
+              }else if(err.error.insumo){
+                this.error = (err.error.insumo);
+                Swal.fire('Error', this.error.toString(), 'error');
+              }else if(err.error.cantidad){
+                this.error = (err.error.cantidad);
+                Swal.fire('Error', this.error.toString(), 'error');
+              }else if(err.error){
+                this.error = (err.error);
                 Swal.fire('Error', this.error.toString(), 'error');
               }
             }

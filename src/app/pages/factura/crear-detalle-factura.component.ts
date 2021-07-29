@@ -141,10 +141,18 @@ crearDetalle(){
  
           return this.goBack();
         }, (err) => {
-          // return this.goBack();
-            if (err){
-              this.error = (err);
-          
+            console.log(err.error)
+            console.log(err.error.factura_id)
+            console.log(err.error.factura)
+            console.log(err.message)
+
+            console.log(err.error.insumo_id)
+            console.log(err.error.insumo)
+
+            if (err.error.factura_id){
+              this.error = (err.error.factura_id);
+              Swal.fire('Error', this.error.toString(), 'error');
+            
             }
           }
         )
@@ -156,10 +164,39 @@ crearDetalle(){
           Swal.fire('Aviso','Detalle creado con exito.', 'success');
           return this.goBack();
         }, (err) => {
-          // return this.goBack();
-            if (err){
-              this.error = (err);
+          // console.log(err.error)
+          // console.log(err.error.factura_id)
+          // console.log(err.error.factura)
+          // console.log(err.message)
+
+          // console.log(err.error.insumo_id)
+          // console.log(err.error.insumo)
+
+            if (err.error.factura_id){
+              this.error = (err.error.factura_id);
               Swal.fire('Error', this.error.toString(), 'error');
+            
+            }else if  (err.error.receta_id){
+              this.error = (err.error.receta_id);
+              Swal.fire('Error', this.error.toString(), 'error');
+            
+            }else if  (err.error.cantidad){
+              this.error = (err.error.cantidad);
+              Swal.fire('Error', this.error.toString(), 'error');
+            
+            }else if  (err.error.kilos_base){
+              this.error = (err.error.cantidad);
+              Swal.fire('Error', this.error.toString(), 'error');
+            
+            }else if  (err.error.precio_unitario){
+              this.error = (err.error.cantidad);
+              Swal.fire('Error', this.error.toString(), 'error');
+            
+            }
+            else if  (err.error){
+              this.error = (err.error);
+              Swal.fire('Error', this.error.toString(), 'error');
+            
             }
           }
         )
