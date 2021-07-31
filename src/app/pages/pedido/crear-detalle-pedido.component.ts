@@ -84,8 +84,8 @@ formC = this.fb.group({
     })
 
     this.despachosService.getDespachosDisponibles().subscribe( resp => {
-      this.data2 = resp
-      this.despachos = this.data2     
+      this.despachos = resp;
+      console.log(resp)
       return this.despachos
     })
 
@@ -167,9 +167,10 @@ crearDetalle(){
           return this.goBack();
         }, (err) => {
           // return this.goBack();
-            if (err){
-              this.error = (err);
+            if (err.error.pedido_id){
+              this.error = (err.error.pedido_id);
               Swal.fire('Error', this.error.toString(), 'error');
+            
             }
           }
         )

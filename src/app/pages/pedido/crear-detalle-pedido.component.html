@@ -3,7 +3,7 @@
         <div class="card-body ">
             <form class="form-horizontal form-material" autocomplete="off" [formGroup]="formC">
                 <!-- <a href="javascript:void(0)" class="text-center db"><img src="../assets/images/logo-icon.png" alt="Home" /><br/><img src="../assets/images/logo-text.png" alt="Home" /></a> -->
-                <h3 class="box-title m-t-40 m-b-0 text-center">Agregar Ingredientes</h3>
+                <h3 class="box-title m-t-40 m-b-0 text-center">Agregar detalle </h3>
 
                 <div class="row">
                     <div class="form-group m-t-20 col-3">
@@ -61,7 +61,7 @@
                                     <option value="">Seleccione un despacho</option>
                                     <option *ngFor="let despacho of despachos" value="{{despacho.id}}">
                             
-                                        {{despacho.fecha_despacho}} - {{despacho.vehiculo_id}}
+                                        {{despacho.fecha_despacho | date:'dd/MM/yyyy'}} - {{despacho.vehiculo.patente | uppercase }}
                  
                                      </option>
                                 </select>

@@ -1,4 +1,5 @@
 import { Timestamp } from "rxjs/internal/operators/timestamp";
+import { Receta } from './receta.model';
 
 export class Produccion {
 
@@ -9,7 +10,7 @@ export class Produccion {
        public fecha_produccion: Date, 
        public receta_id: BigInteger, 
        public users_id: BigInteger,
-
-       public deleted_at: Timestamp<any>
+       public deleted_at: Timestamp<any>,
+       public receta?: Receta,
     ){}
 }

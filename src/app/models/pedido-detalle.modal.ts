@@ -1,4 +1,5 @@
 import { Timestamp } from "rxjs/internal/operators/timestamp";
+import { Despacho } from './despacho.model';
 export class PedidoDetalle {
 
     constructor(
@@ -7,7 +8,7 @@ export class PedidoDetalle {
         public producto_id: BigInteger,
         public cantidad: number,
     
-        public deleted_at?: Timestamp<any>
-
+        public deleted_at?: Timestamp<any>,
+        public despacho?: Despacho,
     ){}
 }

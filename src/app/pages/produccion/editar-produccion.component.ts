@@ -60,22 +60,16 @@ export class EditarProduccionComponent implements OnInit {
    }
 
   ngOnInit(): void {
-    this.cargarProduccion(this.activateRoute.snapshot.params.id ),
-    // this.cargardetalle(this.editarProduccionForm.controls.receta_id.value)
-    // console.log(this.cargardetalle)
-    this.editarProduccionForm = this.fb.group({
 
-      cantidad_litros: [ 0, Validators.required],
+    this.editarProduccionForm = this.fb.group({
+      cantidad_litros: [ '', Validators.required],
       fecha_produccion: [ '',[Validators.required, ]],
       receta_id:[ '',Validators.required],
       users_id:[ '',Validators.required],
       litros_base:[0]
-     
-    },{    }
-    
-    );
+    });
 
-
+    this.cargarProduccion(this.activateRoute.snapshot.params.id );
 
     this.recetaService.getRecetasDisponibles().subscribe( resp => {
       this.data1 = resp
@@ -98,10 +92,18 @@ export class EditarProduccionComponent implements OnInit {
   cargarProduccion(id: number){
     this.produccionService.getProduccionID(id).subscribe(
       (produccion:Produccion) => {
-        const {cantidad_litros,fecha_produccion,receta_id,users_id} = produccion;
-        this.editarProduccionForm.
-        setValue({cantidad_litros,fecha_produccion,receta_id,users_id});
-       this.produccionSeleccionado = produccion;
+
+        this.editarProduccionForm = this.fb.group({
+            cantidad_litros: [ produccion.cantidad_litros, Validators.required],
+            fecha_produccion: [ produccion.fecha_produccion,[Validators.required, ]],
+            receta_id:[ produccion.receta_id,Validators.required],
+            users_id:[ produccion.users_id,Validators.required],
+            litros_base: [produccion.receta.litros_base]
+        });
+
+        this.produccionSeleccionado = produccion;
+
+        this.cargardetalle(produccion.receta_id);
       }
     )
   }
@@ -139,7 +141,7 @@ export class EditarProduccionComponent implements OnInit {
 
 
 
-  cargardetalle(id: number){
+  cargardetalle(id){
     this.detalles=[]
     if(id){
       this.recetaService.getRecetaID(id).subscribe(

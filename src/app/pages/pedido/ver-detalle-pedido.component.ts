@@ -11,6 +11,9 @@ import { Router, ActivatedRoute } from '@angular/router';
 import { PageEvent } from '@angular/material/paginator';
 import { ModalPedidoService } from '../../services/modal-pedido.service';
 
+import { DatePipe } from '@angular/common';
+
+
 @Component({
   selector: 'app-ver-detalle-pedido',
   templateUrl: './ver-detalle-pedido.component.html',
@@ -30,9 +33,6 @@ export class VerDetallePedidoComponent implements OnInit {
   public error;
 
   public almacenarID;
-
-
-
 
   public cargando: boolean =true;
 
@@ -136,12 +136,15 @@ export class VerDetallePedidoComponent implements OnInit {
   }
 
 
-  eliminarDetalle( pedidoDetalle: PedidoDetalle){
+  eliminarDetalle(index, pedidoDetalle: PedidoDetalle){
     
+    // let fecha = $filter('date')( new Date (pedidoDetalle.despacho.fecha_despacho),'dd/MM/yyyy');
+    let datePipe = new DatePipe('en-US');
+    let fecha = datePipe.transform(pedidoDetalle.despacho.fecha_despacho,'dd/MM/yyyy');
 
     Swal.fire({
       title: 'Estás seguro?',
-      text: `Estas a punto de eliminar el siguiente despacho: ${ pedidoDetalle.pedido_id }`,
+      text: `Estas a punto de eliminar el despacho Nó. ${index + 1} con fecha ${ fecha }`,
       icon: 'question',
       showCancelButton: true,
       confirmButtonColor: '#3085d6',
