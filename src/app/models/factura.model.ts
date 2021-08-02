@@ -1,4 +1,5 @@
 import { Timestamp } from "rxjs/internal/operators/timestamp";
+import { Proveedor } from './proveedor.model';
 export class Factura {
 
     constructor(
@@ -9,7 +10,7 @@ export class Factura {
         public fecha_factura: Date,
         public valor_total: number, 
         public proveedor_id: BigInteger, 
-        public deleted_at: Timestamp<any>
-
+        public deleted_at: Timestamp<any>,
+        public proveedor?: Proveedor
     ){}
 }

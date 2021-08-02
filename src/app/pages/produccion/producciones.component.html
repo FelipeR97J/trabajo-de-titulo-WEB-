@@ -49,19 +49,21 @@
                             </tr>
                         </thead>
                         <tbody>
-                            <tr *ngFor="let produccion of producciones | slice: desde:hasta">
-                                <td>{{produccion.id}}</td>
+                            <tr *ngFor="let produccion of producciones | slice: desde:hasta let i = index">
+                                <td>{{ i + 1}}</td>
                                 <td>{{produccion.receta.nombre}}</td>
                                 <td>{{produccion.cantidad_litros}}</td>
                                 <td>{{produccion.users.nombre}}</td>
                                 <td>{{produccion.fecha_produccion | date:'dd/MM/yyyy'}}</td>
                                 <td class="text-nowrap text-center">
-                                    <a href="#" data-toggle="tooltip" data-original-title="Detalle"> <i class="fa fa-list text-inverse m-r-10 "></i> </a>
+                                    <a [routerLink]="['./../editarProduccion', produccion.id]" data-toggle="tooltip" data-original-title="Detalle"> <i class="fa fa-list text-inverse m-r-10 "></i> </a>
                                 </td>
+
+
                                 <td class="text-nowrap text-center">
 
-                                    <a [routerLink]="['./../editarProduccion', produccion.id]" data-toggle="tooltip" data-original-title="Editar"> <i class="fa fa-pencil text-inverse m-r-10"></i> </a>
-                                    <a href="#" data-toggle="tooltip" data-original-title="Borrar"> <i class="fa fa-trash text-danger"></i> </a>
+                                    <!-- <a [routerLink]="['./../editarProduccion', produccion.id]" data-toggle="tooltip" data-original-title="Editar"> <i class="fa fa-pencil text-inverse m-r-10"></i> </a> -->
+                                    <a (click)="eliminarProduccion(produccion)" class="cursor" data-toggle="tooltip" data-original-title="Borrar"> <i class="fa fa-trash text-danger"></i> </a>
                                 </td>
 
 

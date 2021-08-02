@@ -135,7 +135,7 @@ export class VerDetalleFComponent implements OnInit {
 
     Swal.fire({
       title: 'Estás seguro?',
-      text: `Estas a punto de eliminar el siguiente insumo: ${ facturaDetalle.insumo_id }`,
+      text: `Estas a punto de eliminar el siguiente insumo: "${ facturaDetalle.insumo.nombre}". \n Se restara el stock asociado por el registro al stock final del insumo.`,
       icon: 'question',
       showCancelButton: true,
       confirmButtonColor: '#3085d6',
@@ -149,7 +149,7 @@ export class VerDetalleFComponent implements OnInit {
             if (resp.status == 0){ 
               this.ngOnInit();
               Swal.fire('Ingrediente Activado',
-              `El vehiculo: ${facturaDetalle.insumo_id} fue activado correctamente`,
+              `El ingrediente: ${facturaDetalle.insumo.nombre} fue activado correctamente`,
               'success'
               );
               console.log(resp)
@@ -157,7 +157,7 @@ export class VerDetalleFComponent implements OnInit {
               console.log(resp)
               this.ngOnInit();
               Swal.fire('Ingrediente eliminado',
-              `${facturaDetalle.insumo_id} fue eliminado correctamente.`,
+              `${facturaDetalle.insumo.nombre} fue eliminado correctamente.`,
               'success'
               );
             }
@@ -186,8 +186,9 @@ export class VerDetalleFComponent implements OnInit {
         console.log(resp)
         if(!this.actualizarCabeceraFactura){
           Swal.fire('Error','Upps!, algo salio mal', 'error');
-        }{
-          Swal.fire('Información','Se ha actualizado el registro', 'success');
+        }
+        else{
+          Swal.fire('Información','Se ha actualizado el registro. \n Se ha modificado el stock final de los insumos asociados', 'success');
           // return this.router.navigateByUrl('../usuarios');
           return this.goBack();
         }
@@ -197,4 +198,15 @@ export class VerDetalleFComponent implements OnInit {
       }
       )
      }
+
+
+
+
+     campoNoValido(campo: string): boolean {
+      if (this.formC.get(campo).invalid && this.formSubmitted){
+        return true;
+      } else{
+        return false;
+      }
+    }
 }

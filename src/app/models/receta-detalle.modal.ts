@@ -1,4 +1,5 @@
 import { Timestamp } from "rxjs/internal/operators/timestamp";
+import { Insumo } from './insumo.model';
 export class RecetaDetalle {
 
     constructor(
@@ -8,7 +9,7 @@ export class RecetaDetalle {
         public cantidad: number,
       
 
-        public deleted_at?: Timestamp<any>
-
+        public deleted_at?: Timestamp<any>,
+        public insumo?: Insumo,
     ){}
 }

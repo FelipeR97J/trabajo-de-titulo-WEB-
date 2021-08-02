@@ -32,6 +32,10 @@ export class ProduccionService {
     )
   };
   
+  eliminarProduccion(produccion: Produccion){
+    return this.http.delete<any>(`${base_url}/producciones/${produccion.id}`)
+    
+  }
 }
 
 

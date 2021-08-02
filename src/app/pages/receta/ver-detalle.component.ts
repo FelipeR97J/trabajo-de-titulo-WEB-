@@ -141,7 +141,7 @@ export class VerDetalleComponent implements OnInit {
 
     Swal.fire({
       title: 'Estás seguro?',
-      text: `Estas a punto de eliminar el siguiente ingrediente: ${ recetaDetalle.insumo_id }`,
+      text: `Estas a punto de eliminar el siguiente ingrediente: ${ recetaDetalle.insumo.nombre }`,
       icon: 'question',
       showCancelButton: true,
       confirmButtonColor: '#3085d6',
@@ -163,7 +163,7 @@ export class VerDetalleComponent implements OnInit {
               console.log(resp)
               this.ngOnInit();
               Swal.fire('Ingrediente eliminado',
-              `${recetaDetalle.insumo_id} fue eliminado correctamente.`,
+              `${recetaDetalle.insumo.nombre} fue eliminado correctamente.`,
               'success'
               );
             }

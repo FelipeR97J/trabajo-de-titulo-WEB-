@@ -70,7 +70,7 @@ export class FacturasComponent implements OnInit {
 
     Swal.fire({
       title: 'Estás seguro?',
-      text: `Estas a punto de ${factura.deleted_at ? 'activar' : 'desactivar' } la factura: #${ factura.folio }`,
+      text: `Estas a punto de ${factura.deleted_at ? 'activar' : 'desactivar' } la factura con folio: #${ factura.folio } asociada al proveedor "${factura.proveedor.nombre}"`,
       icon: 'question',
       showCancelButton: true,
       confirmButtonColor: '#3085d6',

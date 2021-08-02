@@ -161,7 +161,7 @@ crearDetalle(){
         this.detalleFacturaService.CrearDetalle(ingrediente).subscribe( resp => {
           console.log('Detalle creado')
           console.log(resp)
-          Swal.fire('Aviso','Detalle creado con exito.', 'success');
+          Swal.fire('Aviso','Detalle creado con exito. \n Se ha modificado el stock final de los insumos asociados', 'success');
           return this.goBack();
         }, (err) => {
           // console.log(err.error)

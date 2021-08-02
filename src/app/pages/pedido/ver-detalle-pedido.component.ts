@@ -144,7 +144,7 @@ export class VerDetallePedidoComponent implements OnInit {
 
     Swal.fire({
       title: 'Estás seguro?',
-      text: `Estas a punto de eliminar el despacho Nó. ${index + 1} con fecha ${ fecha }`,
+      text: `Estas a punto de eliminar el despacho Nó. ${index + 1} con fecha ${ fecha }. \n El stock del producto asociado a este registro sera restablecido.`,
       icon: 'question',
       showCancelButton: true,
       confirmButtonColor: '#3085d6',
@@ -166,7 +166,7 @@ export class VerDetallePedidoComponent implements OnInit {
               console.log(resp)
               this.ngOnInit();
               Swal.fire('Despacho eliminado',
-              `${pedidoDetalle.pedido_id} fue eliminado correctamente.`,
+              `El despacho Nó. ${index + 1} con fecha ${ fecha } fue eliminado correctamente.`,
               'success'
               );
             }

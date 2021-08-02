@@ -4,7 +4,7 @@ import { Produccion } from 'src/app/models/produccion.model';
 
 import { BusquedasService } from 'src/app/services/busquedas.service';
 import { ProduccionService } from 'src/app/services/produccion.service';
-
+import { DatePipe } from '@angular/common';
 import Swal from 'sweetalert2';
 @Component({
   selector: 'app-producciones',
@@ -62,5 +62,47 @@ export class ProduccionesComponent implements OnInit {
     console.log(e);
     this.desde = e.pageIndex * e.pageSize;
     this.hasta = this.desde + e.pageSize;
+  }
+
+  eliminarProduccion( produccion: Produccion){
+    let datePipe = new DatePipe('en-US');
+    let fecha = datePipe.transform(produccion.fecha_produccion,'dd/MM/yyyy');
+
+    Swal.fire({
+      title: 'Estás seguro?',
+ 
+      text: `Estas a punto de eliminar la producción de: ${produccion.receta.nombre} con fecha ${fecha}. \n Se restablecera el consumo de insumos y los litros del producto final`,
+      icon: 'question',
+      showCancelButton: true,
+      confirmButtonColor: '#3085d6',
+      cancelButtonColor: '#d33',
+      cancelButtonText: 'No, cancelar',
+      confirmButtonText: 'Aceptar'
+    }).then((result) => {
+      if (result.isConfirmed) {
+        this.produccionService.eliminarProduccion(produccion).subscribe(
+          resp => {
+            if (resp.status == 0){ 
+              this.ngOnInit();
+              Swal.fire('Producción Activada',
+              `La producción de: ${produccion.receta.nombre} con fecha ${ fecha } fue restaurada`,
+              'success'
+              );
+              console.log(resp)
+            }else{
+              console.log(resp)
+              this.ngOnInit();
+              Swal.fire('Producción Eliminada',
+              `La producción de: ${produccion.receta.nombre} con fecha ${fecha} fue eliminada correctamente.`,
+              'warning'
+              );
+            }
+
+          }        
+        );
+      }(err) => {
+        console.log(err)
+      }
+    })
   }
 }
