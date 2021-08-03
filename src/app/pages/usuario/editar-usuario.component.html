@@ -133,28 +133,12 @@
 
                             </div>
                             <div class="col text-danger " *ngIf="campoNoValido">
-                                <p *ngIf="contrasenasNoValidas()">* Las contraseñas deben ser idénticas</p>
                                 <p *ngIf="campoNoValido('remember_token')">* Debe ingresar confirmación de contraseña</p>
+                                <p *ngIf="contrasenasNoValidas()">* Las contraseñas deben ser idénticas</p>
                             </div>
                         </div>
                     </div>
 
-                    <!-- <div class="row">
-                        <div class="col text-danger " *ngIf="campoNoValido">
-                            <p *ngIf="campoNoValido('rut')">* El rut es obligatorio</p>
-                            <p *ngIf="campoNoValido('nombre')">* El nombre es obligatorio</p>
-                            <p *ngIf="campoNoValido('email')">* El email es obligatorio</p>
-                            <p *ngIf="emailValido('email')">* El email no es correcto</p>
-                            <p *ngIf="campoNoValido('sexo')">* El género es obligatorio</p>
-                            <p *ngIf="campoNoValido('cargo_id')">* El cargo es obligatorio</p>
-                            <p *ngIf="campoNoValido('fecha_nacimiento')">* La fecha de nacimiento es obligatoria</p>
-
-                            <p *ngIf="campoNoValido('password')">* Debe ingresar contraseña</p>
-                            <p *ngIf="campoNoValido('remember_token')">* Debe ingresar confirmación de contraseña</p>
-                            <p *ngIf="contrasenasNoValidas()">* Las contraseñas deben ser idénticas</p>
-
-                        </div>
-                    </div> -->
                     <div class="form-actions form-center text-center m-t-20">
                         <button type="submit" class="btn btn-success waves-effect waves-light m-r-10">
                             <i class="fa fa-save"></i> 

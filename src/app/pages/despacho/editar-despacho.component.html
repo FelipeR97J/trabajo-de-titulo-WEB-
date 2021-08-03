@@ -29,9 +29,9 @@
                         <label class="control-label">Estado despacho</label>
                         <select class="form-control custom-select" formControlName="estado_despacho">
                             <option value="">Seleccione género</option>
-                            <option value="Estado 1">Estado 1</option>
-                            <option value="Estado 2">Estado 2</option>
-                            <option value="Estado 3">Estado 3</option>
+                            <option value="En Origen">En Origen</option>
+                            <option value="En Transito">En Transito</option>
+                            <option value="Entregado">Entregado</option>
                         </select>
                         <div class="col text-danger " *ngIf="campoNoValido">
                             <p *ngIf="campoNoValido('estado_despacho')">* Debe seleccionar un estado</p>

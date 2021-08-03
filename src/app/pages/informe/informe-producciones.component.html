@@ -1,0 +1,57 @@
+<div class="row animated fadeIn fast" *ngIf="cargando">
+    <div class="col-12">
+
+        <div class="alert alert-info text-center">
+            <h4 class="alert-heading">Cargando</h4>
+            <i class="fa fa-spin fa-refresh fa-2x"></i>
+            <p class="mb-0">Por favor espere</p>
+        </div>
+
+    </div>
+</div>
+
+
+<div class="row aniamted fadeIn fast" *ngIf="!cargando">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-body">
+
+                <div class="row">
+                    <div class="col-2">
+                        <div class="text-left">
+                            <input type="text" class="form-control" placeholder="Buscar producción..." (keyup)='buscar(textTermino.value)' #textTermino/>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="table-responsive m-t-10">
+                    <table class="table table-bordered color-table dark-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Receta</th>
+                                <th>Litros</th>
+                                <th>Encargado</th>
+                                <th>Fecha producción</th>
+
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let produccion of producciones | slice: desde:hasta let i = index">
+                                <td>{{ i + 1}}</td>
+                                <td>{{produccion.receta.nombre}}</td>
+                                <td>{{produccion.cantidad_litros}}</td>
+                                <td>{{produccion.users.nombre}}</td>
+                                <td>{{produccion.fecha_produccion | date:'dd/MM/yyyy'}}</td>
+
+
+
+                        </tbody>
+                    </table>
+                    <h4 *ngIf="producciones.length == 0" class="text-center m-t-10">No se encontraron registros</h4>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

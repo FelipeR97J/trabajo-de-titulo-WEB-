@@ -83,11 +83,16 @@ export class SidebarService {
       titulo: 'Informes',
       icono: 'mdi mdi-gauge',
       submenu: [
-        { titulo: 'Informes', url: 'informe' },
+        { titulo: 'Informe Insumo', url: 'informeInsumo' },
+        { titulo: 'Informe Pedido', url: 'informePedido' },
+        { titulo: 'Informes Productos', url: 'informe' },
+        { titulo: 'Informe Producción', url: 'informeProduccion' },
       ]
     },
   ];
 
+
+  
 
   constructor() { }
 }

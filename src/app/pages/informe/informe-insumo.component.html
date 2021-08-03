@@ -1,0 +1,57 @@
+<div class="row animated fadeIn fast" *ngIf="cargando">
+    <div class="col-12">
+
+        <div class="alert alert-info text-center">
+            <h4 class="alert-heading">Cargando</h4>
+            <i class="fa fa-spin fa-refresh fa-2x"></i>
+            <p class="mb-0">Por favor espere</p>
+        </div>
+
+    </div>
+</div>
+
+
+<div class="row aniamted fadeIn fast" *ngIf="!cargando">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-2">
+                        <div class="text-left">
+                            <input type="text" class="form-control" placeholder="Buscar insumo..." (keyup)='buscar(textTermino.value)' #textTermino />
+                        </div>
+                    </div>
+
+                </div>
+                <div class="table-responsive m-t-10">
+                    <table class="table table-bordered color-table dark-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Categoria</th>
+                                <th>Nombre</th>
+                                <th>Unidad Medida</th>
+                                <th>Kilos</th>
+                                <th>Kilos Minimos</th>
+
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let insumo of insumos | slice: desde:hasta">
+                                <td>{{insumo.id}}</td>
+                                <td>{{insumo.categoria.nom_categoria}}</td>
+                                <td>{{insumo.nombre}}</td>
+                                <td>{{insumo.unidad_medida.abreviatura}}</td>
+                                <td>{{insumo.kilos | number}}</td>
+                                <td>{{insumo.kilos_minimos | number}}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <h4 *ngIf="insumos.length == 0" class="text-center m-t-10">No se encontraron registros</h4>
+                </div>
+
+
+            </div>
+        </div>
+    </div>
+</div>

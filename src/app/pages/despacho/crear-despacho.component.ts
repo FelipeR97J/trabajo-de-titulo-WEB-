@@ -81,7 +81,7 @@ export class CrearDespachoComponent implements OnInit {
       .subscribe( resp => {
         console.log('Despacho creada')
         console.log(resp)
-        Swal.fire('Aviso','Despacho creada con exito.', 'success');
+        Swal.fire('Aviso','Despacho creado con exito.', 'success');
         return this.goBack();
       }, (err) => {
         if (err.error){

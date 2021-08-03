@@ -1,0 +1,56 @@
+<div class="row animated fadeIn fast" *ngIf="cargando">
+    <div class="col-12">
+
+        <div class="alert alert-info text-center">
+            <h4 class="alert-heading">Cargando</h4>
+            <i class="fa fa-spin fa-refresh fa-2x"></i>
+            <p class="mb-0">Por favor espere</p>
+        </div>
+
+    </div>
+</div>
+
+
+<div class="row aniamted fadeIn fast" *ngIf="!cargando">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-2">
+                        <div class="text-left">
+                            <input type="text" class="form-control" placeholder="Buscar pedido..." (keyup)='buscar(textTermino.value)' #textTermino />
+                        </div>
+                    </div>
+                </div>
+                <div class="table-responsive m-t-10">
+                    <table class="table table-bordered color-table dark-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>N° seguimiento</th>
+                                <th>Fecha pedido</th>
+                                <th>Destino</th>
+                                <th>Estado</th>
+                                <th>Cliente</th>
+
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let pedido of pedidos | slice: desde:hasta">
+                                <td>{{pedido.id}}</td>
+                                <td>{{pedido.seguimiento}}</td>
+                                <td>{{pedido.fecha_pedido | date:'dd/MM/yyyy'}}</td>
+                                <td>{{pedido.destino}}</td>
+                                <td>{{pedido.estado}}</td>
+                                <td>{{pedido.cliente.nombre}} {{pedido.cliente.apellido}}</td>
+
+
+                            </tr>
+                        </tbody>
+                    </table>
+                    <h4 *ngIf="pedidos.length == 0" class="text-center m-t-10">No se encontraron registros</h4>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

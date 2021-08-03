@@ -69,6 +69,9 @@ import { VerDetallePedidoComponent } from './pedido/ver-detalle-pedido.component
 import { CrearDetallePedidoComponent } from './pedido/crear-detalle-pedido.component';
 import { CrearProduccionComponent } from './produccion/crear-produccion.component';
 import { EditarProduccionComponent } from './produccion/editar-produccion.component';
+import { InformeInsumoComponent } from './informe/informe-insumo.component';
+import { InformePedidoComponent } from './informe/informe-pedido.component';
+import { InformeProduccionesComponent } from './informe/informe-producciones.component';
 
 
 
@@ -138,6 +141,9 @@ import { EditarProduccionComponent } from './produccion/editar-produccion.compon
     CrearDetallePedidoComponent,
     CrearProduccionComponent,
     EditarProduccionComponent,
+    InformeInsumoComponent,
+    InformePedidoComponent,
+    InformeProduccionesComponent,
 
   ],
   exports: [

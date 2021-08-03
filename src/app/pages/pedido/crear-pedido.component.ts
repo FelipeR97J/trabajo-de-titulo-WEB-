@@ -81,7 +81,7 @@ export class CrearPedidoComponent implements OnInit {
       .subscribe( resp => {
         console.log('Pedido creada')
         console.log(resp)
-        Swal.fire('Aviso','Pedido creada con exito.', 'success');
+        Swal.fire('Aviso','Pedido creado con exito.', 'success');
         return this.goBack();
       }, (err) => {
         if (err.error){

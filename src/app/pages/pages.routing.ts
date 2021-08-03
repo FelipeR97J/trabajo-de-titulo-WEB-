@@ -73,8 +73,9 @@ import { VerDetallePedidoComponent } from './pedido/ver-detalle-pedido.component
 import { CrearProduccionComponent } from './produccion/crear-produccion.component';
 import { EditarProduccionComponent } from './produccion/editar-produccion.component';
 
-
-
+import { InformeInsumoComponent } from './informe/informe-insumo.component';
+import { InformePedidoComponent } from './informe/informe-pedido.component';
+import { InformeProduccionesComponent } from './informe/informe-producciones.component';
 
 
 const routes: Routes = [
@@ -167,11 +168,20 @@ const routes: Routes = [
             { path: 'crearunidad', component:CrearUnidadComponent, data: {titulo: 'Crear unidad de medida'}},
             { path: 'editarunidad/:id', component:EditarUnidadComponent, data: {titulo: 'Editar unidad de medida'}},
 
-            { path: 'informe', component:InformesComponent, data: {titulo: 'Informes'}},
+
+
+            
+            { path: 'informe', component:InformesComponent, data: {titulo: 'Informes de productos'}},
+            { path: 'informeInsumo', component:InformeInsumoComponent, data: {titulo: 'Informes de insumos'}},
+            { path: 'informePedido', component:InformePedidoComponent, data: {titulo: 'Informes de pedidos'}},
+            { path: 'informeProduccion', component:InformeProduccionesComponent, data: {titulo: 'Informes de producción'}},
         ]
     },
 
 ];
+
+
+
 
 @NgModule({
     imports: [ RouterModule.forChild(routes) ],
