@@ -38,4 +38,12 @@ export class TipoproductoService {
     return this.http.put(`${base_url}/tipoproductos/${tipoProducto.id}`,tipoProducto
     );
   };
+
+
+  getTipoProductosDisponibles (){
+    return this.http.get<any>(`${base_url}/tipoproductos-disponibles`)
+  }
+  
 }
+
+

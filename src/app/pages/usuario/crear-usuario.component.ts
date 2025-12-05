@@ -1,6 +1,6 @@
 
 import { Component } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormGroup, Validators } from '@angular/forms';
 import { UsuarioService } from '../../services/usuario.service';
 
 import Swal from 'sweetalert2';
@@ -24,7 +24,7 @@ export class CrearUsuarioComponent   {
   public error;
   data: Usuario[];
   data1: Cargo[];
-  form: FormGroup;
+  form: UntypedFormGroup;
   public cargos: Cargo[] = [];
 
   
@@ -32,7 +32,7 @@ export class CrearUsuarioComponent   {
   fechaformada = ''
 
 
-  constructor( private fb: FormBuilder,
+  constructor( private fb: UntypedFormBuilder,
                private usuarioService: UsuarioService,
                private router: Router 
               ) 
@@ -177,7 +177,7 @@ export class CrearUsuarioComponent   {
   };
 
   passwordsIguales(pass1Name: string, pass2Name: string){
-    return (formGroup:FormGroup)=>{
+    return (formGroup:UntypedFormGroup)=>{
       const pass1Control = formGroup.get(pass1Name);
       const pass2Control = formGroup.get(pass2Name);
       if (pass1Control.value === pass2Control.value){

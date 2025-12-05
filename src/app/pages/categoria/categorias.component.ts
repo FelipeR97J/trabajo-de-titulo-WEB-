@@ -63,13 +63,13 @@ export class CategoriasComponent implements OnInit {
     
 
     Swal.fire({
-      title: 'Estás seguro?',
-      text: `Estas a punto de ${categoria.deleted_at ? 'activar' : 'desactivar' } a: ${ categoria.nom_categoria }`,
+      title: '¿Estás seguro?',
+      text: `Estás a punto de ${categoria.deleted_at ? 'activar' : 'desactivar' } la categoría ${ categoria.nom_categoria }`,
       icon: 'question',
       showCancelButton: true,
       confirmButtonColor: '#3085d6',
       cancelButtonColor: '#d33',
-      cancelButtonText: 'No, cancelar',
+      cancelButtonText: 'Cancelar',
       confirmButtonText: 'Aceptar'
     }).then((result) => {
       if (result.isConfirmed) {
@@ -78,7 +78,7 @@ export class CategoriasComponent implements OnInit {
             if (resp.status == 0){ 
               this.ngOnInit();
               Swal.fire('Categoria Activada',
-              `La categoria: ${categoria.nom_categoria} fue activado correctamente`,
+              `La categoria ${categoria.nom_categoria} fue activada correctamente.`,
               'success'
               );
               console.log(resp)
@@ -86,7 +86,7 @@ export class CategoriasComponent implements OnInit {
               console.log(resp)
               this.ngOnInit();
               Swal.fire('Categoria Desactivada',
-              `${categoria.nom_categoria} fue desactivado correctamente.`,
+              `La categoria ${categoria.nom_categoria} fue desactivada correctamente.`,
               'warning'
               );
             }

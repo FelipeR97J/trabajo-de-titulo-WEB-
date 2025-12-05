@@ -37,6 +37,10 @@ export class PedidosService {
   eliminarPedido(pedido: Pedido){
     return this.http.delete<any>(`${base_url}/pedidos/${pedido.id}`)
     
+  };
+
+  getInformePedido(){
+    return this.http.get<any>(`${base_url}/pedidos-informe`)
   }
 
   
@@ -47,3 +51,4 @@ export class PedidosService {
     )
   };
 }
+

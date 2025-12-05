@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormBuilder, Validators } from '@angular/forms';
+import { UntypedFormBuilder, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { Categoria } from 'src/app/models/categoria.model';
 import { CargosService } from 'src/app/services/cargos.service';
@@ -17,7 +17,7 @@ export class CrearCategoriaComponent implements OnInit {
   data: Categoria[];
   public error;
 
-  constructor(private fb: FormBuilder,
+  constructor(private fb: UntypedFormBuilder,
               private categoriaService: CategoriaService,
               private router: Router 
               ) 
@@ -44,7 +44,7 @@ export class CrearCategoriaComponent implements OnInit {
     }else{
         this.categoriaService.CrearCategoria(this.crearCategoria.value)
         .subscribe( resp => {
-          Swal.fire('Aviso','Categoria creado con exito', 'success', );
+          Swal.fire('Completado','Categoría creado con éxito.', 'success', );
           return this.goBack();
         }, (err) => {
           if (err.error.nom_categoria){

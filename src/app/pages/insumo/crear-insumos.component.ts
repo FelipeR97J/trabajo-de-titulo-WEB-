@@ -11,7 +11,7 @@ import Swal from 'sweetalert2';
 import { Router, RouterLink } from '@angular/router';
 
 import { formatDate } from '@angular/common';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormGroup, Validators } from '@angular/forms';
 
 @Component({
   selector: 'app-crear-insumos',
@@ -29,13 +29,13 @@ export class CrearInsumosComponent {
   public categorias: Categoria[] = [];
   public error;
 
-  public crearInsumo: FormGroup;
+  public crearInsumo: UntypedFormGroup;
 
   constructor(
     public insumoService: InsumosService,
     private unidadService: UnidadService,
     private categoriaService: CategoriaService,
-    private fb:FormBuilder,
+    private fb:UntypedFormBuilder,
     private router: Router
   ) {  
     this.data1;
@@ -90,7 +90,7 @@ export class CrearInsumosComponent {
       .subscribe( resp => {
         console.log('Insumo creado')
         console.log(resp)
-        Swal.fire('Aviso','Insumo creado con exito.', 'success');
+        Swal.fire('Completado','Insumo creado con éxito.', 'success');
         return this.goBack();
       }, (err) => {
         if (err.error){

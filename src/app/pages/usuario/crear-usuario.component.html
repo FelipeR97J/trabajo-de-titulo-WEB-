@@ -2,16 +2,16 @@
     <div class="col">
         <div class="card">
             <div class="card-body ">
-                <h3 class="box-title m-t-40 m-b-0 text-center">Creación de usuario</h3>
+                <h2 class="box-title m-t-40 m-b-10 text-center">Creación de usuario</h2>
                 <form class="form-horizontal form-material" autocomplete="off" id="loginform" (ngSubmit)="crearUsuario()" [formGroup]="registerForm">
 
 
 
                     <div class="row">
                         <div class="form-group m-t-20 col-6">
-                            <label class="control-label">RUT</label>
+                            <label class="control-label">RUT: </label>
                             <div class="col-xs-12">
-                                <input class="form-control" type="text" (change)="cambioRut()" maxlength="14" placeholder="Ejem: 11111111-1" formControlName="rut">
+                                <input class="form-control" type="text" (change)="cambioRut()" maxlength="14" placeholder="Ejemplo: 11111111-1" formControlName="rut">
                                 <div class="col text-danger">
                                     <div class="col text-danger " *ngIf="campoNoValido">
                                         <p *ngIf="registerForm.controls.rut.errors?.validateRut">* El rut es incorrecto</p>
@@ -22,9 +22,9 @@
                         </div>
 
                         <div class="form-group m-t-20 col-6">
-                            <label class="control-label">Nombre</label>
+                            <label class="control-label">Nombre: </label>
                             <div class="col-xs-12">
-                                <input class="form-control" type="text" maxlength="50" placeholder="Ejem: Juan" formControlName="nombre">
+                                <input class="form-control" type="text" maxlength="50" placeholder="Ejemplo: Juan" formControlName="nombre">
                                 <div class="col text-danger " *ngIf="campoNoValido">
                                     <p *ngIf="campoNoValido('nombre')">* El nombre es obligatorio</p>
                                 </div>
@@ -34,7 +34,7 @@
 
                     <div class="row">
                         <div class="form-group col-6">
-                            <label class="control-label">Apellido</label>
+                            <label class="control-label">Apellido:</label>
                             <div class="col-xs-12">
                                 <input class="form-control" type="text" maxlength="50" placeholder="Apellido" formControlName="apellido">
                                 <div class="col text-danger " *ngIf="campoNoValido">
@@ -43,9 +43,9 @@
                             </div>
                         </div>
                         <div class="form-group col-6">
-                            <label class="control-label">Email</label>
+                            <label class="control-label">Email: </label>
                             <div class="col-xs-12">
-                                <input class="form-control" type="text" maxlength="50" placeholder="Ejem: ejemplo@gmai.cl" formControlName="email">
+                                <input class="form-control" type="text" maxlength="50" placeholder="Ejemplo: Ejemplo@gmail.com" formControlName="email">
                                 <div class="col text-danger " *ngIf="campoNoValido">
                                     <p *ngIf="campoNoValido('email')">* El email es obligatorio</p>
                                     <p *ngIf="emailValido('email')">* El email no es correcto</p>
@@ -58,7 +58,7 @@
 
                     <div class="row">
                         <div class="form-group col-6">
-                            <label class="control-label">Fecha de nacimiento</label>
+                            <label class="control-label">Fecha de nacimiento: </label>
                             <input type="date" class="form-control" [max]="this.fechaformada" placeholder="dd/mm/yyyy" formControlName="fecha_nacimiento">
                             <div class="col text-danger " *ngIf="campoNoValido">
                                 <p *ngIf="campoNoValido('fecha_nacimiento')">* La fecha de nacimiento es obligatoria</p>
@@ -66,8 +66,8 @@
                             </div>
                         </div>
                         <div class="form-group col-6">
-                            <label>Direccion</label>
-                            <input type="text" class="form-control" maxlength="50" placeholder="Ejem: La casa de juan" formControlName="direccion">
+                            <label>Dirección: </label>
+                            <input type="text" class="form-control" maxlength="50" placeholder="Ejemplo: La casa de juan" formControlName="direccion">
 
                         </div>
                     </div>
@@ -75,12 +75,12 @@
 
                     <div class="row">
                         <div class="form-group col-6">
-                            <label class="control-label">Género</label>
+                            <label class="control-label">Género:</label>
                             <select class="form-control custom-select" formControlName="sexo">
                                 <option value="">Seleccione género</option>
                                 <option value="Masculino">Masculino</option>
                                 <option value="Femenino">Femenino</option>
-                                <option value="Otros">Otros</option>
+                                <option value="Otros">Otro</option>
                             </select>
                             <div class="col text-danger " *ngIf="campoNoValido">
                                 <p *ngIf="campoNoValido('sexo')">* El género es obligatorio</p>
@@ -88,7 +88,7 @@
                         </div>
 
                         <div class="form-group col-6">
-                            <label class="control-label">Cargo </label>
+                            <label class="control-label">Cargo: </label>
                             <select class="form-control custom-select" data-placeholder="Choose a Category" tabindex="1" formControlName="cargo_id">
                                 <option value="">Seleccione un cargo</option>
                                 <option *ngFor="let cargo of cargos" value="{{cargo.id}}">
@@ -124,12 +124,14 @@
                         </div>
                     </div>
 
+                    <!-- <label>* Campos obligatorios</label> -->
+
 
 
 
 
                     <div class="form-actions form-center text-center m-t-20">
-                        <button style="margin: 10px" type="submit" class="btn btn-success">  <i class="fa fa-check"></i>Crear usuario</button>
+                        <button style="margin: 10px" type="submit" class="btn btn-success">  <i class="fa fa-check"></i> Crear usuario</button>
                         <button style="margin-left: 10px" routerLink="../usuarios" type="button" class="btn btn-inverse">Cancelar</button>
                     </div>
 

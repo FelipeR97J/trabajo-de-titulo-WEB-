@@ -36,21 +36,21 @@
 
 
                 <div class="table-responsive m-t-10">
-                    <table class="table table-bordered color-table dark-table">
+                    <table class="table editable-table color-table dark-table table-bordered table-striped m-b-0">
                         <thead>
                             <tr>
-                                <th>ID</th>
+                                <th>N°</th>
                                 <th>Nombre receta</th>
                                 <th>Producto final</th>
                                 <th>Litros Base</th>
                                 <th class="text-nowrap text-center">Estado</th>
-                                <th class="text-nowrap text-center">Detalle</th>
-                                <th class="text-nowrap text-center">Acciones</th>
+                                <th class="text-nowrap text-center">Ver Detalle</th>
+                                <th class="text-nowrap text-center">Agregar Ingredientes</th>
                             </tr>
                         </thead>
                         <tbody>
-                            <tr *ngFor="let receta of recetas | slice: desde:hasta">
-                                <td>{{receta.id}}</td>
+                            <tr *ngFor="let receta of recetas | slice: desde:hasta let i = index">
+                                <td>{{ i + 1}}</td>
                                 <td>{{receta.nombre}}</td>
                                 <td>{{receta.producto.nom_producto}}</td>
                                 <td>{{receta.litros_base}}</td>

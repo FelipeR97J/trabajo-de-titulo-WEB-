@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormArray, FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormArray, UntypedFormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ValidateRut } from 'src/app/core/validators/rut.validator';
 import { Insumo } from 'src/app/models/insumo.model';
@@ -42,7 +42,7 @@ formC = this.fb.group({
 })
 
 
-  constructor(  private fb: FormBuilder,
+  constructor(  private fb: UntypedFormBuilder,
                 private router: Router,
                 private activateRoute: ActivatedRoute,
                 private insumoService: InsumosService,
@@ -79,7 +79,7 @@ formC = this.fb.group({
 
     
   get detalle(){
-    return this.form.controls["detalle"] as FormArray;
+    return this.form.controls["detalle"] as UntypedFormArray;
   }
 
 
@@ -145,7 +145,7 @@ formC = this.fb.group({
           this.detalleReceta.CrearDetalle(ingrediente).subscribe( resp => {
             console.log('Detalle creado')
             console.log(resp)
-            Swal.fire('Aviso','Detalle creado con exito.', 'success');
+            Swal.fire('Completado','Detalle creado con éxito.', 'success');
             return this.goBack();
           }, (err) => {
             // console.log(err)

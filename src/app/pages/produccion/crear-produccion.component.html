@@ -4,18 +4,21 @@
 
             <form class="form-horizontal form-material" autocomplete="off" (ngSubmit)="crearProduccion()" [formGroup]="crearProduccionForm">
                 <!-- <a href="javascript:void(0)" class="text-center db"><img src="../assets/images/logo-icon.png" alt="Home" /><br/><img src="../assets/images/logo-text.png" alt="Home" /></a> -->
-                <h3 class="box-title m-t-40 m-b-0 text-center">Crear producción</h3>
+                <h2 class="box-title m-t-40 m-b-10 text-center">Crear Producción</h2>
 
                 <div class="row">
                     <div class="form-group m-t-20 col-2">
-                        <label class="control-label">Litros a producir</label>
+                        <label class="control-label">Litros a producir: </label>
                         <div class="col-xs-12">
                             <input class="form-control" min="0" maxlength="30" type="number" placeholder="" formControlName="cantidad_litros">
+                        </div>
+                        <div class="col text-danger " *ngIf="campoNoValido">
+                            <p *ngIf="campoNoValido('cantidad_litros')">* Debe ingresar litros a producir.</p>
                         </div>
                     </div>
 
                     <div class="form-group m-t-20 col-2">
-                        <label class="control-label">Receta</label>
+                        <label class="control-label">Receta: </label>
                         <select class="form-control custom-select" data-placeholder="" (change)="cargardetalle($event.target.value)" tabindex="1" formControlName="receta_id">
                             <option value="">Seleccione receta</option>
                             <option *ngFor="let receta of recetas" value="{{receta.id}}">
@@ -24,16 +27,20 @@
          
                              </option>
                         </select>
+                        <div class="col text-danger " *ngIf="campoNoValido">
+                            <p *ngIf="campoNoValido('receta_id')">* Debe ingresar receta.</p>
+                        </div>
                     </div>
                     <div class="form-group m-t-20 col-2">
-                        <label class="control-label">Litros base</label>
+                        <label class="control-label">Litros Base:</label>
                         <div class="col-xs-12">
                             <input class="form-control" min="0" maxlength="30" type="number" placeholder="" formControlName="litros_base" disabled="disabled">
                         </div>
+
                     </div>
 
                     <div class="form-group m-t-20 col-2">
-                        <label class="control-label">Encargado </label>
+                        <label class="control-label">Encargado: </label>
                         <select class="form-control custom-select" data-placeholder="" tabindex="1" formControlName="users_id">
                             <option value="">Seleccione encargado</option>
                             <option *ngFor="let usuario of usuarios" value="{{usuario.id}}">
@@ -42,11 +49,19 @@
          
                              </option>
                         </select>
+                        <div class="col text-danger " *ngIf="campoNoValido">
+                            <p *ngIf="campoNoValido('users_id')">* Debe ingresar responsable de producción.</p>
+                        </div>
                     </div>
 
                     <div class="form-group m-t-20 col-2">
-                        <label class="control-label">Fecha de produccion</label>
-                        <input type="date" class="form-control" placeholder="dd/mm/yyyy" formControlName="fecha_produccion">
+                        <label class="control-label">Fecha de producción</label>
+                        <div class="col-xs-12">
+                            <input type="date" class="form-control" placeholder="dd/mm/yyyy" formControlName="fecha_produccion">
+                        </div>
+                        <div class="col text-danger " *ngIf="campoNoValido">
+                            <p *ngIf="campoNoValido('fecha_produccion')">* Debe ingresar fecha de producción.</p>
+                        </div>
 
                     </div>
 
@@ -57,8 +72,8 @@
 
 
                 <div class="form-actions form-center text-center m-t-20">
-                    <button style="margin: 10px" type="submit" class="btn btn-success">  <i class="fa fa-check"></i>Crear producción</button>
-                    <button style="margin-left: 10px" routerLink="../factura" type="button" class="btn btn-inverse">Cancelar</button>
+                    <button style="margin: 10px" type="submit" class="btn btn-success">  <i class="fa fa-check"></i> Crear producción</button>
+                    <button style="margin-left: 10px" routerLink="../produccion" type="button" class="btn btn-inverse">Cancelar</button>
                 </div>
 
 
@@ -75,7 +90,6 @@
                                 <th>Kilos requeridos</th>
                                 <!-- <th class="text-nowrap text-center">Estado</th>
                                 <th class="text-nowrap text-center">Detalle</th> -->
-                                <th class="text-nowrap text-center">Acciones</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -85,9 +99,6 @@
                                 <td>{{detalle.cantidad}}</td>
                                 <td>{{detalle.cantidad*((crearProduccionForm.controls.cantidad_litros.value)/(crearProduccionForm.controls.litros_base.value)) }}</td>
                                 <!-- <td>{{(crearProduccionForm.get('cantidad_litros').value) }}</td> -->
-                                <td></td>
-
-
                             </tr>
 
 

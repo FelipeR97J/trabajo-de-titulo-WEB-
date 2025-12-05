@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { Unidad } from 'src/app/models/unidad.model';
 import { UnidadService } from 'src/app/services/unidad.service';
@@ -18,13 +18,13 @@ export class CrearUnidadComponent implements OnInit {
   public error;
   data: Unidad[];
 
-  form: FormGroup;
+  form: UntypedFormGroup;
  
 
 
 
 
-  constructor( private fb: FormBuilder,
+  constructor( private fb: UntypedFormBuilder,
                private unidadService: UnidadService,
                private router: Router
               ) 
@@ -36,7 +36,7 @@ export class CrearUnidadComponent implements OnInit {
     
   public crearUnidad = this.fb.group({
     nom_unidad:   ['', [Validators.required, ]],
-    abreviatura:  ['',],
+    abreviatura:  ['',[Validators.required, ]],
 
 
 
@@ -58,7 +58,7 @@ export class CrearUnidadComponent implements OnInit {
       .subscribe( resp => {
         console.log('Unidad de medida creada')
         console.log(resp)
-        Swal.fire('Aviso','Unidad de medida creada con exito.', 'success');
+        Swal.fire('Completado','Unidad de medida creada con éxito.', 'success');
         return this.goBack();
       }, (err) => {
         if (err.error.nom_unidad){

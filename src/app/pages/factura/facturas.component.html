@@ -36,36 +36,39 @@
 
 
                 <div class="table-responsive m-t-10">
-                    <table class="table table-bordered color-table dark-table">
+                    <table class="table editable-table color-table dark-table table-bordered table-striped m-b-0">
                         <thead>
                             <tr>
-                                <th>ID</th>
+                                <th>N°</th>
                                 <th>Folio</th>
                                 <th>Fecha Factura</th>
                                 <th>Proveedor</th>
-                                <th>Valor</th>
-                                <th class="text-nowrap text-center">Estado</th>
-                                <th class="text-nowrap text-center">Detalle</th>
+                                <th>Valor $</th>
+                                <!-- <th class="text-nowrap text-center">Estado</th> -->
+                                <th class="text-nowrap text-center">Ver Detalle</th>
                                 <th class="text-nowrap text-center">Acciones</th>
                             </tr>
                         </thead>
                         <tbody>
-                            <tr *ngFor="let factura of facturas | slice: desde:hasta">
-                                <td>{{factura.id}}</td>
+                            <tr *ngFor="let factura of facturas | slice: desde:hasta let i = index">
+                                <td>{{ i + 1}}</td>
                                 <td>{{factura.folio}}</td>
                                 <td>{{factura.fecha_factura | date:'dd/MM/yyyy'}}</td>
                                 <td>{{factura.proveedor.nombre}}</td>
-                                <td>{{ factura.valor_total | currency:'CLP $ ' }}</td>
-                                <td class="text-nowrap text-center">
+                                <td>{{ factura.valor_total | currency:'CLP' :'symbol' }}</td>
+                                <!-- <td class="text-nowrap text-center">
                                     <a (click)="eliminarFactura(factura)" class="cursor" data-toggle="tooltip" data-original-title="Borrar">
-                                        <i *ngIf="!factura.deleted_at" class="fa fa-check text-success "></i> <i *ngIf="factura.deleted_at" class="fa fa-ban text-danger"></i>
+                                        <i class="fa fa-trash text-danger"></i>
                                     </a>
-                                </td>
+                                </td> -->
                                 <td class="text-nowrap text-center">
                                     <a [routerLink]="['./../verdetalleF', factura.id]" data-toggle="tooltip" data-original-title="Detalle"> <i class="fa fa-list text-inverse m-r-10 "></i> </a>
                                 </td>
                                 <td class="text-nowrap text-center">
                                     <a [routerLink]="['./../crear-detalle-factura', factura.id]" data-toggle="tooltip" data-original-title="Editar"> <i class="fa fa-pencil text-inverse m-r-10"></i> </a>
+                                    <a (click)="eliminarFactura(factura)" class="cursor" data-toggle="tooltip" data-original-title="Borrar">
+                                        <i class="fa fa-trash text-danger"></i>
+                                    </a>
                                 </td>
                             </tr>
 

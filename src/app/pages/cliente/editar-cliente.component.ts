@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ValidateRut } from 'src/app/core/validators/rut.validator';
 import { Cliente } from 'src/app/models/cliente.model';
@@ -18,13 +18,13 @@ export class EditarClienteComponent implements OnInit {
   public error;
   data: Cliente[];
 
-  public editClienterForm: FormGroup;
+  public editClienterForm: UntypedFormGroup;
   public clienteSeleccionado: Cliente;
 
 
   
-  form: FormGroup;
-  constructor(private fb: FormBuilder,
+  form: UntypedFormGroup;
+  constructor(private fb: UntypedFormBuilder,
     private clientesService: ClientesService,
     private router: Router,
     private activateRoute: ActivatedRoute
@@ -78,7 +78,7 @@ this.data;
         if(!this.actualizarCliente){
           Swal.fire('Error','Upps!, algo salio mal', 'error');
         }{
-          Swal.fire('Información','Se ha actualizado el registro', 'success');
+          Swal.fire('Completado','Se ha actualizado el registro.', 'success');
           return this.goBack();
         };
   

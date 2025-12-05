@@ -26,7 +26,7 @@
                     <div class="col">
                         <div class="text-right">
                             <a class="btn btn-primary" routerLink="./../crearTipoProducto" type="submit" class="btn btn-success">
-                                Crear tipo producto
+                                Crear tipo producto 
                                 <i class="fa fa-check"></i>
                             </a>
                         </div>
@@ -35,19 +35,19 @@
 
 
                 <div class="table-responsive m-t-10">
-                    <table class="table table-bordered color-table dark-table">
+                    <table class="table editable-table color-table dark-table table-bordered table-striped m-b-0">
                         <thead>
                             <tr>
-                                <th>ID</th>
+                                <th>N°</th>
                                 <th>Nombre</th>
                                 <th>Descripción</th>
                                 <th class="text-nowrap text-center">Estado</th>
-                                <th class="text-nowrap text-center">Acciones</th>
+                                <th class="text-nowrap text-center">Editar</th>
                             </tr>
                         </thead>
                         <tbody>
-                            <tr *ngFor="let tipoProducto of tipoProductos | slice: desde:hasta">
-                                <td>{{tipoProducto.id}}</td>
+                            <tr *ngFor="let tipoProducto of tipoProductos | slice: desde:hasta let i = index">
+                                <td>{{ i + 1}}</td>
                                 <td>{{tipoProducto.nombre}}</td>
                                 <td>{{tipoProducto.descripcion}}</td>
 

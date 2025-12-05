@@ -37,26 +37,26 @@
                         <div class="text-right">
                             <a class="btn btn-primary" routerLink="./../crearvehiculo" type="submit" class="btn btn-success">
                                 <!-- <i class="fa fa-hospital-o"></i> -->
-                                Crear vehiculo
+                                Crear Vehículo
                                 <i class="fa fa-check"></i>
                             </a>
                         </div>
                     </div>
                 </div>
                 <div class="table-responsive m-t-10">
-                    <table class="table table-bordered color-table dark-table">
+                    <table class="table editable-table color-table dark-table table-bordered table-striped m-b-0">
                         <thead>
                             <tr>
-                                <th>ID</th>
+                                <th>N°</th>
                                 <th>Patente</th>
                                 <th>Estado</th>
                                 <th class="text-nowrap text-center">Estado</th>
-                                <th class="text-nowrap text-center">Acciones</th>
+                                <th class="text-nowrap text-center">Editar Vehículo</th>
                             </tr>
                         </thead>
                         <tbody>
-                            <tr *ngFor="let vehiculo of vehiculos | slice: desde:hasta">
-                                <td>{{vehiculo.id}}</td>
+                            <tr *ngFor="let vehiculo of vehiculos | slice: desde:hasta let i = index">
+                                <td>{{ i + 1}}</td>
                                 <td>{{vehiculo.patente | uppercase }}</td>
                                 <td>{{vehiculo.estado}}</td>
                                 <td class="text-nowrap text-center">

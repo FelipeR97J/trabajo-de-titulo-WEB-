@@ -1,5 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { PageEvent } from '@angular/material/paginator';
+import jsPDF from 'jspdf';
+import html2canvas from 'html2canvas';
 import Swal from 'sweetalert2';
 import { Insumo } from '../../models/insumo.model';
 import { BusquedasService } from '../../services/busquedas.service';
@@ -18,9 +20,9 @@ export class InformeInsumoComponent implements OnInit {
   current_insumo: Insumo;
   crud_operation = {is_new:false, is_visible: false}
 
-  pageSize = 10;
+  pageSize = 20;
   desde:number = 0;
-  hasta:number = 10;
+  hasta:number = 20;
 
   constructor(private insumosService: InsumosService,
               private busquedasService: BusquedasService) { this.data; }
@@ -32,7 +34,7 @@ export class InformeInsumoComponent implements OnInit {
     this.cargando = true;
  
     
-    this.insumosService.getInsumos().subscribe( resp => {
+    this.insumosService.getInformeInsumo().subscribe( resp => {
       this.data = resp
       console.log(this.data)
       this.insumos = this.data;
@@ -56,49 +58,33 @@ export class InformeInsumoComponent implements OnInit {
           this.insumos = resp;
         }
         )
-    }
-
-  eliminarInsumo( insumo: Insumo){
-  
-
-    Swal.fire({
-      title: 'Estás seguro?',
-      text: `Estas a punto de ${insumo.deleted_at ? 'activar' : 'desactivar' } el insumo: ${ insumo.nombre }`,
-      icon: 'question',
-      showCancelButton: true,
-      confirmButtonColor: '#3085d6',
-      cancelButtonColor: '#d33',
-      cancelButtonText: 'No, cancelar',
-      confirmButtonText: 'Aceptar'
-    }).then((result) => {
-      if (result.isConfirmed) {
-        this.insumosService.eliminarInsumo(insumo).subscribe(
-          resp => {
-            if (resp.status == 0){
-              this.ngOnInit();
-              Swal.fire('Cargo Activado',
-              `El insumo: "${insumo.nombre}" fue activado correctamente`,
-              'success'
-              );
-              console.log(resp)
-            }else{
-              console.log(resp)
-              this.ngOnInit();
-              Swal.fire('Insumo borrado',
-              `${insumo.nombre} fue desactivado correctamente.`,
-              'warning'
-              );
-            }
-
-          }        
-        );
-      }(err) => {console.log(err)}
-    })
-  };
-
-  cambiarPagina(e:PageEvent){
-    console.log(e);
-    this.desde = e.pageIndex * e.pageSize;
-    this.hasta = this.desde + e.pageSize;
   }
+  public downloadPDF() {
+    // Extraemos el
+    const DATA = document.getElementById('tblInformeInsumos');
+    const doc = new jsPDF('p', 'pt', 'a4');
+    doc.setFontType("bolditalic");
+    doc.setTextColor(50);
+    doc.text('Informe de Insumos', 210, 25);
+    const options = {
+      background: 'white',
+      scale: 3
+    };
+    html2canvas(DATA, options).then((canvas) => {
+
+      const img = canvas.toDataURL('image/PNG');
+
+      // Add image Canvas to PDF
+      const bufferX = 15;
+      const bufferY = 40;
+      const imgProps = (doc as any).getImageProperties(img);
+      const pdfWidth = doc.internal.pageSize.getWidth() - 2 * bufferX;
+      const pdfHeight = (imgProps.height * pdfWidth) / imgProps.width;
+      doc.addImage(img, 'PNG', bufferX, bufferY, pdfWidth, pdfHeight, undefined, 'FAST');
+      return doc;
+    }).then((docResult) => {
+      docResult.save(`${new Date().toISOString()}_insumos.pdf`);
+    });
+  }
+  
 }

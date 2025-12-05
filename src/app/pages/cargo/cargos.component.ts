@@ -66,13 +66,13 @@ export class CargosComponent implements OnInit {
     //   return Swal.fire('Error', 'No puedes eliminarte a ti mismo', 'error');
     // }
     Swal.fire({
-      title: 'Estás seguro?',
-      text: `Estas a punto de ${cargo.deleted_at ? 'activar' : 'desactivar' } el cargo: ${ cargo.nom_cargo }`,
+      title: '¿Estás seguro?',
+      text: `Estás a punto de ${cargo.deleted_at ? 'activar' : 'desactivar' } el cargo: ${ cargo.nom_cargo }`,
       icon: 'question',
       showCancelButton: true,
       confirmButtonColor: '#3085d6',
       cancelButtonColor: '#d33',
-      cancelButtonText: 'No, cancelar',
+      cancelButtonText: 'Cancelar',
       confirmButtonText: 'Aceptar'
     }).then((result) => {
       if (result.isConfirmed) {

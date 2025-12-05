@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { ValidateRut } from 'src/app/core/validators/rut.validator';
 import { Cliente } from 'src/app/models/cliente.model';
@@ -19,10 +19,10 @@ public formSubmitted = false;
 public error;
 data: Cliente[];
 
-form: FormGroup;
+form: UntypedFormGroup;
 
 
-constructor( private fb: FormBuilder,
+constructor( private fb: UntypedFormBuilder,
              private clientesService: ClientesService,
              private router: Router
             ) 
@@ -84,7 +84,7 @@ crearCliente1(){
     .subscribe( resp => {
       console.log('Cliente creado')
       console.log(resp)
-      Swal.fire('Aviso','Cliente creado con exito.', 'success');
+      Swal.fire('Completado','Cliente creado con éxito.', 'success');
       return this.goBack();
     }, (err) => {
       if (err.error.rut_cliente){

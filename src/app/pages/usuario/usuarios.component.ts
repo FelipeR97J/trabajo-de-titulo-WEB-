@@ -83,7 +83,7 @@ export class UsuariosComponent implements OnInit {
     }
     Swal.fire({
       title: '¿Estás seguro?',
-      text: `Estás a punto de ${usuario.deleted_at ? 'activar' : 'desactivar' } a ${ usuario.nombre }`,
+      text: `Estás a punto de ${usuario.deleted_at ? 'activar' : 'desactivar' } a ${ usuario.nombre } ${ usuario.apellido }`,
       icon: 'question',
       showCancelButton: true,
       confirmButtonColor: '#3085d6',

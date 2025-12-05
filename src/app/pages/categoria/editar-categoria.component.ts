@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Categoria } from 'src/app/models/categoria.model';
 import { CategoriaService } from 'src/app/services/categoria.service';
@@ -21,13 +21,13 @@ export class EditarCategoriaComponent implements OnInit {
 
   public error;
 
-  public editarCategoria: FormGroup;
+  public editarCategoria: UntypedFormGroup;
 
   constructor(
     public categoriaService: CategoriaService,
     
     private activateRoute: ActivatedRoute,
-    private fb:FormBuilder,
+    private fb:UntypedFormBuilder,
     private router: Router
   ) {  
 
@@ -93,21 +93,31 @@ export class EditarCategoriaComponent implements OnInit {
         if(!this.actualizarCategoria){
           Swal.fire('Error','Upps!, algo salio mal', 'error');
         }{
-          Swal.fire('Información','Se ha actualizado el registro', 'success');
+          Swal.fire('Completado','Se ha actualizado la categoría', 'success');
           // return this.router.navigateByUrl('../usuarios');
           return this.goBack();
         }
   
       },(err) => 
       {
-
-        Swal.fire('Error',err.message, 'error');
+        if (err.error.nom_categoria){
+          this.error = (err.error.nom_categoria);
+          Swal.fire('Error', this.error.toString(), 'error');
+        }else if(err.error){
+          this.error = (err.error);
+          Swal.fire('Error', this.error.toString(), 'error');
+        }
       }
        
       )
     
-    
- 
+  }
+  campoNoValido(campo: string): boolean {
+    if (this.editarCategoria.get(campo).invalid && this.formSubmitted){
+      return true;
+    } else{
+      return false;
+    }
   }
 
 } 

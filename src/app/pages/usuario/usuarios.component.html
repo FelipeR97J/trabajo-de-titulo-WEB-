@@ -40,22 +40,22 @@
                 </div>
 
                 <div class="table-responsive m-t-10">
-                    <table class="table table-bordered color-table dark-table">
+                    <table class="table editable-table color-table dark-table table-bordered table-striped m-b-0">
                         <thead>
                             <tr>
-                                <th>ID</th>
+                                <th>N°</th>
                                 <th>RUT</th>
                                 <th>Nombre</th>
                                 <th>Apellido</th>
                                 <th>Correo</th>
                                 <th>Cargo</th>
                                 <th class="text-nowrap text-center">Estado</th>
-                                <th class="text-nowrap text-center">Acciones</th>
+                                <th class="text-nowrap text-center">Editar Usuario</th>
                             </tr>
                         </thead>
                         <tbody>
-                            <tr *ngFor="let usuario of usuarios | slice: desde:hasta">
-                                <td>{{usuario.id}}</td>
+                            <tr *ngFor="let usuario of usuarios | slice: desde:hasta let i = index">
+                                <td>{{ i + 1}}</td>
                                 <td>{{usuario.rut}}</td>
                                 <td>{{usuario.nombre}}</td>
                                 <td>{{usuario.apellido}}</td>

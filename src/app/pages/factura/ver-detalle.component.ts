@@ -3,13 +3,14 @@ import Swal from 'sweetalert2';
 import { FacturaDetalle } from '../../models/factura-detalle.model';
 import { PageEvent } from '@angular/material/paginator';
 import { Factura } from '../../models/factura.model';
-import { Validators, FormBuilder } from '@angular/forms';
+import { Validators, UntypedFormBuilder } from '@angular/forms';
 import { Proveedor } from '../../models/proveedor.model';
 import { FacturasService } from '../../services/facturas.service';
 import { ProveedoresService } from '../../services/proveedores.service';
 import { DetalleFacturaService } from '../../services/detalle-factura.service';
 import { Router, ActivatedRoute } from '@angular/router';
 import { ModalFacturaService } from '../../services/modal-factura.service';
+import { formatDate } from '@angular/common';
 
 @Component({
   selector: 'app-ver-detalle',
@@ -30,7 +31,8 @@ export class VerDetalleFComponent implements OnInit {
 
   public almacenarID;
 
-
+  fecha = new Date()
+  fechaformada = ''
 
   public formSubmitted = false;
   public cargando: boolean =true;
@@ -53,14 +55,14 @@ export class VerDetalleFComponent implements OnInit {
               private facturaDetalleService: DetalleFacturaService,
               private router: Router,
               private activateRoute: ActivatedRoute,
-              private fb: FormBuilder,
+              private fb: UntypedFormBuilder,
               private modalFacturaService: ModalFacturaService
             ) {
     this.data;
     this.data1;
     this.data2;
     this.almacenarID;
-
+    this.fechaformada = formatDate(this.fecha,'yyyy-MM-dd','en-US');
 
    }
 
@@ -96,9 +98,9 @@ export class VerDetalleFComponent implements OnInit {
     console.log($event)
 
     this.cargardetalle($event.factura_id);
-
+    this.ngOnInit();
     //Sweet Alert
-  
+    Swal.fire('Completado','El registro se ha modificado.', 'success');
     this.modalFacturaService.cerrarModal();
   }
 
@@ -134,13 +136,13 @@ export class VerDetalleFComponent implements OnInit {
     
 
     Swal.fire({
-      title: 'Estás seguro?',
-      text: `Estas a punto de eliminar el siguiente insumo: "${ facturaDetalle.insumo.nombre}". \n Se restara el stock asociado por el registro al stock final del insumo.`,
+      title: '¿Estás Seguro?',
+      text: `Estas a punto de eliminar el siguiente insumo: "${ facturaDetalle.insumo.nombre}". \n Se restara la cantidad adquirida al stock real del insumo.`,
       icon: 'question',
       showCancelButton: true,
       confirmButtonColor: '#3085d6',
       cancelButtonColor: '#d33',
-      cancelButtonText: 'No, cancelar',
+      cancelButtonText: 'Cancelar',
       confirmButtonText: 'Aceptar'
     }).then((result) => {
       if (result.isConfirmed) {
@@ -148,15 +150,15 @@ export class VerDetalleFComponent implements OnInit {
           resp => {
             if (resp.status == 0){ 
               this.ngOnInit();
-              Swal.fire('Ingrediente Activado',
-              `El ingrediente: ${facturaDetalle.insumo.nombre} fue activado correctamente`,
+              Swal.fire('Insumo Activado',
+              `El insumo: ${facturaDetalle.insumo.nombre} fue activado correctamente.`,
               'success'
               );
               console.log(resp)
             }else{
               console.log(resp)
               this.ngOnInit();
-              Swal.fire('Ingrediente eliminado',
+              Swal.fire('Insumo Eliminado',
               `${facturaDetalle.insumo.nombre} fue eliminado correctamente.`,
               'success'
               );
@@ -185,16 +187,29 @@ export class VerDetalleFComponent implements OnInit {
       .subscribe(resp =>{
         console.log(resp)
         if(!this.actualizarCabeceraFactura){
-          Swal.fire('Error','Upps!, algo salio mal', 'error');
+          Swal.fire('Error','Upps!, algo salió mal', 'error');
         }
         else{
-          Swal.fire('Información','Se ha actualizado el registro. \n Se ha modificado el stock final de los insumos asociados', 'success');
+          Swal.fire('Se ha actualizado el registro.','Se ha modificado el stock final de los insumos asociados.', 'success');
           // return this.router.navigateByUrl('../usuarios');
           return this.goBack();
         }
       },(err) => 
       {
-        Swal.fire('Error',err.message, 'error');
+        console.log(err)
+        if (err.error.fecha_factura){
+          this.error = (err.error.fecha_factura);
+          Swal.fire('Error', this.error.toString(), 'error');
+        }else if (err.error.proveedor_id){
+          this.error = (err.error.proveedor_id);
+          Swal.fire('Error', this.error.toString(), 'error');
+        }else if (err.error.folio){
+          this.error = (err.error.folio);
+          Swal.fire('Error', this.error.toString(), 'error');
+        }else if (err.error){
+          this.error = (err.error);
+          Swal.fire('Error', this.error.toString(), 'error');
+        }
       }
       )
      }
@@ -203,10 +218,23 @@ export class VerDetalleFComponent implements OnInit {
 
 
      campoNoValido(campo: string): boolean {
-      if (this.formC.get(campo).invalid && this.formSubmitted){
+      if (this.formC.get(campo).invalid && this.formSubmitted && (this.fechaNoValida)){
         return true;
       } else{
         return false;
       }
     }
+
+
+    fechaNoValida(campo: string) : boolean {
+      let fecha = this.formC.controls["fecha_factura"].value
+      let fecha2 = this.fechaformada
+  
+      if ( fecha > fecha2 ) {
+        return true
+      }else{
+        return false
+      }
+    }
+  
 }

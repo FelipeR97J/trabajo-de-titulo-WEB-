@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Almacenaje } from 'src/app/models/almacenaje.model';
 import { AlmacenajesService } from 'src/app/services/almacenajes.service';
@@ -18,12 +18,12 @@ export class EditarAlmacenajeComponent implements OnInit {
 
   public almacenajeSeleccionado: Almacenaje;
 
-  public editarAlmacenaje: FormGroup;
+  public editarAlmacenaje: UntypedFormGroup;
 
   constructor(
     private almacenajeService: AlmacenajesService,
     private activateRoute: ActivatedRoute,
-    private fb:FormBuilder,
+    private fb:UntypedFormBuilder,
     private router: Router,
   ) { }
 
@@ -81,7 +81,7 @@ export class EditarAlmacenajeComponent implements OnInit {
         if(!this.actualizarAlmacenaje){
           Swal.fire('Error','Upps!, algo salio mal', 'error');
         }{
-          Swal.fire('Información','Se ha actualizado el registro', 'success');
+          Swal.fire('Completado','Se ha actualizado el almacenaje', 'success');
           // return this.router.navigateByUrl('../usuarios');
           return this.goBack();
         }

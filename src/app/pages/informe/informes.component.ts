@@ -4,6 +4,8 @@ import { Producto } from '../../models/producto.model';
 import { PageEvent } from '@angular/material/paginator';
 import { ProductosService } from '../../services/productos.service';
 import { BusquedasService } from '../../services/busquedas.service';
+import jsPDF from 'jspdf';
+import html2canvas from 'html2canvas';
 
 @Component({
   selector: 'app-informes',
@@ -19,7 +21,7 @@ export class InformesComponent implements OnInit {
   crud_operation = {is_new:false, is_visible: false}
   pageSize = 10;
   desde:number = 0;
-  hasta:number = 10;
+  hasta:number = 20;
 
 
   constructor(private productosService: ProductosService,
@@ -32,7 +34,7 @@ export class InformesComponent implements OnInit {
     this.cargando = true;
  
     
-    this.productosService.getProductos().subscribe( resp => {
+    this.productosService.getInformeProducto().subscribe( resp => {
       this.data = resp
       console.log(this.data)
       this.productos = this.data;
@@ -59,48 +61,31 @@ export class InformesComponent implements OnInit {
         )
     };
 
-  cambiarPagina(e:PageEvent){
-    console.log(e);
-    this.desde = e.pageIndex * e.pageSize;
-    this.hasta = this.desde + e.pageSize;
-  };
-
+    public downloadPDF() {
+      // Extraemos el
+      const DATA = document.getElementById('tblInformeProductos');
+      const doc = new jsPDF('p', 'pt', 'a4');
+      doc.setFontType("bolditalic");
+      doc.setTextColor(50);
+      doc.text('Informe de Productos', 210, 25);
+      const options = {
+        background: 'white',
+        scale: 3
+      };
+      html2canvas(DATA, options).then((canvas) => {
   
-  eliminarProducto( producto: Producto){
-    
-
-    Swal.fire({
-      title: 'Estás seguro?',
-      text: `Estas a punto de${producto.deleted_at ? 'activar' : 'desactivar' } el ${ producto.nom_producto }`,
-      icon: 'question',
-      showCancelButton: true,
-      confirmButtonColor: '#3085d6',
-      cancelButtonColor: '#d33',
-      cancelButtonText: 'No, cancelar',
-      confirmButtonText: 'Aceptar'
-    }).then((result) => {
-      if (result.isConfirmed) {
-        this.productosService.eliminarProducto(producto).subscribe(
-          resp => {
-            if (resp.status == 0){
-              this.ngOnInit();
-              Swal.fire('Producto Activado',
-              `El proveedor: ${producto.nom_producto} fue activado correctamente`,
-              'success'
-              );
-              console.log(resp)
-            }else{
-              console.log(resp)
-              this.ngOnInit();
-              Swal.fire('Producto Desactivado',
-              `${producto.nom_producto} fue desactivado correctamente.`,
-              'warning'
-              );
-            }
-
-          }        
-        );
-      }(err) => {console.log(err)}
-    })
-  };
+        const img = canvas.toDataURL('image/PNG');
+  
+        // Add image Canvas to PDF
+        const bufferX = 15;
+        const bufferY = 40;
+        const imgProps = (doc as any).getImageProperties(img);
+        const pdfWidth = doc.internal.pageSize.getWidth() - 2 * bufferX;
+        const pdfHeight = (imgProps.height * pdfWidth) / imgProps.width;
+        doc.addImage(img, 'PNG', bufferX, bufferY, pdfWidth, pdfHeight, undefined, 'FAST');
+        return doc;
+      }).then((docResult) => {
+        docResult.save(`${new Date().toISOString()}_productos.pdf`);
+      });
+    }
 }

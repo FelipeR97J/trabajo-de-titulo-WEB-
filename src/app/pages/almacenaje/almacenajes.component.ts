@@ -67,13 +67,13 @@ export class AlmacenajesComponent implements OnInit {
     
 
     Swal.fire({
-      title: 'Estás seguro?',
-      text: `Estas a punto de ${almacenaje.deleted_at ? 'activar' : 'desactivar' } el ${ almacenaje.nombre }`,
+      title: '¿Estás seguro?',
+      text: `Estás a punto de ${almacenaje.deleted_at ? 'activar' : 'desactivar' } ${ almacenaje.nombre }`,
       icon: 'question',
       showCancelButton: true,
       confirmButtonColor: '#3085d6',
       cancelButtonColor: '#d33',
-      cancelButtonText: 'No, cancelar',
+      cancelButtonText: 'Cancelar',
       confirmButtonText: 'Aceptar'
     }).then((result) => {
       if (result.isConfirmed) {
@@ -82,7 +82,7 @@ export class AlmacenajesComponent implements OnInit {
             if (resp.status == 0){
               this.ngOnInit();
               Swal.fire('Almacenaje Activado',
-              `El proveedor: ${almacenaje.nombre} fue activado correctamente`,
+              `${almacenaje.nombre} fue activado correctamente.`,
               'success'
               );
               console.log(resp)

@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Almacenaje } from 'src/app/models/almacenaje.model';
 import { Producto } from 'src/app/models/producto.model';
@@ -27,14 +27,14 @@ export class EditarProductoComponent implements OnInit {
   public tipos: TipoProducto[] = [];
   public error;
 
-  public editarProducto: FormGroup;
+  public editarProducto: UntypedFormGroup;
 
   constructor(
     public productoService: ProductosService,
     private almacenajeService: AlmacenajesService,
     private tipoService: TipoproductoService,
     private activateRoute: ActivatedRoute,
-    private fb:FormBuilder,
+    private fb:UntypedFormBuilder,
     private router: Router
   ) {  
     this.data1;
@@ -101,7 +101,7 @@ export class EditarProductoComponent implements OnInit {
         if(!this.actualizarProducto){
           Swal.fire('Error','Upps!, algo salio mal', 'error');
         }{
-          Swal.fire('Información','Se ha actualizado el registro', 'success');
+          Swal.fire('Completado','Se ha actualizado el registro.', 'success');
           return this.goBack();
         }
       },(err) => {

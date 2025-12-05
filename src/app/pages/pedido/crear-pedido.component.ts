@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import Swal from 'sweetalert2';
-import { Validators, FormBuilder, FormGroup } from '@angular/forms';
+import { Validators, UntypedFormBuilder, UntypedFormGroup } from '@angular/forms';
 import { Router } from '@angular/router';
 import { Cliente } from '../../models/cliente.model';
 import { PedidosService } from '../../services/pedidos.service';
@@ -20,13 +20,13 @@ export class CrearPedidoComponent implements OnInit {
 
   public error;
 
-  public crearPedidoForm: FormGroup;
+  public crearPedidoForm: UntypedFormGroup;
 
   constructor(
     public pedidosService: PedidosService,
     private clientesService: ClientesService,
 
-    private fb:FormBuilder,
+    private fb:UntypedFormBuilder,
     private router: Router
   ) {  
     this.data1;
@@ -39,7 +39,7 @@ export class CrearPedidoComponent implements OnInit {
 
       fecha_pedido: [ '', Validators.required],
       destino: [ '',[Validators.required, ]],
-      estado:[ '',Validators.required],
+      estado:[ 'Emitido',Validators.required],
       cliente_id:[ '',Validators.required],
 
      

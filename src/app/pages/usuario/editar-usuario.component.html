@@ -2,7 +2,7 @@
     <div class="col">
         <div class="card">
             <div class="card-body">
-                <h4 class="box-title m-t-10 m-b-0 text-center">Información del usuario</h4>
+                <h2 class="box-title m-t-10 m-b-0 text-center">Información del Usuario</h2>
 
                 <form class="form p-t-20" [formGroup]="editUserForm" (submit)="actualizarUsuario()">
 
@@ -11,7 +11,7 @@
                             <label for="exampleInputuname">RUT</label>
                             <div class="input-group">
                                 <div class="input-group-addon"><i class="ti-user"></i></div>
-                                <input type="text" class="form-control" maxlength="14" id="exampleInputuname" formControlName="rut" placeholder="Rut">
+                                <input type="text" class="form-control" (change)="cambioRut()" maxlength="14" id="exampleInputuname" formControlName="rut" placeholder="Rut">
                             </div>
                             <div class="col text-danger " *ngIf="campoNoValido">
                                 <p *ngIf="campoNoValido('rut')">* El rut es obligatorio</p>
@@ -88,7 +88,7 @@
                     <div class="row">
 
                         <div class="form-group col-6">
-                            <label>Direccion</label>
+                            <label>Dirección</label>
                             <input type="text" class="form-control" maxlength="50" formControlName="direccion">
                             <div class="col text-danger " *ngIf="campoNoValido">
                                 <p *ngIf="campoNoValido('rut')">* El rut es obligatorio</p>
@@ -101,7 +101,7 @@
                                 <option value="">Seleccione género</option>
                                 <option value="Masculino">Masculino</option>
                                 <option value="Femenino">Femenino</option>
-                                <option value="Otros">Otros</option>
+                                <option value="Otros">Otro</option>
                             </select>
                             <div class="col text-danger " *ngIf="campoNoValido">
                                 <p *ngIf="campoNoValido('sexo')">* El género es obligatorio</p>
@@ -142,7 +142,7 @@
                     <div class="form-actions form-center text-center m-t-20">
                         <button type="submit" class="btn btn-success waves-effect waves-light m-r-10">
                             <i class="fa fa-save"></i> 
-                            Guardar</button>
+                             Guardar</button>
                         <button style="margin-left: 10px" (click)="goBack()" type="button" class="btn btn-inverse">Cancelar</button>
 
                     </div>

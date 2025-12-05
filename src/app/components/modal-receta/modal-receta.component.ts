@@ -1,7 +1,8 @@
 import { Component, OnInit , Output, EventEmitter } from '@angular/core';
-import { Validators, FormBuilder, FormGroup } from '@angular/forms';
+import { Validators, UntypedFormBuilder, UntypedFormGroup } from '@angular/forms';
 import { ModalRecetaService } from '../../services/modal-receta.service';
 import { DetalleRecetaService } from '../../services/detalle-receta.service';
+import Swal from 'sweetalert2';
 
 
 
@@ -18,13 +19,14 @@ export class ModalRecetaComponent implements OnInit {
 
   @Output() eventosModal = new EventEmitter<any>();
 
-  public editarFactura: FormGroup;
+  public editarFactura: UntypedFormGroup;
   detalleModal: any;
   muestraDetalle: boolean = false;
   public nombre_insumo: String;
+  public error;
 
   constructor(public modalRecetaService: ModalRecetaService,
-              private fb: FormBuilder, 
+              private fb: UntypedFormBuilder, 
               public detalleRecetaService: DetalleRecetaService ) { }
 
 
@@ -71,7 +73,18 @@ export class ModalRecetaComponent implements OnInit {
     this.detalleRecetaService.actualizarDetalleReceta(data).subscribe((res) => {
       // Controlar la respuesta
       this.eventosModal.next({ res, receta_id: data.receta_id });
-    });
+    }
+    ,
+        (err) => 
+          {
+            if (err.error.cantidad){
+              this.error = (err.error.cantidad);
+              Swal.fire('Error', this.error.toString(), 'error');
+            }else if (err.error){
+              this.error = (err.error);
+              Swal.fire('Error', this.error.toString(), 'error');
+            }
+          });
   }
 
   cerrarModal(){

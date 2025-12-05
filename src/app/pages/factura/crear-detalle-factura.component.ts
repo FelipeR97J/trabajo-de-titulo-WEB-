@@ -3,7 +3,7 @@ import { Insumo } from 'src/app/models/insumo.model';
 import { Proveedor } from 'src/app/models/proveedor.model';
 import Swal from 'sweetalert2';
 import { Factura } from '../../models/factura.model';
-import { Validators, FormBuilder, FormArray } from '@angular/forms';
+import { Validators, UntypedFormBuilder, UntypedFormArray } from '@angular/forms';
 import { Router, ActivatedRoute } from '@angular/router';
 import { InsumosService } from '../../services/insumos.service';
 import { FacturasService } from '../../services/facturas.service';
@@ -44,7 +44,7 @@ formC = this.fb.group({
 })
 
 
-  constructor(  private fb: FormBuilder,
+  constructor(  private fb: UntypedFormBuilder,
                 private router: Router,
                 private activateRoute: ActivatedRoute,
                 private insumoService: InsumosService,
@@ -81,7 +81,7 @@ formC = this.fb.group({
 
    
 get detalle(){
-  return this.form.controls["detalle"] as FormArray;
+  return this.form.controls["detalle"] as UntypedFormArray;
 
 
   
@@ -136,7 +136,7 @@ crearDetalle(){
     this.form.value.detalle.forEach(ingrediente => {
       if (ingrediente != this.form.value.detalle[detalleLength - 1]){
         this.detalleFacturaService.CrearDetalle(ingrediente).subscribe( resp => {
-          console.log('Detalle creado')
+          console.log('Detalle Creado')
           console.log(resp)
  
           return this.goBack();
@@ -161,7 +161,7 @@ crearDetalle(){
         this.detalleFacturaService.CrearDetalle(ingrediente).subscribe( resp => {
           console.log('Detalle creado')
           console.log(resp)
-          Swal.fire('Aviso','Detalle creado con exito. \n Se ha modificado el stock final de los insumos asociados', 'success');
+          Swal.fire('Detalle creado con éxito.','Se ha modificado el stock final de los insumos asociados.', 'success');
           return this.goBack();
         }, (err) => {
           // console.log(err.error)

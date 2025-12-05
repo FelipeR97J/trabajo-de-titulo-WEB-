@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { ValidateRut } from 'src/app/core/validators/rut.validator';
 import { Proveedor } from 'src/app/models/proveedor.model';
@@ -16,9 +16,9 @@ export class CrearProveedorComponent implements OnInit {
   public formSubmitted = false;
   public error;
 
-  form: FormGroup;
+  form: UntypedFormGroup;
 
-  constructor( private fb: FormBuilder,
+  constructor( private fb: UntypedFormBuilder,
                private proveedorService: ProveedoresService,
                private router: Router
               ) 
@@ -64,7 +64,7 @@ export class CrearProveedorComponent implements OnInit {
       .subscribe( resp => {
         console.log('Proveedor creado')
         console.log(resp)
-        Swal.fire('Aviso','Proveedor creado con exito.', 'success');
+        Swal.fire('Aviso','Proveedor creado con éxito.', 'success');
         return this.goBack();
       }, (err) => {
         if (err.error.rut_proveedor){

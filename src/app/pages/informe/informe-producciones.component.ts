@@ -5,6 +5,8 @@ import { PageEvent } from '@angular/material/paginator';
 import { ProduccionService } from '../../services/produccion.service';
 import { BusquedasService } from '../../services/busquedas.service';
 import { DatePipe } from '@angular/common';
+import jsPDF from 'jspdf';
+import html2canvas from 'html2canvas';
 
 @Component({
   selector: 'app-informe-producciones',
@@ -33,7 +35,7 @@ export class InformeProduccionesComponent implements OnInit {
     this.cargando = true;
  
     
-    this.produccionService.getProducciones().subscribe( resp => {
+    this.produccionService.getInformeProduccion().subscribe( resp => {
       this.data = resp
 
       this.producciones = this.data;
@@ -58,11 +60,32 @@ export class InformeProduccionesComponent implements OnInit {
       )
     }
 
-  cambiarPagina(e:PageEvent){
-    console.log(e);
-    this.desde = e.pageIndex * e.pageSize;
-    this.hasta = this.desde + e.pageSize;
-  }
-
+    public downloadPDF() {
+      // Extraemos el
+      const DATA = document.getElementById('tblInformeProducciones');
+      const doc = new jsPDF('p', 'pt', 'a4');
+      doc.setFontType("bolditalic");
+      doc.setTextColor(50);
+      doc.text('Informe de Producciones', 210, 25);
+      const options = {
+        background: 'white',
+        scale: 3
+      };
+      html2canvas(DATA, options).then((canvas) => {
+  
+        const img = canvas.toDataURL('image/PNG');
+  
+        // Add image Canvas to PDF
+        const bufferX = 15;
+        const bufferY = 40;
+        const imgProps = (doc as any).getImageProperties(img);
+        const pdfWidth = doc.internal.pageSize.getWidth() - 2 * bufferX;
+        const pdfHeight = (imgProps.height * pdfWidth) / imgProps.width;
+        doc.addImage(img, 'PNG', bufferX, bufferY, pdfWidth, pdfHeight, undefined, 'FAST');
+        return doc;
+      }).then((docResult) => {
+        docResult.save(`${new Date().toISOString()}_producciones.pdf`);
+      });
+    }
 
 }

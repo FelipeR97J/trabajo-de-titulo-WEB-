@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import Swal from 'sweetalert2';
 import { DetalleRecetaService } from 'src/app/services/detalle-receta.service';
@@ -55,7 +55,7 @@ export class VerDetalleComponent implements OnInit {
               private recetaDetalleService: DetalleRecetaService,
               private router: Router,
               private activateRoute: ActivatedRoute,
-              private fb: FormBuilder,
+              private fb: UntypedFormBuilder,
               public modalRecetaService: ModalRecetaService,
             ) {
     this.data;
@@ -131,6 +131,7 @@ export class VerDetalleComponent implements OnInit {
     this.cargardetalle($event.receta_id);
 
     //Sweet Alert
+    Swal.fire('Completado.','El registro se ha modificado.', 'success');
   
     this.modalRecetaService.cerrarModal();
   }
@@ -194,7 +195,19 @@ export class VerDetalleComponent implements OnInit {
         }
       },(err) => 
       {
-        Swal.fire('Error',err.message, 'error');
+        if (err.error.nombre){
+                  this.error = (err.error.nombre);
+                  Swal.fire('Error', this.error.toString(), 'error');
+                }else if (err.error.producto_id){
+                  this.error = (err.error.producto_id);
+                  Swal.fire('Error', this.error.toString(), 'error');
+                }else if (err.error.litros_base){
+                  this.error = (err.error.litros_base);
+                  Swal.fire('Error', this.error.toString(), 'error');
+                }else if (err.error){
+                  this.error = (err.error);
+                  Swal.fire('Error', this.error.toString(), 'error');
+                }
       }
     )
   }

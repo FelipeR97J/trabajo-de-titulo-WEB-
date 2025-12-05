@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import Swal from 'sweetalert2';
-import { Validators, FormBuilder, FormArray } from '@angular/forms';
+import { Validators, UntypedFormBuilder, UntypedFormArray } from '@angular/forms';
 import { Pedido } from '../../models/pedido.model';
 import { Producto } from '../../models/producto.model';
 import { Cliente } from '../../models/cliente.model';
@@ -49,7 +49,7 @@ formC = this.fb.group({
 })
 
 
-  constructor(  private fb: FormBuilder,
+  constructor(  private fb: UntypedFormBuilder,
                 private router: Router,
                 private activateRoute: ActivatedRoute,
                 private productosService: ProductosService,
@@ -94,7 +94,7 @@ formC = this.fb.group({
 
    
 get detalle(){
-  return this.form.controls["detalle"] as FormArray;
+  return this.form.controls["detalle"] as UntypedFormArray;
 }
 
 
@@ -163,7 +163,7 @@ crearDetalle(){
         this.detallePedidoService.CrearDetalle(ingrediente).subscribe( resp => {
           console.log('Detalle creado')
           console.log(resp)
-          Swal.fire('Aviso','Detalle creado con exito.', 'success');
+          Swal.fire('Completado','Detalle creado con éxito.', 'success');
           return this.goBack();
         }, (err) => {
           // return this.goBack();

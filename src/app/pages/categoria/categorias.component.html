@@ -37,26 +37,26 @@
                         <div class="text-right">
                             <a class="btn btn-primary" routerLink="./../crearcategoria" type="submit" class="btn btn-success">
                                 <!-- <i class="fa fa-hospital-o"></i> -->
-                                Crear categoria
+                                Crear categoría
                                 <i class="fa fa-check"></i>
                             </a>
                         </div>
                     </div>
                 </div>
                 <div class="table-responsive m-t-10">
-                    <table class="table table-bordered color-table dark-table">
+                    <table class="table editable-table color-table dark-table table-bordered table-striped m-b-0">
                         <thead>
                             <tr>
-                                <th>ID</th>
+                                <th>N°</th>
                                 <th>Nombre</th>
 
                                 <th class="text-nowrap text-center">Estado</th>
-                                <th class="text-nowrap text-center">Acciones</th>
+                                <th class="text-nowrap text-center">Editar Categoría</th>
                             </tr>
                         </thead>
                         <tbody>
-                            <tr *ngFor="let categoria of categorias | slice: desde:hasta">
-                                <td>{{categoria.id}}</td>
+                            <tr *ngFor="let categoria of categorias | slice: desde:hasta let i = index">
+                                <td>{{ i + 1}}</td>
                                 <td>{{categoria.nom_categoria}}</td>
                                 <td class="text-nowrap text-center">
                                     <a (click)="eliminarCategoria(categoria)" class="cursor" data-toggle="tooltip" data-original-title="Borrar">

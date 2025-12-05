@@ -37,30 +37,32 @@
                         <div class="text-right">
                             <a class="btn btn-primary" routerLink="./../crearDespacho" type="submit" class="btn btn-success">
                                 <!-- <i class="fa fa-hospital-o"></i> -->
-                                Crear despacho
+                                Crear Despacho
                                 <i class="fa fa-check"></i>
                             </a>
                         </div>
                     </div>
                 </div>
                 <div class="table-responsive m-t-10">
-                    <table class="table table-bordered color-table dark-table">
+                    <table class="table editable-table color-table dark-table table-bordered table-striped m-b-0">
                         <thead>
                             <tr>
-                                <th>ID</th>
+                                <th>N°</th>
                                 <th>Fecha despacho</th>
                                 <th>Estado</th>
                                 <th>Patente</th>
+                                <th>Chofer</th>
                                 <th class="text-nowrap text-center">Estado</th>
-                                <th class="text-nowrap text-center">Acciones</th>
+                                <th class="text-nowrap text-center">Editar Despacho</th>
                             </tr>
                         </thead>
                         <tbody>
-                            <tr *ngFor="let despacho of despachos | slice: desde:hasta">
-                                <td>{{despacho.id}}</td>
+                            <tr *ngFor="let despacho of despachos | slice: desde:hasta let i = index">
+                                <td>{{ i + 1}}</td>
                                 <td>{{despacho.fecha_despacho | date:'dd/MM/yyyy'}}</td>
                                 <td>{{despacho.estado_despacho}}</td>
-                                <td>{{despacho.vehiculo.patente}}</td>
+                                <td>{{despacho.vehiculo.patente | uppercase}} </td>
+                                <td>{{despacho.users.nombre}} {{despacho.users.apellido}}</td>
                                 <td class="text-nowrap text-center">
 
                                     <a (click)="eliminarDespacho(despacho)" class="cursor" data-toggle="tooltip" data-original-title="Borrar">

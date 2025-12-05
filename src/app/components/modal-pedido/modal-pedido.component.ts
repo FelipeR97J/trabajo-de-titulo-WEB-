@@ -1,7 +1,8 @@
 import { Component, OnInit , Output, EventEmitter } from '@angular/core';
-import { FormGroup, FormBuilder, Validators } from '@angular/forms';
+import { UntypedFormGroup, UntypedFormBuilder, Validators } from '@angular/forms';
 import { ModalPedidoService } from '../../services/modal-pedido.service';
 import { DetallePedidoService } from '../../services/detalle-pedido.service';
+import Swal from 'sweetalert2';
 
 @Component({
   selector: 'app-modal-pedido',
@@ -14,15 +15,16 @@ export class ModalPedidoComponent implements OnInit {
 
   @Output() eventosModal = new EventEmitter<any>();
 
-  public editarFactura: FormGroup;
+  public editarFactura: UntypedFormGroup;
   detalleModal: any;
   muestraDetalle: boolean = false;
   public fecha_despacho: Date;
   public vehiculo: String;
   public producto: String;
+  public error;
 
   constructor(public modalPedidoService: ModalPedidoService,
-              private fb: FormBuilder, public detallePedidoService: DetallePedidoService ) { }
+              private fb: UntypedFormBuilder, public detallePedidoService: DetallePedidoService ) { }
 
 
   ngOnInit(): void {
@@ -72,7 +74,17 @@ export class ModalPedidoComponent implements OnInit {
     this.detallePedidoService.actualizarDetallePedido(data).subscribe((res) => {
       // Controlar la respuesta
       this.eventosModal.next({ res, pedido_id: data.pedido_id });
-    });
+    },
+    (err) => 
+      {
+        if (err.error.cantidad){
+          this.error = (err.error.cantidad);
+          Swal.fire('Error', this.error.toString(), 'error');
+        }else if (err.error){
+          this.error = (err.error);
+          Swal.fire('Error', this.error.toString(), 'error');
+        }
+      });
   }
 
   cerrarModal(){

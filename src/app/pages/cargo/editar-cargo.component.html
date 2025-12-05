@@ -1,14 +1,14 @@
 <div class="col-lg-12">
     <div class="card">
         <div class="card-body">
-            <h4 class="card-title text-center">Actualización de cargo</h4>
+            <h2 class="card-title text-center">Actualización de cargo</h2>
 
             <form class="form p-t-20" [formGroup]="editCargorForm" (ngSubmit)="actualizarCargo()">
                 <div class="form-group">
                     <label for="exampleInputuname">Nombre</label>
                     <div class="input-group">
                         <div class="input-group-addon"><i class="ti-user"></i></div>
-                        <input type="text" class="form-control" maxlength="50" id="exampleInputuname" placeholder="Ejem Gerente" formControlName="nom_cargo">
+                        <input type="text" class="form-control" maxlength="50" id="exampleInputuname" placeholder="Ejemplo:  Gerente" formControlName="nom_cargo">
                     </div>
                 </div>
                 <div class="form-actions form-center text-center m-t-20">

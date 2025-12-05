@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormGroup, Validators } from '@angular/forms';
 import { switchAll } from 'rxjs/operators';
 import { Usuario } from 'src/app/models/usuario.model';
 import { UsuarioService } from 'src/app/services/usuario.service';
@@ -17,14 +17,14 @@ import { formatDate } from '@angular/common';
 })
 export class PerfilComponent implements OnInit {
   public error;
-  public perfilForm: FormGroup;
+  public perfilForm: UntypedFormGroup;
   data: Usuario[];
   data1: Cargo[];
   public usuario: Usuario;
   public formSubmitted = false;
   fecha = new Date()
   fechaformada = ''
-  constructor(private fb:FormBuilder,
+  constructor(private fb:UntypedFormBuilder,
               private usuarioService:UsuarioService,
               private router: Router        
               ) { 
@@ -140,7 +140,7 @@ export class PerfilComponent implements OnInit {
   }
 
   passwordsIguales(pass1Name: string, pass2Name: string){
-    return (formGroup:FormGroup)=>{
+    return (formGroup:UntypedFormGroup)=>{
       const pass1Control = formGroup.get(pass1Name);
       const pass2Control = formGroup.get(pass2Name);
 

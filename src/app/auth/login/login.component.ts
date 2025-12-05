@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { FormBuilder, Validators,FormGroup } from '@angular/forms';
+import { UntypedFormBuilder, Validators,UntypedFormGroup } from '@angular/forms';
 import { Router } from '@angular/router';
 import { UsuarioService } from 'src/app/services/usuario.service';
 
@@ -16,7 +16,7 @@ export class LoginComponent{
 
 
   public formSubmitted = false;
-  form: FormGroup;
+  form: UntypedFormGroup;
 
 
   public loginForm = this.fb.group({
@@ -30,7 +30,7 @@ export class LoginComponent{
 
 
   constructor( private router: Router,
-              private fb: FormBuilder,
+              private fb: UntypedFormBuilder,
               private usuarioService: UsuarioService) { }
 
 

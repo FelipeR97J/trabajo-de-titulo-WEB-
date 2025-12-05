@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormGroup, Validators } from '@angular/forms';
 
 import { Usuario } from 'src/app/models/usuario.model';
 import { UsuarioService } from 'src/app/services/usuario.service';
@@ -17,7 +17,7 @@ import { formatDate } from '@angular/common';
 export class EditarUsuarioComponent implements OnInit {
 
   data1: Cargo[];
-  public editUserForm: FormGroup;
+  public editUserForm: UntypedFormGroup;
   data: Usuario[];
   public usuario: Usuario;
   public formSubmitted = false;
@@ -28,7 +28,7 @@ export class EditarUsuarioComponent implements OnInit {
 
   public usuarioSeleccionado: Usuario;
 
-  constructor(private fb:FormBuilder,
+  constructor(private fb:UntypedFormBuilder,
               private usuarioService:UsuarioService,
               private router: Router,
               private activateRoute: ActivatedRoute
@@ -112,7 +112,7 @@ export class EditarUsuarioComponent implements OnInit {
         }
       },(err) => 
       {
-        if (err.error.patente){
+        if (err.error.rut){
           this.error = (err.error.rut);
           Swal.fire('Error', this.error.toString(), 'error');
         }else if(err.error.nombre){
@@ -145,7 +145,17 @@ export class EditarUsuarioComponent implements OnInit {
     
  
   }
-
+  cambioRut() {
+    let rut = this.editUserForm.controls["rut"].value;
+    let x_rut = rut.split('.').join('');
+    x_rut = x_rut.split('-').join('');
+    x_rut = x_rut.split(',').join('');
+    x_rut = x_rut.split('/').join('');
+    x_rut = x_rut.split('_').join('');
+    x_rut = x_rut.split('—').join('');
+    x_rut = [x_rut.slice(0, x_rut.length - 1), '-', x_rut.slice(x_rut.length - 1)].join('');
+    this.editUserForm.controls["rut"].setValue(x_rut);
+  };
 
   campoNoValido(campo: string): boolean {
     if (this.editUserForm.get(campo).invalid && this.formSubmitted){
@@ -174,7 +184,7 @@ export class EditarUsuarioComponent implements OnInit {
   }
 
   passwordsIguales(pass1Name: string, pass2Name: string){
-    return (formGroup:FormGroup)=>{
+    return (formGroup:UntypedFormGroup)=>{
       const pass1Control = formGroup.get(pass1Name);
       const pass2Control = formGroup.get(pass2Name);
 

@@ -1,4 +1,5 @@
 import { Timestamp } from "rxjs/internal/operators/timestamp";
+import { Vehiculo } from './vehiculo.model';
 export class Despacho {
 
     constructor(
@@ -8,8 +9,10 @@ export class Despacho {
         public fecha_despacho: Date,
         public estado_despacho: string,
         public vehiculo_id: BigInteger, 
-        public deleted_at: Timestamp<any>
-
+        public users_id: BigInteger,
+        public deleted_at: Timestamp<any>,
+        public vehiculo: Vehiculo,
+    
 
     ){}
 }

@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { TipoProducto } from 'src/app/models/tipo-producto.model';
 import { TipoproductoService } from 'src/app/services/tipoproducto.service';
@@ -17,9 +17,9 @@ export class CrearProductComponent implements OnInit {
   public error;
   data: TipoProducto[];
 
-  form: FormGroup;
+  form: UntypedFormGroup;
 
-  constructor(private fb: FormBuilder,
+  constructor(private fb: UntypedFormBuilder,
     private tipoProductoService: TipoproductoService,
     private router: Router) {
     this.data; 
@@ -27,7 +27,7 @@ export class CrearProductComponent implements OnInit {
 
   public crearTipoProducto = this.fb.group({
     nombre: ['', [Validators.required, ]],
-    descripcion:  ['', Validators.required],
+    descripcion:  [''],
 
   },{
    
@@ -63,7 +63,7 @@ export class CrearProductComponent implements OnInit {
       .subscribe( resp => {
         console.log('Tipo producto creado')
         console.log(resp)
-        Swal.fire('Aviso','Tipo producto creado con exito.', 'success');
+        Swal.fire('Completado','Tipo producto creado con éxito.', 'success');
         return this.goBack();
       }, (err) => {
           if (err.error){

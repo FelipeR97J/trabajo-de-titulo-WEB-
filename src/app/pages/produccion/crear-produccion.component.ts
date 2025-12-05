@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import Swal from 'sweetalert2';
-import { Validators, FormGroup, FormBuilder, FormControl } from '@angular/forms';
+import { Validators, UntypedFormGroup, UntypedFormBuilder, FormControl } from '@angular/forms';
 import { Receta } from '../../models/receta.model';
 import { Usuario } from '../../models/usuario.model';
 import { Router } from '@angular/router';
@@ -32,7 +32,7 @@ export class CrearProduccionComponent implements OnInit {
   public detalles: RecetaDetalle[] = [];
   public error;
 
-  public crearProduccionForm: FormGroup;
+  public crearProduccionForm: UntypedFormGroup;
 
 
   ///Paginacion
@@ -46,7 +46,7 @@ export class CrearProduccionComponent implements OnInit {
     public usuarioService: UsuarioService,
     private produccionService: ProduccionService,
     private recetaDetalleService: DetalleRecetaService,
-    private fb:FormBuilder,
+    private fb:UntypedFormBuilder,
     private router: Router
   ) {  
     this.data1;

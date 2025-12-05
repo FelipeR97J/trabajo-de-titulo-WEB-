@@ -3,11 +3,11 @@
         <div class="card-body ">
             <form class="form-horizontal form-material" autocomplete="off" [formGroup]="formC" (ngSubmit)="actualizarCabecera()">
                 <!-- <a href="javascript:void(0)" class="text-center db"><img src="../assets/images/logo-icon.png" alt="Home" /><br/><img src="../assets/images/logo-text.png" alt="Home" /></a> -->
-                <h3 class="box-title m-t-40 m-b-0 text-center">Detalle del pedido #{{almacenarID}}</h3>
+                <h2 class="box-title m-t-40 m-b-10 text-center">Detalle del pedido #{{almacenarID}}</h2>
 
                 <div class="row">
                     <div class="form-group m-t-20 col-3">
-                        <label class="control-label">Clientes</label>
+                        <label class="control-label">Cliente</label>
                         <select class="form-control custom-select" data-placeholder="" tabindex="1" formControlName="cliente_id">
                             <option value="">Seleccione un cliente</option>
                             <option *ngFor="let cliente of clientes" value="{{cliente.id}}">
@@ -19,7 +19,7 @@
                     </div>
 
                     <div class="form-group m-t-20 col-3">
-                        <label class="control-label">Fecha de despacho</label>
+                        <label class="control-label">Fecha de Pedido</label>
                         <input type="date" class="form-control" placeholder="dd/mm/yyyy" formControlName="fecha_pedido">
                     </div>
                     <div class="form-group m-t-20 col-3">
@@ -31,9 +31,10 @@
                         <label class="control-label">Estado pedido</label>
                         <select class="form-control custom-select" formControlName="estado">
                             <option value="">Seleccione estado</option>
-                            <option value="Completado">Completado</option>
+                            <option value="Emitido">Emitido</option>
                             <option value="En Producción">En Producción</option>
                             <option value="En Despacho">En Despacho</option>
+                            <option value="Completado">Completado</option>
                             <option value="Cancelado">Cancelado</option>
                         </select>
 
@@ -42,6 +43,7 @@
 
                 <div class="form-actions form-center text-center">
                     <button style="margin: 10px" type="submit" class="btn btn-success">  <i class="fa fa-check"></i>Actualizar</button>
+                    <button style="margin-left: 10px" (click)="goBack()" type="button" class="btn btn-inverse">Cerrar</button>
 
                 </div>
 
@@ -57,7 +59,7 @@
                             <tr>
                                 <th>N°</th>
                                 <th>Fecha despacho</th>
-                                <th>Vehiculo</th>
+                                <th>Vehículo</th>
                                 <th>Producto</th>
                                 <th>Cantidad</th>
                                 <th class="text-nowrap text-center">Acciones</th>
@@ -89,10 +91,6 @@
 
 
             </form>
-
-            <div class="form-actions form-center text-center m-t-20">
-                <button style="margin-left: 10px" (click)="goBack()" type="button" class="btn btn-inverse">Cerrar</button>
-            </div>
         </div>
     </div>
 </div>

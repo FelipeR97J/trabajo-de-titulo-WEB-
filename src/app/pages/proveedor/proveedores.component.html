@@ -25,28 +25,28 @@
                     <div class="col">
                         <div class="text-right">
                             <a class="btn btn-primary" routerLink="./../crearproveedor" type="submit" class="btn btn-success">
-                                Crear proveedor
+                                Crear proveedor 
                                 <i class="fa fa-check"></i>
                             </a>
                         </div>
                     </div>
                 </div>
                 <div class="table-responsive m-t-10">
-                    <table class="table table-bordered color-table dark-table">
+                    <table class="table editable-table color-table dark-table table-bordered table-striped m-b-0">
                         <thead>
                             <tr>
-                                <th>ID</th>
+                                <th>N°</th>
                                 <th>RUT</th>
                                 <th>Nombre</th>
                                 <th>Teléfono</th>
                                 <th>Correo</th>
                                 <th class="text-nowrap text-center">Estado</th>
-                                <th class="text-nowrap text-center">Acciones</th>
+                                <th class="text-nowrap text-center">Editar Proveedor</th>
                             </tr>
                         </thead>
                         <tbody>
-                            <tr *ngFor="let proveedor of proveedores  | slice: desde:hasta">
-                                <td>{{proveedor.id}}</td>
+                            <tr *ngFor="let proveedor of proveedores  | slice: desde:hasta let i = index">
+                                <td>{{ i + 1}}</td>
                                 <td>{{proveedor.rut_proveedor}}</td>
                                 <td>{{proveedor.nombre}}</td>
                                 <td>{{proveedor.telefono}}</td>

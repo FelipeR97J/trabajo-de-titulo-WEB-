@@ -5,27 +5,27 @@
             <form class="form-horizontal form-material" autocomplete="off" (ngSubmit)="editarProveedor()" [formGroup]="editProveedorForm">
 
 
-                <h3 class="box-title m-t-40 m-b-0 text-center">Actualización de proveedor</h3>
+                <h2 class="box-title m-t-40 m-b-10 text-center">Actualizar proveedor</h2>
                 <div class="row">
                     <div class="form-group m-t-20 col-6">
                         <label class="control-label">RUT</label>
                         <div class="col-xs-12">
-                            <input class="form-control" type="text" (change)="cambioRut()" placeholder="Ejem: 11111111-1" formControlName="rut_proveedor" readonly>
-                            <div class="col text-danger">
-                                <p *ngIf="editProveedorForm.controls.rut_proveedor.errors?.validateRut">El rut es es incorrecto</p>
-                                <div class="col text-danger " *ngIf="campoNoValido">
-                                    <p *ngIf="campoNoValido('rut_proveedor')">* El rut es obligatorio</p>
-                                </div>  
+                            <input class="form-control" type="text" (change)="cambioRut()" placeholder="Ejemplo: 11111111-1" formControlName="rut_proveedor">
+
+                            <div class="col text-danger " *ngIf="campoNoValido">
+                                <p *ngIf="editProveedorForm.controls.rut_proveedor.errors?.validateRut">* El rut es incorrecto</p>
+                                <p *ngIf="campoNoValido('rut_proveedor')">* El rut es obligatorio</p>
                             </div>
+
                         </div>
                     </div>
                     <div class="form-group m-t-20 col-6">
                         <label class="control-label">Nombre</label>
                         <div class="col-xs-12">
-                            <input class="form-control" type="text" placeholder="Ejem: Juan" formControlName="nombre">
+                            <input class="form-control" type="text" placeholder="Ejemplo: Juan" formControlName="nombre">
                             <div class="col text-danger " *ngIf="campoNoValido">
                                 <p *ngIf="campoNoValido('nombre')">* El nombre es obligatorio</p>
-                            </div>  
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -34,19 +34,19 @@
                     <div class="form-group col-6">
                         <label class="control-label">Email</label>
                         <div class="col-xs-12">
-                            <input class="form-control" type="text" placeholder="Ejem: ejemplo@gmai.cl" formControlName="email">
+                            <input class="form-control" type="text" placeholder="Ejemplo: ejemplo@gmail.cl" formControlName="email">
                             <div class="col text-danger " *ngIf="campoNoValido">
                                 <p *ngIf="campoNoValido('email')">* El email es obligatorio</p>
                                 <p *ngIf="emailValido('email')">* El email no es correcto</p>
-                            </div>  
+                            </div>
                         </div>
                     </div>
                     <div class="form-group col-6">
-                        <label>Direccion</label>
-                        <input type="text" class="form-control" placeholder="Ejem: La casa de juan" formControlName="direccion">
+                        <label>Dirección</label>
+                        <input type="text" class="form-control" placeholder="Ejemplo: La casa de juan" formControlName="direccion">
                         <div class="col text-danger " *ngIf="campoNoValido">
-                            <p *ngIf="campoNoValido('direccion')">* La direccion es obligatoria</p>
-                        </div>  
+                            <p *ngIf="campoNoValido('direccion')">* La dirección es obligatoria</p>
+                        </div>
                     </div>
                 </div>
 
@@ -54,19 +54,19 @@
                     <div class="form-group m-t-20 col-6">
                         <label class="control-label">Nombre contacto</label>
                         <div class="col-xs-12">
-                            <input class="form-control" type="text" placeholder="Ejem: Juan" formControlName="nombre_contacto">
+                            <input class="form-control" type="text" placeholder="Ejemplo: Juan" formControlName="nombre_contacto">
                             <div class="col text-danger " *ngIf="campoNoValido">
                                 <p *ngIf="campoNoValido('nombre_contacto')">* El nombre de contacto es obligatorio</p>
-                            </div>  
+                            </div>
                         </div>
                     </div>
                     <div class="form-group m-t-20 col-6">
-                        <label class="control-label">teléfono</label>
+                        <label class="control-label">Teléfono</label>
                         <div class="col-xs-12">
-                            <input class="form-control" type="number" placeholder="Ejem: 98765432" formControlName="telefono">
+                            <input class="form-control" type="number" placeholder="Ejemplo: 98765432" formControlName="telefono">
                             <div class="col text-danger " *ngIf="campoNoValido">
-                                <p *ngIf="campoNoValido('telefono')">* El telefono es obligatorio</p>
-                            </div>  
+                                <p *ngIf="campoNoValido('telefono')">* El teléfono es obligatorio</p>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -83,7 +83,7 @@
                     </div>
                 </div> -->
                 <div class="form-actions form-center text-center m-t-20">
-                    <button style="margin: 10px" type="submit" class="btn btn-success">  <i class="fa fa-check"></i>Actualizar proveedor</button>
+                    <button style="margin: 10px" type="submit" class="btn btn-success">  <i class="fa fa-check"></i> Actualizar proveedor</button>
                     <button style="margin-left: 10px" (click)="goBack()" type="button" class="btn btn-inverse">Cancelar</button>
                 </div>
             </form>

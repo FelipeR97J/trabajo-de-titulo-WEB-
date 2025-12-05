@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { AlmacenajesService } from 'src/app/services/almacenajes.service';
 import Swal from 'sweetalert2';
@@ -16,12 +16,12 @@ export class CrearAlmacenajeComponent implements OnInit {
 
   public error;
 
-  public crearAlmacenaje: FormGroup;
+  public crearAlmacenaje: UntypedFormGroup;
 
   constructor(
     public almacenajesService: AlmacenajesService,
 
-    private fb:FormBuilder,
+    private fb:UntypedFormBuilder,
     private router: Router
   ) {  
 
@@ -59,7 +59,7 @@ export class CrearAlmacenajeComponent implements OnInit {
       .subscribe( resp => {
         console.log('Almacenaje creado')
         console.log(resp)
-        Swal.fire('Aviso','Almacenaje creado con exito.', 'success');
+        Swal.fire('Completado','Almacenaje creado con éxito.', 'success');
         return this.goBack();
       }, (err) => {
         if (err.error){

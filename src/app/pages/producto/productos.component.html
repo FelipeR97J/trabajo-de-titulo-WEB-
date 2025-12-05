@@ -36,22 +36,22 @@
 
 
                 <div class="table-responsive m-t-10">
-                    <table class="table table-bordered color-table dark-table">
+                    <table class="table editable-table color-table dark-table table-bordered table-striped m-b-0">
                         <thead>
                             <tr>
-                                <th>ID</th>
+                                <th>N°</th>
                                 <th>Nombre</th>
                                 <th>Tipo Producto</th>
                                 <th>Almacenaje</th>
-                                <th>Stock(Lts)</th>
-                                <th>Stock Critico</th>
+                                <th>Stock (Lts)</th>
+                                <th>Stock Crítico (Lts)</th>
                                 <th class="text-nowrap text-center">Estado</th>
-                                <th class="text-nowrap text-center">Acciones</th>
+                                <th class="text-nowrap text-center">Editar Producto</th>
                             </tr>
                         </thead>
                         <tbody>
-                            <tr *ngFor="let producto of productos  | slice: desde:hasta">
-                                <td>{{producto.id}}</td>
+                            <tr *ngFor="let producto of productos  | slice: desde:hasta let i = index">
+                                <td>{{ i + 1}}</td>
                                 <td>{{producto.nom_producto}}</td>
                                 <td>{{producto.tipo_producto.nombre}}</td>
                                 <td>{{producto.almacenaje.nombre}}</td>

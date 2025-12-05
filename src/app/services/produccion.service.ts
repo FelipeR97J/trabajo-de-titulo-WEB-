@@ -36,6 +36,10 @@ export class ProduccionService {
     return this.http.delete<any>(`${base_url}/producciones/${produccion.id}`)
     
   }
-}
 
+  getInformeProduccion(){
+    return this.http.get<any>(`${base_url}/produccion-informe`)
+  }
+
+}
 

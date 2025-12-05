@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Cargo } from 'src/app/models/cargo.model';
 import { CargosService } from 'src/app/services/cargos.service';
 import Swal from 'sweetalert2';
@@ -15,7 +15,7 @@ export class CrearcargosComponent implements OnInit {
   data: Cargo[];
   public error;
 
-  constructor(private fb: FormBuilder,
+  constructor(private fb: UntypedFormBuilder,
               private cargoService: CargosService,
               private router: Router 
               ) 

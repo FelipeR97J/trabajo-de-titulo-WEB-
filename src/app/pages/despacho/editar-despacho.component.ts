@@ -1,11 +1,13 @@
 import { Component, OnInit } from '@angular/core';
 import Swal from 'sweetalert2';
 import { Despacho } from '../../models/despacho.model';
-import { Validators, FormGroup, FormBuilder } from '@angular/forms';
+import { Validators, FormGroup, UntypedFormBuilder } from '@angular/forms';
 import { DespachosService } from '../../services/despachos.service';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Vehiculo } from '../../models/vehiculo.model';
 import { VehiculosService } from '../../services/vehiculos.service';
+import { Usuario } from '../../models/usuario.model';
+import { UsuarioService } from '../../services/usuario.service';
 
 @Component({
   selector: 'app-editar-despacho',
@@ -18,6 +20,11 @@ export class EditarDespachoComponent implements OnInit {
   data: Despacho[];
 
   data2: Vehiculo[];
+
+
+  data3: Usuario[];
+  public usuarios: Usuario[] = [];
+
 
   public despachoSeleccioanda: Despacho;
 
@@ -43,18 +50,21 @@ export class EditarDespachoComponent implements OnInit {
     fecha_despacho: [ '', Validators.required],
     estado_despacho: [ '',[Validators.required, ]],
     vehiculo_id:[ '',Validators.required],
+    users_id: [ '',Validators.required],
   })
 
 
 
   constructor( private despachosService: DespachosService,
               public vehiculosService: VehiculosService,
+              private usuariosService: UsuarioService,
               private router: Router,
               private activateRoute: ActivatedRoute,
-              private fb: FormBuilder,
+              private fb: UntypedFormBuilder,
             ) {
     this.data;
     this.data2;
+    this.data3;
     this.almacenarID;
 
 
@@ -72,6 +82,17 @@ export class EditarDespachoComponent implements OnInit {
       this.vehiculos = this.data2 
       return this.vehiculos
     })
+    
+    this.usuariosService.getUsuariosDisponibles().subscribe( resp => {
+      this.data3 = resp
+      console.log(this.data3,'aloja')
+      this.usuarios = this.data3
+      
+      console.log(this.usuarios, 'traigo vehiculos');
+      return this.usuarios
+
+
+    });
   }
 
 
@@ -80,9 +101,9 @@ export class EditarDespachoComponent implements OnInit {
   cargarDespacho(id: number){
     this.despachosService.getRDespachoID(id).subscribe(
       (despacho:Despacho) => {
-        const {fecha_despacho,estado_despacho,vehiculo_id} = despacho;
+        const {fecha_despacho,estado_despacho,vehiculo_id,users_id} = despacho;
         this.EditarDespachoform.
-        setValue({fecha_despacho,estado_despacho,vehiculo_id});
+        setValue({fecha_despacho,estado_despacho,vehiculo_id,users_id});
        this.despachoSeleccioanda = despacho;
       }
     )
@@ -105,7 +126,7 @@ export class EditarDespachoComponent implements OnInit {
         if(!this.actualizarDespacho){
           Swal.fire('Error','Upps!, algo salio mal', 'error');
         }{
-          Swal.fire('Información','Se ha actualizado el registro', 'success');
+          Swal.fire('Completado','Se ha actualizado el despacho.', 'success');
           return this.goBack();
         };
       },(err) => {

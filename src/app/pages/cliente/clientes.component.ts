@@ -63,13 +63,13 @@ export class ClientesComponent implements OnInit {
     //   return Swal.fire('Error', 'No puedes eliminarte a ti mismo', 'error');
     // }
     Swal.fire({
-      title: 'Estás seguro?',
-      text: `Estas a punto de ${cliente.deleted_at ? 'activar' : 'desactivar' } al cliente: ${ cliente.nombre }`,
+      title: '¿Estás seguro?',
+      text: `Estás a punto de ${cliente.deleted_at ? 'activar' : 'desactivar' } a ${ cliente.nombre } ${ cliente.apellido }`,
       icon: 'question',
       showCancelButton: true,
       confirmButtonColor: '#3085d6',
       cancelButtonColor: '#d33',
-      cancelButtonText: 'No, cancelar',
+      cancelButtonText: 'Cancelar',
       confirmButtonText: 'Aceptar'
     }).then((result) => {
       if (result.isConfirmed) {
@@ -78,7 +78,7 @@ export class ClientesComponent implements OnInit {
             if (resp.status == 0){ 
               this.ngOnInit();
               Swal.fire('Cliente Activado',
-              `El cliente: ${cliente.nombre} fue activado correctamente`,
+              ` ${cliente.nombre} ${cliente.apellido} fue activado correctamente.`,
               'success'
               );
               console.log(resp)
@@ -86,7 +86,7 @@ export class ClientesComponent implements OnInit {
               console.log(resp)
               this.ngOnInit();
               Swal.fire('Cliente Desactivado',
-              `${cliente.nombre} fue desactivado correctamente.`,
+              `${cliente.nombre} ${cliente.apellido} fue desactivado correctamente.`,
               'warning'
               );
             }

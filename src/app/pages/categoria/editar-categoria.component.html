@@ -1,7 +1,7 @@
 <div class="col-lg-12">
     <div class="card">
         <div class="card-body">
-            <h4 class="card-title text-center">Actualizar categoria</h4>
+            <h2 class="card-title m-t-30 m-b-30 text-center">Editar Categoría</h2>
 
             <form class="form p-t-20" (ngSubmit)="actualizarCategoria()" [formGroup]="editarCategoria">
                 <div class="form-group">
@@ -10,9 +10,12 @@
                         <!-- <div class="input-group-addon"><i class="ti-user"></i></div> -->
                         <input type="text" class="form-control" maxlength="45" id="exampleInputuname" placeholder="" formControlName="nom_categoria">
                     </div>
+                    <div class="col text-danger " *ngIf="campoNoValido">
+                        <p *ngIf="campoNoValido('nom_categoria')">* Debe ingresar un nombre</p>
+                    </div>
                 </div>
                 <div class="form-actions form-center text-center m-t-20">
-                    <button style="margin: 10px" type="submit" class="btn btn-success"> <i class="fa fa-check"></i>Actualizar categoria</button>
+                    <button style="margin: 10px" type="submit" class="btn btn-success"> <i class="fa fa-check"></i>Actualizar</button>
                     <button style="margin-left: 10px" (click)="goBack()" type="button" class="btn btn-inverse">Cancelar</button>
                 </div>
 

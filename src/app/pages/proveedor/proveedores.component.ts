@@ -62,13 +62,13 @@ export class ProveedoresComponent implements OnInit {
     
 
     Swal.fire({
-      title: 'Estás seguro?',
-      text: `Estas a punto de${proveedor.deleted_at ? 'activar' : 'desactivar' } a ${ proveedor.nombre }`,
+      title: '¿Estás seguro?',
+      text: `Estás a punto de ${proveedor.deleted_at ? 'activar' : 'desactivar' } a ${ proveedor.nombre }`,
       icon: 'question',
       showCancelButton: true,
       confirmButtonColor: '#3085d6',
       cancelButtonColor: '#d33',
-      cancelButtonText: 'No, cancelar',
+      cancelButtonText: 'Cancelar',
       confirmButtonText: 'Aceptar'
     }).then((result) => {
       if (result.isConfirmed) {

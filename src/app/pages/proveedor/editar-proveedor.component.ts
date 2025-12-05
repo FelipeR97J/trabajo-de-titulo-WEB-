@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ValidateRut } from 'src/app/core/validators/rut.validator';
 import { Proveedor } from 'src/app/models/proveedor.model';
@@ -17,12 +17,12 @@ export class EditarProveedorComponent implements OnInit {
   public formSubmitted = false;
   public error;
     
-  public editProveedorForm: FormGroup;
+  public editProveedorForm: UntypedFormGroup;
   public proveedorSeleccionado: Proveedor;
 
   
 
-  constructor( private fb: FormBuilder,
+  constructor( private fb: UntypedFormBuilder,
                private proveedorService: ProveedoresService,
                private router: Router,
                private activateRoute: ActivatedRoute

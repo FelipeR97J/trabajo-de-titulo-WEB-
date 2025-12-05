@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormGroup, Validators } from '@angular/forms';
 import { PageEvent } from '@angular/material/paginator';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Vehiculo } from 'src/app/models/vehiculo.model';
@@ -20,13 +20,13 @@ export class EditarVehiculoComponent implements OnInit {
 
   public error;
 
-  public editarVehiculo: FormGroup;
+  public editarVehiculo: UntypedFormGroup;
 
   constructor(
     public vehiculosService: VehiculosService,
     
     private activateRoute: ActivatedRoute,
-    private fb:FormBuilder,
+    private fb:UntypedFormBuilder,
     private router: Router
   ) {  
 
@@ -80,7 +80,7 @@ export class EditarVehiculoComponent implements OnInit {
         if(!this.actualizarVehiculo){
           Swal.fire('Error','Upps!, algo salio mal', 'error');
         }{
-          Swal.fire('Información','Se ha actualizado el registro', 'success');
+          Swal.fire('Completado','Se ha actualizado el vehículo.', 'success');
           return this.goBack();
         }
       },(err) => {

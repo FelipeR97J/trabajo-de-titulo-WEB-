@@ -4,7 +4,7 @@
 
             <form class="form-horizontal form-material" autocomplete="off" (ngSubmit)="crearFactura1()" [formGroup]="crearFactura">
                 <!-- <a href="javascript:void(0)" class="text-center db"><img src="../assets/images/logo-icon.png" alt="Home" /><br/><img src="../assets/images/logo-text.png" alt="Home" /></a> -->
-                <h3 class="box-title m-t-40 m-b-0 text-center">Crear Factura</h3>
+                <h2 class="box-title m-t-40 m-b-20 text-center">Crear Factura</h2>
 
                 <div class="row">
                     <div class="form-group m-t-20 col-3">
@@ -35,7 +35,7 @@
                     <div class="form-group m-t-20 col-3">
                         <label class="control-label">Fecha de factura</label>
                         <div class="col-xs-12">
-                            <input type="date" class="form-control" placeholder="dd/mm/yyyy" formControlName="fecha_factura">
+                            <input type="date" class="form-control" [max]="this.fechaformada" placeholder="dd/mm/yyyy" formControlName="fecha_factura">
                         </div>
                         <div class="col text-danger " *ngIf="campoNoValido">
                             <p *ngIf="campoNoValido('fecha_factura')">* Debe ingresar fecha de factura</p>
@@ -49,7 +49,7 @@
 
 
                 <div class="form-actions form-center text-center m-t-20">
-                    <button style="margin: 10px" type="submit" class="btn btn-success">  <i class="fa fa-check"></i>Crear Factura</button>
+                    <button style="margin: 10px" type="submit" class="btn btn-success">  <i class="fa fa-check"></i> Crear Factura</button>
                     <button style="margin-left: 10px" routerLink="../factura" type="button" class="btn btn-inverse">Cancelar</button>
                 </div>
 

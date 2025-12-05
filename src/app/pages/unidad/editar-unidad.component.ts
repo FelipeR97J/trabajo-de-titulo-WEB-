@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Unidad } from 'src/app/models/unidad.model';
 import { UnidadService } from 'src/app/services/unidad.service';
@@ -20,13 +20,13 @@ export class EditarUnidadComponent implements OnInit {
 
   public error;
 
-  public editarUnidad: FormGroup;
+  public editarUnidad: UntypedFormGroup;
 
   constructor(
     public unidadService: UnidadService,
     
     private activateRoute: ActivatedRoute,
-    private fb:FormBuilder,
+    private fb:UntypedFormBuilder,
     private router: Router
   ) {  
 
@@ -41,7 +41,7 @@ export class EditarUnidadComponent implements OnInit {
     this.editarUnidad = this.fb.group({
 
       nom_unidad:   ['', [Validators.required, ]],
-      abreviatura:  ['', ],
+      abreviatura:  ['', [Validators.required, ]],
   
      
     },{    }
@@ -87,17 +87,20 @@ export class EditarUnidadComponent implements OnInit {
         if(!this.actualizarUnidad){
           Swal.fire('Error','Upps!, algo salio mal', 'error');
         }{
-          Swal.fire('Información','Se ha actualizado el registro', 'success');
+          Swal.fire('Completado','Se ha actualizado la unidad de medida.', 'success');
           return this.goBack();
         }
       },(err) => {
         if (err.error.nom_unidad){
           this.error = (err.error.nom_unidad);
           Swal.fire('Error', this.error.toString(), 'error');
+          }else if(err.error.abreviatura){
+            this.error = (err.error.abreviatura);
+            Swal.fire('Error', this.error.toString(), 'error');
           }else if(err.error){
             this.error = (err.error);
             Swal.fire('Error', this.error.toString(), 'error');
-        }
+      }
       } 
     ) 
   }

@@ -3,7 +3,7 @@ import Swal from 'sweetalert2';
 import { Pedido } from '../../models/pedido.model';
 import { PedidoDetalle } from '../../models/pedido-detalle.modal';
 import { Cliente } from '../../models/cliente.model';
-import { Validators, FormBuilder } from '@angular/forms';
+import { Validators, UntypedFormBuilder } from '@angular/forms';
 import { PedidosService } from '../../services/pedidos.service';
 import { ClientesService } from '../../services/clientes.service';
 import { DetallePedidoService } from 'src/app/services/detalle-pedido.service';
@@ -56,7 +56,7 @@ export class VerDetallePedidoComponent implements OnInit {
               private detallePedidoService: DetallePedidoService,
               private router: Router,
               private activateRoute: ActivatedRoute,
-              private fb: FormBuilder,
+              private fb: UntypedFormBuilder,
               public modalPedidoService: ModalPedidoService
           
             ) {
@@ -117,8 +117,9 @@ export class VerDetallePedidoComponent implements OnInit {
     console.log($event)
 
     this.cargardetalle($event.pedido_id);
-
+    this.ngOnInit();
     //Sweet Alert
+    Swal.fire('Completado','El registro se ha modificado.', 'success');
   
     this.modalPedidoService.cerrarModal();
   }
@@ -143,13 +144,13 @@ export class VerDetallePedidoComponent implements OnInit {
     let fecha = datePipe.transform(pedidoDetalle.despacho.fecha_despacho,'dd/MM/yyyy');
 
     Swal.fire({
-      title: 'Estás seguro?',
-      text: `Estas a punto de eliminar el despacho Nó. ${index + 1} con fecha ${ fecha }. \n El stock del producto asociado a este registro sera restablecido.`,
+      title: '¿Estás seguro?',
+      text: `Estás a punto de eliminar el despacho N° ${index + 1} con fecha ${ fecha }. \n Se restablecerá el stock final del producto una vez se elimine este registro.`,
       icon: 'question',
       showCancelButton: true,
       confirmButtonColor: '#3085d6',
       cancelButtonColor: '#d33',
-      cancelButtonText: 'No, cancelar',
+      cancelButtonText: 'Cancelar',
       confirmButtonText: 'Aceptar'
     }).then((result) => {
       if (result.isConfirmed) {
@@ -158,7 +159,7 @@ export class VerDetallePedidoComponent implements OnInit {
             if (resp.status == 0){ 
               this.ngOnInit();
               Swal.fire('Despacho Activado',
-              `El Despacho: ${pedidoDetalle.pedido_id} fue activado correctamente`,
+              `El Despacho: ${pedidoDetalle.pedido_id} fue activado correctamente.`,
               'success'
               );
               console.log(resp)
@@ -166,7 +167,7 @@ export class VerDetallePedidoComponent implements OnInit {
               console.log(resp)
               this.ngOnInit();
               Swal.fire('Despacho eliminado',
-              `El despacho Nó. ${index + 1} con fecha ${ fecha } fue eliminado correctamente.`,
+              `El despacho N° ${index + 1} con fecha ${ fecha } fue eliminado correctamente.`,
               'success'
               );
             }
@@ -198,7 +199,23 @@ export class VerDetallePedidoComponent implements OnInit {
         }
       },(err) => 
       {
-        Swal.fire('Error',err.message, 'error');
+        console.log(err)
+                if (err.error.fecha_pedido){
+                  this.error = (err.error.fecha_pedido);
+                  Swal.fire('Error', this.error.toString(), 'error');
+                }else if (err.error.destino){
+                  this.error = (err.error.destino);
+                  Swal.fire('Error', this.error.toString(), 'error');
+                }else if (err.error.estado){
+                  this.error = (err.error.estado);
+                  Swal.fire('Error', this.error.toString(), 'error');
+                }else if (err.error.cliente_id){
+                  this.error = (err.error.cliente_id);
+                  Swal.fire('Error', this.error.toString(), 'error');
+                }else if (err.error){
+                  this.error = (err.error);
+                  Swal.fire('Error', this.error.toString(), 'error');
+                }
       }
        
       )

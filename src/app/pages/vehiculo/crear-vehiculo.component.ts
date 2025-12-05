@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { Vehiculo } from 'src/app/models/vehiculo.model';
 import { VehiculosService } from 'src/app/services/vehiculos.service';
@@ -17,13 +17,13 @@ export class CrearVehiculoComponent implements OnInit {
   public error;
   data: Vehiculo[];
 
-  form: FormGroup;
+  form: UntypedFormGroup;
  
 
 
 
 
-  constructor( private fb: FormBuilder,
+  constructor( private fb: UntypedFormBuilder,
                private vehiculoService: VehiculosService,
                private router: Router
               ) 
@@ -51,7 +51,7 @@ export class CrearVehiculoComponent implements OnInit {
         .subscribe( resp => {
           console.log('Vehiculo creado')
           console.log(resp)
-          Swal.fire('Aviso','Vehiculo creado con exito.', 'success');
+          Swal.fire('Completado','Vehículo creado con éxito.', 'success');
           return this.goBack();
         }, (err) => {
           if (err.error.patente){

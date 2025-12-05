@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { PageEvent } from '@angular/material/paginator';
 import Swal from 'sweetalert2';
-import { Validators, FormBuilder, FormGroup } from '@angular/forms';
+import { Validators, UntypedFormBuilder, UntypedFormGroup } from '@angular/forms';
 import { Router, ActivatedRoute } from '@angular/router';
 import { RecetaService } from '../../services/receta.service';
 import { UsuarioService } from '../../services/usuario.service';
@@ -34,7 +34,7 @@ export class EditarProduccionComponent implements OnInit {
 
   public error;
 
-  public editarProduccionForm: FormGroup;
+  public editarProduccionForm: UntypedFormGroup;
 
 
   produccionSeleccionado: Produccion;
@@ -49,7 +49,7 @@ export class EditarProduccionComponent implements OnInit {
     public usuarioService: UsuarioService,
     private produccionService: ProduccionService,
     private recetaDetalleService: DetalleRecetaService,
-    private fb:FormBuilder,
+    private fb:UntypedFormBuilder,
     private router: Router,
     private activateRoute: ActivatedRoute,
   ) {  
@@ -130,7 +130,23 @@ export class EditarProduccionComponent implements OnInit {
         }
       },(err) => 
       {
-        Swal.fire('Error',err.message, 'error');
+        console.log(err)
+                if (err.error.cantidad_litros){
+                  this.error = (err.error.cantidad_litros);
+                  Swal.fire('Error', this.error.toString(), 'error');
+                }else if (err.error.fecha_produccion){
+                  this.error = (err.error.fecha_produccion);
+                  Swal.fire('Error', this.error.toString(), 'error');
+                }else if (err.error.receta_id){
+                  this.error = (err.error.receta_id);
+                  Swal.fire('Error', this.error.toString(), 'error');
+                }else if (err.error.users_id){
+                  this.error = (err.error.users_id);
+                  Swal.fire('Error', this.error.toString(), 'error');
+                }else if (err.error){
+                  this.error = (err.error);
+                  Swal.fire('Error', this.error.toString(), 'error');
+                }
       }  
     )
   }

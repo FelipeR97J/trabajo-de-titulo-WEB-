@@ -69,14 +69,14 @@ export class ProduccionesComponent implements OnInit {
     let fecha = datePipe.transform(produccion.fecha_produccion,'dd/MM/yyyy');
 
     Swal.fire({
-      title: 'Estás seguro?',
+      title: '¿Estás seguro?',
  
-      text: `Estas a punto de eliminar la producción de: ${produccion.receta.nombre} con fecha ${fecha}. \n Se restablecera el consumo de insumos y los litros del producto final`,
+      text: `Estás a punto de eliminar la producción de: ${produccion.receta.nombre} con fecha ${fecha}. \n Se restablecerá el consumo de insumos y los litros del producto final.`,
       icon: 'question',
       showCancelButton: true,
       confirmButtonColor: '#3085d6',
       cancelButtonColor: '#d33',
-      cancelButtonText: 'No, cancelar',
+      cancelButtonText: 'Cancelar',
       confirmButtonText: 'Aceptar'
     }).then((result) => {
       if (result.isConfirmed) {
@@ -85,7 +85,7 @@ export class ProduccionesComponent implements OnInit {
             if (resp.status == 0){ 
               this.ngOnInit();
               Swal.fire('Producción Activada',
-              `La producción de: ${produccion.receta.nombre} con fecha ${ fecha } fue restaurada`,
+              `La producción de: ${produccion.receta.nombre} con fecha ${ fecha } fue restaurada.`,
               'success'
               );
               console.log(resp)

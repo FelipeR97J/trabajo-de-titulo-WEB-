@@ -10,7 +10,7 @@ import Swal from 'sweetalert2';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 
 import { formatDate } from '@angular/common';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormGroup, Validators } from '@angular/forms';
 import { InsumosService } from 'src/app/services/insumos.service';
 import { Insumo } from 'src/app/models/insumo.model';
 
@@ -30,14 +30,14 @@ export class EditarInsumoComponent implements OnInit {
 
   public unidades: Unidad[] = [];
   public categorias: Categoria[] = [];
-  public editarInsumos: FormGroup;
+  public editarInsumos: UntypedFormGroup;
   public error;
   constructor(
     private insumoService: InsumosService,
     private unidadService: UnidadService,
     private categoriaService: CategoriaService,
     private activateRoute: ActivatedRoute,
-    private fb:FormBuilder,
+    private fb:UntypedFormBuilder,
     private router: Router,
   ) {  
     this.data1;
@@ -111,7 +111,7 @@ export class EditarInsumoComponent implements OnInit {
         if(!this.actualizarInsumo){
           Swal.fire('Error','Upps!, algo salio mal', 'error');
         }{
-          Swal.fire('Información','Se ha actualizado el registro', 'success');
+          Swal.fire('Completado','Se ha actualizado el registro', 'success');
           return this.goBack();
         }
       },(err) => {

@@ -64,13 +64,13 @@ export class UnidadesComponent implements OnInit {
     
 
       Swal.fire({
-        title: 'Estás seguro?',
-        text: `Estas a punto de ${unidad.deleted_at ? 'activar' : 'desactivar' } al : ${ unidad.nom_unidad }`,
+        title: '¿Estás seguro?',
+        text: `Estás a punto de ${unidad.deleted_at ? 'activar' : 'desactivar' } a la unidad ${ unidad.nom_unidad }`,
         icon: 'question',
         showCancelButton: true,
         confirmButtonColor: '#3085d6',
         cancelButtonColor: '#d33',
-        cancelButtonText: 'No, cancelar',
+        cancelButtonText: 'Cancelar',
         confirmButtonText: 'Aceptar'
       }).then((result) => {
         if (result.isConfirmed) {
@@ -79,7 +79,7 @@ export class UnidadesComponent implements OnInit {
               if (resp.status == 0){ 
                 this.ngOnInit();
                 Swal.fire('Unidad Activada',
-                `La unidad: ${unidad.nom_unidad} fue activado correctamente`,
+                `La unidad ${unidad.nom_unidad} fue activada correctamente`,
                 'success'
                 );
                 console.log(resp)
@@ -87,7 +87,7 @@ export class UnidadesComponent implements OnInit {
                 console.log(resp)
                 this.ngOnInit();
                 Swal.fire('Unidad Desactivada',
-                `${unidad.nom_unidad} fue desactivado correctamente.`,
+                `La unidad ${unidad.nom_unidad} fue desactivada correctamente.`,
                 'warning'
                 );
               }

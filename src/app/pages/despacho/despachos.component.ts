@@ -1,3 +1,4 @@
+import { DatePipe, UpperCasePipe } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { PageEvent } from '@angular/material/paginator';
 import { Despacho } from 'src/app/models/despacho.model';
@@ -50,17 +51,16 @@ export class DespachosComponent implements OnInit {
   
   eliminarDespacho( despacho: Despacho){
     
-    // if(cargo.id === this.usuarioService.iduser){
-    //   return Swal.fire('Error', 'No puedes eliminarte a ti mismo', 'error');
-    // }
+    let datePipe = new DatePipe('en-US');
+    let fecha = datePipe.transform(despacho.fecha_despacho,'dd/MM/yyyy');
     Swal.fire({
-      title: 'Estás seguro?',
-      text: `Estas a punto de ${despacho.deleted_at ? 'activar' : 'desactivar' } al cliente: ${ despacho.fecha_despacho } - ${despacho.vehiculo_id}`,
+      title: '¿Estás seguro?',
+      text: `Estás a punto de ${despacho.deleted_at ? 'activar' : 'desactivar' } el despacho con fecha ${ fecha } y vehículo ${despacho.vehiculo.patente}`,
       icon: 'question',
       showCancelButton: true,
       confirmButtonColor: '#3085d6',
       cancelButtonColor: '#d33',
-      cancelButtonText: 'No, cancelar',
+      cancelButtonText: 'Cancelar',
       confirmButtonText: 'Aceptar'
     }).then((result) => {
       if (result.isConfirmed) {
@@ -68,16 +68,16 @@ export class DespachosComponent implements OnInit {
           resp => {
             if (resp.status == 0){ 
               this.ngOnInit();
-              Swal.fire('Cliente Activado',
-              `El cliente: ${despacho.fecha_despacho}- ${despacho.vehiculo_id} fue activado correctamente`,
+              Swal.fire('Despacho Activado',
+              `El despacho con ID ${despacho.vehiculo_id} y fecha ${fecha} fue activado correctamente.`,
               'success'
               );
               console.log(resp)
             }else{
               console.log(resp)
               this.ngOnInit();
-              Swal.fire('Cliente Desactivado',
-              `${despacho.fecha_despacho}- ${despacho.vehiculo_id} fue desactivado correctamente.`,
+              Swal.fire('Despacho Desactivado',
+              `El despacho con ID ${despacho.vehiculo_id} y fecha ${fecha} fue desactivado correctamente.`,
               'warning'
               );
             }

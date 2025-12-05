@@ -1,7 +1,7 @@
 <div class="col-lg-12">
     <div class="card">
         <div class="card-body">
-            <h4 class="card-title text-center">Creación de categorias</h4>
+            <h2 class="card-title m-t-30 m-b-30 text-center">Crear Categoría</h2>
 
             <form class="form p-t-20" (ngSubmit)="crearCategoria1()" [formGroup]="crearCategoria">
                 <div class="form-group">
@@ -9,6 +9,9 @@
                     <div class="input-group">
                         <!-- <div class="input-group-addon"><i class="ti-user"></i></div> -->
                         <input type="text" class="form-control" maxlength="45" id="exampleInputuname" placeholder="" formControlName="nom_categoria">
+                    </div>
+                    <div class="col text-danger " *ngIf="campoNoValido">
+                        <p *ngIf="campoNoValido('nom_categoria')">* Debe ingresar un nombre</p>
                     </div>
                 </div>
                 <div class="form-actions form-center text-center m-t-20">

@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { Almacenaje } from 'src/app/models/almacenaje.model';
 import { TipoProducto } from 'src/app/models/tipo-producto.model';
@@ -23,13 +23,13 @@ export class CrearProductoComponent implements OnInit {
   public tipos: TipoProducto[] = [];
   public error;
 
-  public crearProducto: FormGroup;
+  public crearProducto: UntypedFormGroup;
 
   constructor(
     public productoService: ProductosService,
     private almacenajeService: AlmacenajesService,
     private tipoService: TipoproductoService,
-    private fb:FormBuilder,
+    private fb:UntypedFormBuilder,
     private router: Router
   ) {  
     this.data1;
@@ -52,7 +52,7 @@ export class CrearProductoComponent implements OnInit {
 
 
 
-    this.almacenajeService.getAlmacenajes().subscribe( resp => {
+    this.almacenajeService.getAlmacenajesDisponibles().subscribe( resp => {
       this.data1 = resp
       this.almacenajes = this.data1
       return this.almacenajes
@@ -60,7 +60,7 @@ export class CrearProductoComponent implements OnInit {
 
     });
 
-    this.tipoService.getTipoProducto().subscribe( resp => {
+    this.tipoService.getTipoProductosDisponibles().subscribe( resp => {
       this.data2 = resp
       this.tipos = this.data2
       return this.tipos
@@ -74,7 +74,7 @@ export class CrearProductoComponent implements OnInit {
     }else{
       this.productoService.CrearProducto(this.crearProducto.value)
       .subscribe( resp => {
-        Swal.fire('Aviso','Producto creado con exito.', 'success');
+        Swal.fire('Completado','Producto creado con éxito.', 'success');
         return this.goBack();
       }, (err) => {
           if (err.error.nom_producto){

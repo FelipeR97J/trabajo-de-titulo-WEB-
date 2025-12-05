@@ -61,13 +61,13 @@ export class InsumosComponent implements OnInit {
   
 
     Swal.fire({
-      title: 'Estás seguro?',
-      text: `Estas a punto de ${insumo.deleted_at ? 'activar' : 'desactivar' } el insumo: ${ insumo.nombre }`,
+      title: '¿Estás seguro?',
+      text: `Estás a punto de ${insumo.deleted_at ? 'activar' : 'desactivar' } el insumo: ${ insumo.nombre }`,
       icon: 'question',
       showCancelButton: true,
       confirmButtonColor: '#3085d6',
       cancelButtonColor: '#d33',
-      cancelButtonText: 'No, cancelar',
+      cancelButtonText: 'Cancelar',
       confirmButtonText: 'Aceptar'
     }).then((result) => {
       if (result.isConfirmed) {
@@ -75,15 +75,15 @@ export class InsumosComponent implements OnInit {
           resp => {
             if (resp.status == 0){
               this.ngOnInit();
-              Swal.fire('Cargo Activado',
-              `El insumo: "${insumo.nombre}" fue activado correctamente`,
+              Swal.fire('Insumo Activado',
+              `${insumo.nombre} fue activado correctamente.`,
               'success'
               );
               console.log(resp)
             }else{
               console.log(resp)
               this.ngOnInit();
-              Swal.fire('Insumo borrado',
+              Swal.fire('Insumo Desactivado',
               `${insumo.nombre} fue desactivado correctamente.`,
               'warning'
               );

@@ -1,23 +1,33 @@
 import { Component, Input } from '@angular/core';
-import { MultiDataSet, Label, Color } from 'ng2-charts';
+import { ChartData, ChartOptions } from 'chart.js';
 
 @Component({
   selector: 'app-dona',
   templateUrl: './dona.component.html',
-  styles: [
-  ]
+  styles: []
 })
-export class DonaComponent{
-  
-  @Input() title: string = 'Sin titulo';
+export class DonaComponent {
 
-  @Input('labels') doughnutChartLabels: Label[] = ['Label1', 'Label2', 'Label2'];
-  @Input('data') doughnutChartData: MultiDataSet = [
-    [350, 450, 100],
-  ];
+  @Input() title: string = 'Sin título';
 
-  public colors: Color[] = [
-    { backgroundColor: [ '#6857E6','#009FEE','#F02059' ] }
-  ];
+  // Etiquetas del gráfico
+  @Input() doughnutChartLabels: string[] = ['Label1', 'Label2', 'Label3'];
+
+  // Datos del gráfico
+  @Input() doughnutChartData: ChartData<'doughnut'> = {
+    labels: this.doughnutChartLabels,
+    datasets: [
+      {
+        data: [350, 450, 100],
+        backgroundColor: ['#6857E6', '#009FEE', '#F02059']
+      }
+    ]
+  };
+
+  // Opciones del gráfico (opcional)
+  public doughnutChartOptions: ChartOptions<'doughnut'> = {
+    responsive: true,
+    maintainAspectRatio: false
+  };
 
 }

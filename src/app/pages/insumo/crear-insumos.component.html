@@ -5,11 +5,11 @@
             <form class="form-horizontal form-material" autocomplete="off" (ngSubmit)="crearInsumo1()" [formGroup]="crearInsumo">
 
                 <!-- <a href="javascript:void(0)" class="text-center db"><img src="../assets/images/logo-icon.png" alt="Home" /><br/><img src="../assets/images/logo-text.png" alt="Home" /></a> -->
-                <h3 class="box-title m-t-40 m-b-0 text-center">Creación de insumos</h3>
+                <h2 class="box-title m-t-40 m-b-10 text-center">Crear Insumo</h2>
 
                 <div class="row">
                     <div class="form-group m-t-20 col-6">
-                        <label class="control-label">Nombre</label>
+                        <label class="control-label">Nombre: </label>
                         <div class="col-xs-12">
                             <input class="form-control" maxlength="30" type="text" placeholder="" formControlName="nombre">
                         </div>
@@ -22,24 +22,24 @@
 
                 <div class="row">
                     <div class="form-group col-6">
-                        <label>Kilos</label>
+                        <label>Stock (kg) </label>
                         <div class="col-xs-12">
                             <input type="number" min="0" class="form-control" placeholder="" formControlName="kilos">
                         </div>
                         <div class="col text-danger " *ngIf="campoNoValido">
-                            <p *ngIf="campoNoValido('kilos_minimos')">* Debe ingresar kilos del insumo</p>
+                            <p *ngIf="campoNoValido('kilos_minimos')">* Debe ingresar el stock del insumo</p>
                         </div>
                     </div>
 
 
 
                     <div class="form-group col-6">
-                        <label>Kilos minimos</label>
+                        <label>Stock Mínimo (kg) </label>
                         <div class="col-xs-12">
                             <input type="number" min="0" class="form-control" placeholder="" formControlName="kilos_minimos">
                         </div>
                         <div class="col text-danger " *ngIf="campoNoValido">
-                            <p *ngIf="campoNoValido('kilos_minimos')">* Debe ingresar kilos minimos</p>
+                            <p *ngIf="campoNoValido('kilos_minimos')">* Debe ingresar el stock mínimo</p>
                         </div>
                     </div>
 
@@ -50,9 +50,9 @@
 
                 <div class="row">
                     <div class="form-group col-6">
-                        <label class="control-label">Categoria </label>
+                        <label class="control-label">Categoría: </label>
                         <select class="form-control custom-select" data-placeholder="" tabindex="1" formControlName="categoria_id">
-                        <option value="">Seleccione categoria</option>
+                        <option value="">Seleccione categoría</option>
                             <option *ngFor="let categoria of categorias" value="{{categoria.id}}">
                                 
                             {{categoria.id}}-{{categoria.nom_categoria}}
@@ -60,11 +60,11 @@
                             </option>
                         </select>
                         <div class="col text-danger " *ngIf="campoNoValido">
-                            <p *ngIf="campoNoValido('kilos_minimos')">* Debe seleccionar una categoria</p>
+                            <p *ngIf="campoNoValido('kilos_minimos')">* Debe seleccionar una categoría</p>
                         </div>
                     </div>
                     <div class="form-group col-6">
-                        <label class="control-label">Unidad de medida </label>
+                        <label class="control-label">Unidad de medida: </label>
                         <select class="form-control custom-select" data-placeholder="" tabindex="1" formControlName="unidad_medida_id">
                         <option value="">Seleccione unidad de medida</option>
                             <option *ngFor="let unidad of unidades" value="{{unidad.id}}">
@@ -73,13 +73,13 @@
                             </option>
                         </select>
                         <div class="col text-danger " *ngIf="campoNoValido">
-                            <p *ngIf="campoNoValido('kilos_minimos')">* Debe seleccioanr una unidad de medida</p>
+                            <p *ngIf="campoNoValido('kilos_minimos')">* Debe seleccionar una unidad de medida</p>
                         </div>
                     </div>
                 </div>
 
                 <div class="form-actions form-center text-center m-t-20">
-                    <button style="margin: 10px" type="submit" class="btn btn-success">  <i class="fa fa-check"></i>Crear insumo</button>
+                    <button style="margin: 10px" type="submit" class="btn btn-success">  <i class="fa fa-check"></i> Crear insumo</button>
                     <button style="margin-left: 10px" routerLink="../insumo" type="button" class="btn btn-inverse">Cancelar</button>
                 </div>
 

@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { TipoProducto } from 'src/app/models/tipo-producto.model';
 import { TipoproductoService } from 'src/app/services/tipoproducto.service';
@@ -12,13 +12,13 @@ import Swal from 'sweetalert2';
   ]
 })
 export class EditarProductComponent implements OnInit {
-  public EditarTipoProducto: FormGroup;
+  public EditarTipoProducto: UntypedFormGroup;
   public tipoProductoSeleccionado: TipoProducto;
   public formSubmitted = false;
   public error;
 
   constructor(
-              private fb:FormBuilder,
+              private fb:UntypedFormBuilder,
               private tipoProductoService: TipoproductoService,
               private router: Router,
               private activateRoute: ActivatedRoute
@@ -80,7 +80,7 @@ export class EditarProductComponent implements OnInit {
         if(!this.actualizarTipoProducto){
           Swal.fire('Error','Upps!, algo salio mal', 'error');
         }{
-          Swal.fire('Información','Se ha actualizado el registro', 'success');
+          Swal.fire('Completado','Se ha actualizado el registro', 'success');
           return this.goBack();
         };
       },(err) => {

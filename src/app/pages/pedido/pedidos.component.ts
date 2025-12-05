@@ -6,6 +6,7 @@ import { Pedido } from 'src/app/models/pedido.model';
 import { BusquedasService } from 'src/app/services/busquedas.service';
 import { PedidosService } from 'src/app/services/pedidos.service';
 import Swal from 'sweetalert2';
+import { DatePipe } from '@angular/common';
 
 
 @Component({
@@ -69,11 +70,12 @@ export class PedidosComponent implements OnInit {
   }
 
   eliminarPedido( pedido: Pedido){
-    
+    let datePipe = new DatePipe('en-US');
+    let fecha = datePipe.transform(pedido.fecha_pedido,'dd/MM/yyyy');
 
     Swal.fire({
       title: 'Estás seguro?',
-      text: `Estas a punto de ${pedido.deleted_at ? 'activar' : 'desactivar' } el pedido: ${ pedido.fecha_pedido }`,
+      text: `Estas a punto de ${pedido.deleted_at ? 'activar' : 'eliminar' } el pedido: #${pedido.seguimiento}`,
       icon: 'question',
       showCancelButton: true,
       confirmButtonColor: '#3085d6',
@@ -86,16 +88,16 @@ export class PedidosComponent implements OnInit {
           resp => {
             if (resp.status == 0){ 
               this.ngOnInit();
-              Swal.fire('Pedido Activo',
-              `El pedido: ${pedido.fecha_pedido} fue activado correctamente`,
-              'success'
+              Swal.fire('Error',
+              `El pedido fue ${resp.message}`,
+              'warning'
               );
               console.log(resp)
             }else{
               console.log(resp)
               this.ngOnInit();
-              Swal.fire('Pedido Desactivada',
-              `${pedido.fecha_pedido} fue desactivado correctamente.`,
+              Swal.fire('Confirmación',
+              `El pedido con número #${pedido.seguimiento} fue eliminado correctamente.`,
               'warning'
               );
             }

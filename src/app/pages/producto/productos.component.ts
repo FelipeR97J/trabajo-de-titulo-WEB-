@@ -68,13 +68,13 @@ export class ProductosComponent implements OnInit {
     
 
     Swal.fire({
-      title: 'Estás seguro?',
-      text: `Estas a punto de${producto.deleted_at ? 'activar' : 'desactivar' } el ${ producto.nom_producto }`,
+      title: '¿Estás seguro?',
+      text: `Estás a punto de ${producto.deleted_at ? 'activar' : 'desactivar' } ${ producto.nom_producto }`,
       icon: 'question',
       showCancelButton: true,
       confirmButtonColor: '#3085d6',
       cancelButtonColor: '#d33',
-      cancelButtonText: 'No, cancelar',
+      cancelButtonText: 'Cancelar',
       confirmButtonText: 'Aceptar'
     }).then((result) => {
       if (result.isConfirmed) {
@@ -83,7 +83,7 @@ export class ProductosComponent implements OnInit {
             if (resp.status == 0){
               this.ngOnInit();
               Swal.fire('Producto Activado',
-              `El proveedor: ${producto.nom_producto} fue activado correctamente`,
+              `${producto.nom_producto} fue activado correctamente.`,
               'success'
               );
               console.log(resp)

@@ -27,7 +27,7 @@
                         <div class="text-right">
                             <a class="btn btn-primary" routerLink="./../crearcliente" type="submit" class="btn btn-success">
              
-                                Crear cliente
+                                Crear Cliente
                                 <i class="fa fa-check"></i>
                             </a>
                         </div>
@@ -36,21 +36,21 @@
 
 
                 <div class="table-responsive m-t-10">
-                    <table class="table table-bordered color-table dark-table">
+                    <table class="table editable-table color-table dark-table table-bordered table-striped m-b-0">
                         <thead>
                             <tr>
-                                <th>ID</th>
+                                <th>N°</th>
                                 <th>RUT</th>
                                 <th>Nombre</th>
                                 <th>Correo</th>
                                 <th>Telefono</th>
                                 <th class="text-nowrap text-center">Estado</th>
-                                <th class="text-nowrap text-center">Acciones</th>
+                                <th class="text-nowrap text-center">Editar Cliente</th>
                             </tr>
                         </thead>
                         <tbody>
-                            <tr *ngFor="let cliente of clientes | slice: desde:hasta">
-                                <td>{{cliente.id}}</td>
+                            <tr *ngFor="let cliente of clientes | slice: desde:hasta let i = index">
+                                <td>{{ i + 1}}</td>
                                 <td>{{cliente.rut_cliente}}</td>
                                 <td>{{cliente.nombre}} {{cliente.apellido}}</td>
                                 <td>{{cliente.email}}</td>

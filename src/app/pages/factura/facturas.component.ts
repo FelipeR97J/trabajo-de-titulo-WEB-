@@ -69,13 +69,13 @@ export class FacturasComponent implements OnInit {
     
 
     Swal.fire({
-      title: 'Estás seguro?',
-      text: `Estas a punto de ${factura.deleted_at ? 'activar' : 'desactivar' } la factura con folio: #${ factura.folio } asociada al proveedor "${factura.proveedor.nombre}"`,
+      title: '¿Estás seguro?',
+      text: `Estás a punto de ${factura.deleted_at ? 'activar' : 'eliminar' } la factura con folio: #${ factura.folio } asociada al proveedor "${factura.proveedor.nombre}"`,
       icon: 'question',
       showCancelButton: true,
       confirmButtonColor: '#3085d6',
       cancelButtonColor: '#d33',
-      cancelButtonText: 'No, cancelar',
+      cancelButtonText: 'Cancelar',
       confirmButtonText: 'Aceptar'
     }).then((result) => {
       if (result.isConfirmed) {
@@ -83,17 +83,17 @@ export class FacturasComponent implements OnInit {
           resp => {
             if (resp.status == 0){ 
               this.ngOnInit();
-              Swal.fire('Factura Activada',
-              `Factura con folio #${factura.folio}  fue activado correctamente`,
-              'success'
+              Swal.fire('Error',
+              `La factura con folio #${factura.folio}, ${resp.message}.`,
+              'warning'
               );
               console.log(resp)
             }else{
               console.log(resp)
               this.ngOnInit();
-              Swal.fire('Factura Desactivada',
-              `Factura con folio #${factura.folio} fue desactivado correctamente.`,
-              'warning'
+              Swal.fire('Factura Eliminada',
+              `Factura con folio #${factura.folio}, ${resp.message}.`,
+              'success'
               );
             }
 

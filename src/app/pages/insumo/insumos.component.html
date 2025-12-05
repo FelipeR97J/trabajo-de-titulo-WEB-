@@ -32,22 +32,22 @@
                     </div>
                 </div>
                 <div class="table-responsive m-t-10">
-                    <table class="table table-bordered color-table dark-table">
+                    <table class="table editable-table color-table dark-table table-bordered table-striped m-b-0">
                         <thead>
                             <tr>
-                                <th>ID</th>
-                                <th>Categoria</th>
-                                <th>Nombre</th>
+                                <th>N°</th>
+                                <th>Categoría</th>
+                                <th>Nombre Insumo</th>
                                 <th>Unidad Medida</th>
-                                <th>Kilos</th>
-                                <th>Kilos Minimos</th>
+                                <th>Stock (kg)</th>
+                                <th>Stock Mínimo (kg)</th>
                                 <th class="text-nowrap text-center">Estado</th>
-                                <th class="text-nowrap text-center">Acciones</th>
+                                <th class="text-nowrap text-center">Editar Insumo</th>
                             </tr>
                         </thead>
                         <tbody>
-                            <tr *ngFor="let insumo of insumos | slice: desde:hasta">
-                                <td>{{insumo.id}}</td>
+                            <tr *ngFor="let insumo of insumos | slice: desde:hasta let i = index">
+                                <td>{{ i + 1}}</td>
                                 <td>{{insumo.categoria.nom_categoria}}</td>
                                 <td>{{insumo.nombre}}</td>
                                 <td>{{insumo.unidad_medida.abreviatura}}</td>

@@ -41,4 +41,9 @@ export class InsumosService {
     return this.http.get<any>(`${base_url}/insumos-disponibles`)
   }
   
+  getInformeInsumo(){
+    return this.http.get<any>(`${base_url}/insumos-informe`)
+  }
 }
+
+

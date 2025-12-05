@@ -1,8 +1,9 @@
 import { Component, OnInit, Output, EventEmitter } from '@angular/core';
 import { ModalFacturaService } from '../../services/modal-factura.service';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormGroup, Validators } from '@angular/forms';
 import { FacturaDetalle } from '../../models/factura-detalle.model';
 import { DetalleFacturaService } from '../../services/detalle-factura.service';
+import Swal from 'sweetalert2';
 
 @Component({
   selector: 'app-modal-factura',
@@ -15,13 +16,14 @@ export class ModalFacturaComponent implements OnInit {
 
   @Output() eventosModal = new EventEmitter<any>();
 
-  public editarFactura: FormGroup;
+  public editarFactura: UntypedFormGroup;
   detalleModal: any;
   muestraDetalle: boolean = false;
   public nombre_insumo: String;
+  public error;
 
   constructor(public modalFacturaService: ModalFacturaService,
-              private fb: FormBuilder, public detalleFacturaService: DetalleFacturaService ) { }
+              private fb: UntypedFormBuilder, public detalleFacturaService: DetalleFacturaService ) { }
 
 
   ngOnInit(): void {
@@ -72,7 +74,24 @@ export class ModalFacturaComponent implements OnInit {
     this.detalleFacturaService.actualizarDetalle(data).subscribe((res) => {
       // Controlar la respuesta
       this.eventosModal.next({ res, factura_id: data.factura_id });
-    });
+    },
+    (err) => 
+          {
+            if (err.error.cantidad){
+              this.error = (err.error.cantidad);
+              Swal.fire('Error', this.error.toString(), 'error');
+            }else if (err.error.kilos_base){
+              this.error = (err.error.kilos_base);
+              Swal.fire('Error', this.error.toString(), 'error');
+            }else if (err.error.precio_unitario){
+              this.error = (err.error.precio_unitario);
+              Swal.fire('Error', this.error.toString(), 'error');
+            }else if (err.error){
+              this.error = (err.error);
+              Swal.fire('Error', this.error.toString(), 'error');
+            }
+          }
+    );
   }
 
   cerrarModal(){

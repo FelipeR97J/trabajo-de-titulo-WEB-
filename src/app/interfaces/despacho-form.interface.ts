@@ -4,6 +4,6 @@ export interface DespachoForm {
      fecha_despacho: Date,
      estado_despacho: string,
      vehiculo_id: BigInteger, 
-
+     users_id: BigInteger,
 
 }

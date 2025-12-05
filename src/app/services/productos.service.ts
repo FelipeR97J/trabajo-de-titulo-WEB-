@@ -39,9 +39,14 @@ export class ProductosService {
     );
   };
 
-
-
   getProductosDisponibles (){
     return this.http.get<any>(`${base_url}/productos-disponibles`)
+  };
+
+  getInformeProducto(){
+    return this.http.get<any>(`${base_url}/productos-informe`)
   }
+
+
 }
+

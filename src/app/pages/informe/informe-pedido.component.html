@@ -16,17 +16,21 @@
         <div class="card">
             <div class="card-body">
                 <div class="row">
-                    <div class="col-2">
+                    <div class="col-3">
                         <div class="text-left">
-                            <input type="text" class="form-control" placeholder="Buscar pedido..." (keyup)='buscar(textTermino.value)' #textTermino />
+                            <input type="text" class="form-control" placeholder="Buscar Pedido..." (keyup)='buscar(textTermino.value)' #textTermino />
                         </div>
                     </div>
+                    <div class="text-right col">
+                        <button type="button" style="margin: 10px" class="btn btn-primary" (click)="downloadPDF()">Generar Informe Pedido</button>
+                    </div>
+
                 </div>
                 <div class="table-responsive m-t-10">
-                    <table class="table table-bordered color-table dark-table">
+                    <table id="tblInformePedidos" class="table editable-table color-table dark-table table-bordered table-striped m-b-0">
                         <thead>
                             <tr>
-                                <th>ID</th>
+                                <th>#</th>
                                 <th>N° seguimiento</th>
                                 <th>Fecha pedido</th>
                                 <th>Destino</th>
@@ -36,8 +40,8 @@
                             </tr>
                         </thead>
                         <tbody>
-                            <tr *ngFor="let pedido of pedidos | slice: desde:hasta">
-                                <td>{{pedido.id}}</td>
+                            <tr *ngFor="let pedido of pedidos let i = index">
+                                <td>{{ i + 1}}</td>
                                 <td>{{pedido.seguimiento}}</td>
                                 <td>{{pedido.fecha_pedido | date:'dd/MM/yyyy'}}</td>
                                 <td>{{pedido.destino}}</td>

@@ -36,16 +36,16 @@
 
 
                 <div class="table-responsive m-t-10">
-                    <table class="table table-bordered color-table dark-table">
+                    <table class="table editable-table color-table dark-table table-bordered table-striped m-b-0">
                         <thead>
                             <tr>
-                                <th>ID</th>
-                                <th>Receta</th>
+                                <th>N°</th>
+                                <th>Receta a producir</th>
                                 <th>Litros</th>
                                 <th>Encargado</th>
                                 <th>Fecha producción</th>
-                                <th class="text-nowrap text-center">Detalle</th>
-                                <th class="text-nowrap text-center">Acciones</th>
+                                <th class="text-nowrap text-center">Ver Detalle</th>
+                                <th class="text-nowrap text-center">Eliminar Producción</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -53,7 +53,7 @@
                                 <td>{{ i + 1}}</td>
                                 <td>{{produccion.receta.nombre}}</td>
                                 <td>{{produccion.cantidad_litros}}</td>
-                                <td>{{produccion.users.nombre}}</td>
+                                <td>{{produccion.users.nombre}} {{produccion.users.apellido}}</td>
                                 <td>{{produccion.fecha_produccion | date:'dd/MM/yyyy'}}</td>
                                 <td class="text-nowrap text-center">
                                     <a [routerLink]="['./../editarProduccion', produccion.id]" data-toggle="tooltip" data-original-title="Detalle"> <i class="fa fa-list text-inverse m-r-10 "></i> </a>

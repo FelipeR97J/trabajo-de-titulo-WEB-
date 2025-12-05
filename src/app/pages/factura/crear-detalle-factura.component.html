@@ -3,7 +3,7 @@
         <div class="card-body ">
             <form class="form-horizontal form-material" autocomplete="off" [formGroup]="formC">
                 <!-- <a href="javascript:void(0)" class="text-center db"><img src="../assets/images/logo-icon.png" alt="Home" /><br/><img src="../assets/images/logo-text.png" alt="Home" /></a> -->
-                <h3 class="box-title m-t-40 m-b-0 text-center">Agregar Ingredientes</h3>
+                <h2 class="box-title m-t-40 m-b-0 text-center">Agregar Insumo</h2>
 
                 <div class="row">
                     <div class="form-group m-t-20 col-3">
@@ -26,12 +26,12 @@
                     </div>
 
                     <div class="form-group m-t-20 col-3">
-                        <label class="control-label">Fecha de nacimiento</label>
+                        <label class="control-label">Fecha de factura</label>
                         <input type="date" class="form-control" placeholder="dd/mm/yyyy" formControlName="fecha_factura" disabled="disabled">
 
                     </div>
                     <div class="form-group m-t-20 col-3">
-                        <label>Valor total</label>
+                        <label>Valor Total</label>
                         <input type="number" min="0" class="form-control" placeholder="" formControlName="valor_total" disabled="disabled">
                     </div>
 
@@ -45,9 +45,9 @@
                         <div class="row" [formGroup]="detalleForm">
 
                             <div class="form-group m-t-20 col-4">
-                                <label class="control-label">Ingrediente</label>
+                                <label class="control-label">Insumo</label>
                                 <select class="form-control custom-select" data-placeholder="" tabindex="1" formControlName="insumo_id">
-                                    <option value="">Seleccione un ingrediente</option>
+                                    <option value="">Seleccione un Insumo</option>
                                     <option *ngFor="let insumo of insumos" value="{{insumo.id}}">
                                         {{insumo.id}}-{{insumo.nombre}}
                                      </option>
@@ -92,7 +92,7 @@
 
 
                 <div class="form-actions form-center text-center m-t-20">
-                    <button style="margin: 10px" type="submit" class="btn btn-success">  <i class="fa fa-check"></i>Agregar detalle</button>
+                    <button style="margin: 10px" type="submit" class="btn btn-success">  <i class="fa fa-check"></i> Agregar detalle</button>
                     <button style="margin-left: 10px" (click)="goBack()" type="button" class="btn btn-inverse">Cancelar</button>
                 </div>
 

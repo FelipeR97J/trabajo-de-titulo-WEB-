@@ -1,3 +1,4 @@
+import { UpperCasePipe } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { PageEvent } from '@angular/material/paginator';
 
@@ -66,13 +67,13 @@ export class VehiculosComponent implements OnInit {
     
 
       Swal.fire({
-        title: 'Estás seguro?',
-        text: `Estas a punto de ${vehiculo.deleted_at ? 'activar' : 'desactivar' } al : ${ vehiculo.patente }`,
+        title: '¿Estás seguro?',
+        text: `Estás a punto de ${vehiculo.deleted_at ? 'activar' : 'desactivar' } al vehículo ${ vehiculo.patente }`,
         icon: 'question',
         showCancelButton: true,
         confirmButtonColor: '#3085d6',
         cancelButtonColor: '#d33',
-        cancelButtonText: 'No, cancelar',
+        cancelButtonText: 'Cancelar',
         confirmButtonText: 'Aceptar'
       }).then((result) => {
         if (result.isConfirmed) {
@@ -80,16 +81,16 @@ export class VehiculosComponent implements OnInit {
             resp => {
               if (resp.status == 0){ 
                 this.ngOnInit();
-                Swal.fire('Vehiculo Activado',
-                `El vehiculo: ${vehiculo.patente} fue activado correctamente`,
+                Swal.fire('Vehículo Activado',
+                `El vehículo ${vehiculo.patente} fue activado correctamente`,
                 'success'
                 );
                 console.log(resp)
               }else{
                 console.log(resp)
                 this.ngOnInit();
-                Swal.fire('Vehiculo Desactivado',
-                `${vehiculo.patente} fue desactivado correctamente.`,
+                Swal.fire('Vehículo Desactivado',
+                `El vehículo ${vehiculo.patente} fue desactivado correctamente.`,
                 'warning'
                 );
               }

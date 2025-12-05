@@ -2,11 +2,12 @@ import { Component, OnInit } from '@angular/core';
 import Swal from 'sweetalert2';
 import { Proveedor } from '../../models/proveedor.model';
 
-import { Validators, FormBuilder, FormGroup } from '@angular/forms';
+import { Validators, UntypedFormBuilder, UntypedFormGroup } from '@angular/forms';
 import { Router } from '@angular/router';
 
 import { FacturasService } from '../../services/facturas.service';
 import { ProveedoresService } from '../../services/proveedores.service';
+import { formatDate } from '@angular/common';
 
 
 @Component({
@@ -22,17 +23,20 @@ export class CrearFacturaComponent implements OnInit {
 
   public error;
 
-  public crearFactura: FormGroup;
+  public crearFactura: UntypedFormGroup;
+  fecha = new Date()
+  fechaformada = ''
+
 
   constructor(
     public proveedorService: ProveedoresService,
     private facturaService: FacturasService,
 
-    private fb:FormBuilder,
+    private fb:UntypedFormBuilder,
     private router: Router
   ) {  
     this.data1;
-
+    this.fechaformada = formatDate(this.fecha,'yyyy-MM-dd','en-US');
    }
 
   ngOnInit(): void {
@@ -74,7 +78,7 @@ export class CrearFacturaComponent implements OnInit {
     }else{
       this.facturaService.CrearFactura(this.crearFactura.value)
       .subscribe( resp => {
-        Swal.fire('Aviso','Factura creada con exito.', 'success');
+        Swal.fire('Aviso','Factura creada con éxito.', 'success');
         return this.goBack();
       }, (err) => {
           if (err.error){
@@ -92,7 +96,7 @@ export class CrearFacturaComponent implements OnInit {
 
 
   campoNoValido(campo: string): boolean {
-    if (this.crearFactura.get(campo).invalid && this.formSubmitted){
+    if (this.crearFactura.get(campo).invalid && this.formSubmitted  && (this.fechaNoValida)){
       return true;
     } else{
       return false;
@@ -100,7 +104,16 @@ export class CrearFacturaComponent implements OnInit {
   }
   
 
+  fechaNoValida(campo: string) : boolean {
+    let fecha = this.crearFactura.controls["fecha_factura"].value
+    let fecha2 = this.fechaformada
 
+    if ( fecha > fecha2 ) {
+      return true
+    }else{
+      return false
+    }
+  }
 
 
 

@@ -38,6 +38,8 @@ export class AlmacenajesService {
     );
   };
   
-
+  getAlmacenajesDisponibles (){
+    return this.http.get<any>(`${base_url}/almacenajes-disponibles`)
+  }
   
 }

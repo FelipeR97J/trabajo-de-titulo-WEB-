@@ -68,8 +68,8 @@ export class TipoProductComponent implements OnInit {
     
 
     Swal.fire({
-      title: 'Estás seguro?',
-      text: `Estas a punto de ${tipoProducto.deleted_at ? 'activar' : 'desactivar' } el : ${ tipoProducto.nombre }`,
+      title: '¿Estás seguro?',
+      text: `Estás a punto de ${tipoProducto.deleted_at ? 'activar' : 'desactivar' } ${ tipoProducto.nombre }`,
       icon: 'question',
       showCancelButton: true,
       confirmButtonColor: '#3085d6',
@@ -82,8 +82,8 @@ export class TipoProductComponent implements OnInit {
           resp => {
             if (resp.status == 0){ 
               this.ngOnInit();
-              Swal.fire('Tipo producto Activado',
-              `El cargo: ${tipoProducto.nombre} fue activado correctamente`,
+              Swal.fire('Tipo Producto Activado',
+              `${tipoProducto.nombre} fue activado correctamente`,
               'success'
               );
               console.log(resp)
